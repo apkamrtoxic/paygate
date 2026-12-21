@@ -1,0 +1,57 @@
+const B='http://127.0.0.1:3000'; let ok=0,bad=0;
+const call=async(p,{m='GET',body,h={}}={})=>{const r=await fetch(B+p,{method:m,headers:{'Content-Type':'application/json',...h},body:body?JSON.stringify(body):undefined});let j;try{j=await r.json()}catch{j=null}return{s:r.status,j}};
+const t=(n,c)=>{c?ok++:bad++;console.log((c?'PASS ':'FAIL ')+n)};
+(async()=>{
+ let r=await call('/api/register',{m:'POST',body:{name:'রাফি',email:'r@e.com',pass:'secret123'}}); t('register',r.s===200&&r.j.token); const tok=r.j.token; const U={Authorization:'Bearer '+tok};
+ r=await call('/api/register',{m:'POST',body:{name:'x',email:'r@e.com',pass:'secret123'}}); t('duplicate email rejected (409)',r.s===409);
+ r=await call('/api/login',{m:'POST',body:{email:'r@e.com',pass:'wrong'}}); t('wrong password rejected',r.s===401);
+ r=await call('/api/me',{h:U}); t('me + methods seeded',r.s===200&&Object.keys(r.j.methods).length===12);
+ const apiKey=r.j.user.apiKey;
+ r=await call('/api/devices',{m:'POST',h:U,body:{name:'আমার ফোন'}}); t('add device',r.s===200&&r.j.apiKey.startsWith('dk_')); const dk=r.j.apiKey;
+ r=await call('/api/device_connect.php',{m:'POST',h:{'X-Device-Key':'dk_wrongwrongwrongwrongwrong'}}); t('wrong device key -> not connected (401)',r.s===401&&r.j.connected===false&&r.j.error_bn);
+ r=await call('/api/device_connect.php',{m:'POST',h:{'X-Device-Key':dk}}); t('right key -> connected',r.s===200&&r.j.connected===true&&r.j.device==='আমার ফোন');
+ r=await call('/api/me',{h:U}); t('device shows online',r.j.devices[0].online===true);
+ r=await call('/api/payments',{m:'POST',h:U,body:{amount:500}}); t('create payment',r.s===200&&/^P[A-F0-9]{12}$/.test(r.j.ref)); const ref=r.j.ref;
+ r=await call('/api/payment/method',{m:'POST',body:{ref,method:'nagad'}}); t('choose method',r.s===200);
+ r=await call('/api/payment/submit',{m:'POST',body:{ref,sender:'123'}}); t('short number rejected',r.s===422);
+ r=await call('/api/payment/submit',{m:'POST',body:{ref,sender:'01712345678',trx:'AB1'}}); t('bad trx rejected',r.s===422);
+ r=await call('/api/payment/submit',{m:'POST',body:{ref,sender:'01712345678'}}); t('submit -> verifying',r.j.status==='verifying');
+ r=await call('/api/device_sms.php',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 400.00 from 01712345678. TrxID AAAA1111'}}); t('wrong amount stays unmatched',r.j.stored&&r.j.matched===0);
+ r=await call('/api/status?ref='+ref); t('still verifying',r.j.status==='verifying');
+ // other user's device must not match
+ let r2=await call('/api/register',{m:'POST',body:{name:'কারিম',email:'k@e.com',pass:'secret123'}}); const U2={Authorization:'Bearer '+r2.j.token};
+ r2=await call('/api/devices',{m:'POST',h:U2,body:{name:'Karim'}}); const dk2=r2.j.apiKey;
+ r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk2},body:{message:'You have received Tk 500.00 from 01712345678. TrxID QQ11WW22'}}); t("other user's device does not match",r.j.stored&&r.j.matched===0);
+ r=await call('/api/status?ref='+ref); t('still verifying after other user SMS',r.j.status==='verifying');
+ r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 500.00 from 01712345678. TrxID BBBB2222'}}); t('right SMS matches (matched=1)',r.j.matched===1);
+ r=await call('/api/status?ref='+ref); t('status paid',r.j.status==='paid');
+ r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 500.00 from 01712345678. TrxID BBBB2222'}}); t('duplicate SMS ignored',r.j.duplicate===true);
+ r=await call('/api/status?ref='+ref,{h:{'X-API-Key':apiKey}}); t('merchant status with API key',r.j.status==='paid'&&r.j.via==='auto'&&r.j.trx==='BBBB2222');
+ r=await call('/api/create.php',{m:'POST',h:{'X-API-Key':apiKey},body:{amount:250}}); t('merchant create API',r.s===200&&r.j.checkout_url.includes('/#/c/')); const ref2=r.j.ref;
+ r=await call('/api/create',{m:'POST',h:{'X-API-Key':'bad'},body:{amount:250}}); t('merchant create bad key 401',r.s===401);
+ await call('/api/payment/method',{m:'POST',body:{ref:ref2,method:'bkash'}}); await call('/api/payment/submit',{m:'POST',body:{ref:ref2,sender:'01898765432',trx:'ZZ11YY22'}});
+ r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 250.00 from 01555000111. TrxID ZZ11YY22'}}); t('match by TrxID even with a different sender number',r.j.matched===1);
+ // admin
+ r=await call('/api/admin/overview'); t('admin needs login',r.s===401);
+ r=await call('/api/admin/login',{m:'POST',body:{password:'wrong'}}); t('admin wrong password',r.s===401);
+ r=await call('/api/admin/login',{m:'POST',body:{password:'adminpw'}}); const A={Authorization:'Bearer '+r.j.token}; t('admin login',r.s===200);
+ r=await call('/api/payments',{m:'POST',h:U,body:{amount:100}}); const ref3=r.j.ref; await call('/api/payment/method',{m:'POST',body:{ref:ref3,method:'bkash'}}); await call('/api/payment/submit',{m:'POST',body:{ref:ref3,sender:'01898765432'}});
+ r=await call('/api/admin/overview',{h:A}); t('admin sees pending + results',r.j.pending.length===1&&r.j.results.length>=2);
+ r=await call('/api/admin/act',{m:'POST',h:A,body:{ref:ref3,act:'failed'}}); r=await call('/api/status?ref='+ref3); t('admin reject -> failed',r.j.status==='failed');
+ r=await call('/api/payment/retry',{m:'POST',body:{ref:ref3}}); r=await call('/api/status?ref='+ref3); t('retry resets to created',r.j.status==='created');
+ // methods admin + media
+ const png='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGP4z8DwHwAFAAH/q842iQAAAABJRU5ErkJggg==';
+ r=await call('/api/admin/method-save',{m:'POST',h:A,body:{key:'nagad',number:'01812345678',qr:png,enabled:true,steps:'ধাপ ১',stepsEn:'Step 1'}}); t('admin saves method + QR',r.s===200);
+ r=await call('/api/methods'); const ng=r.j.methods.find(x=>x.key==='nagad'); t('public methods show number, QR url, steps',ng.number==='01812345678'&&ng.qr.startsWith('/api/media/')&&ng.stepsEn==='Step 1');
+ const mr=await fetch(B+ng.qr); t('media served as image/png',mr.headers.get('content-type')==='image/png'&&(await mr.arrayBuffer()).byteLength>20);
+ r=await call('/api/admin/method-save',{m:'POST',h:A,body:{key:'nagad',qr:'data:image/svg+xml;base64,AAAA'}}); t('svg upload rejected',r.s===422);
+ r=await call('/api/admin/method-add',{m:'POST',h:A,body:{name:'Test Pay'}}); t('add method',r.s===200);
+ r=await call('/api/admin/method-delete',{m:'POST',h:A,body:{key:'testpay'}}); t('delete method',r.s===200);
+ r=await call('/api/admin/test',{m:'POST',h:A,body:{sms:'You have received Tk 750.00 from 01655443322. TrxID 9Z8Y7X6W5V'}}); t('admin SMS test parser',r.j.ok&&r.j.amount===750);
+ r=await call('/api/admin/auto',{h:A}); t('admin auto tab lists devices + received',r.j.devices.length===2&&r.j.received.length>=3);
+ r=await call('/api/admin/export',{h:A}); t('export backup',r.j.users.length===2&&r.j.payments.length>=3&&!JSON.stringify(r.j).includes('scrypt')&&!r.j.users[0].pass);
+ r=await call('/api/me'); t('me without token 401',r.s===401);
+ r=await call('/api/payments/act',{m:'POST',h:U2,body:{ref,act:'paid'}}); t("other user can't touch my payment (404)",r.s===404);
+ r=await call('/api/devices/delete',{m:'POST',h:U,body:{id:1}}); t('delete own device',r.s===200); r=await call('/api/device_connect',{m:'POST',h:{'X-Device-Key':dk}}); t('deleted device key no longer connects',r.s===401);
+ console.log(`\n${ok} passed, ${bad} failed`); process.exit(bad?1:0);
+})().catch(e=>{console.error(e);process.exit(1)});
