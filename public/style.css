@@ -146,3 +146,5 @@ input[type=file]{padding:10px;background:#fff;border-style:dashed}.row2{display:
 .lb{display:block;font-size:13px;color:var(--mut);font-weight:600;margin:12px 0 2px}
 .lang a{cursor:pointer}.top-link{cursor:pointer}
 button.ghost,.btn.ghost{background:#eef2ff;color:var(--p);box-shadow:none}button.ghost:hover{background:#e0e7ff;box-shadow:none}
+
+.amount{overflow-wrap:anywhere;word-break:break-word}.num{overflow-wrap:anywhere}code{overflow-wrap:anywhere}

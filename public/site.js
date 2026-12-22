@@ -37,12 +37,22 @@ function fillConfig() {
   }).join('');
   var f = doc.getElementById('cform');
   if (f) f.addEventListener('submit', function (e) {
-    e.preventDefault(); var d = new FormData(f), to = (CFG.contact || {}).email || '';
-    var sub = encodeURIComponent((d.get('subject') || 'Message') + ' — ' + (d.get('name') || '')), body = encodeURIComponent((d.get('message') || '') + '\n\n' + (d.get('name') || '') + ' · ' + (d.get('email') || ''));
-    location.href = 'mailto:' + to + '?subject=' + sub + '&body=' + body;
+    e.preventDefault();
+    var d = Object.fromEntries(new FormData(f));
+    var note = doc.getElementById('cnote'); if (!note) { note = doc.createElement('p'); note.id = 'cnote'; f.appendChild(note); }
+    var lang = html.lang || 'bn';
+    if (!d.name || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '') || (d.message || '').trim().length < 5) {
+      note.style.color = '#dc2626'; note.textContent = lang === 'en' ? 'Please enter your name, a valid email and a message.' : 'নাম, সঠিক ইমেইল ও বার্তা দিন।'; return;
+    }
+    note.style.color = '#64748b'; note.textContent = lang === 'en' ? 'Sending…' : 'পাঠানো হচ্ছে…';
+    var apiBase = (window.PG_API || '').replace(/\/$/, '');
+    fetch(apiBase + '/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) })
+      .then(function (r) { return r.json().then(function (j) { if (!r.ok) throw new Error((lang === 'en' ? j.error : (j.error_bn || j.error)) || 'Error'); return j; }); })
+      .then(function () { note.style.color = '#16a34a'; note.textContent = lang === 'en' ? 'Message sent. We will reply soon.' : 'বার্তা পাঠানো হয়েছে। শীঘ্রই উত্তর দেব।'; f.reset(); })
+      .catch(function (x) { note.style.color = '#dc2626'; note.textContent = x.message; });
   });
 }
-function reveal() {
+function reveal() { doc.documentElement.classList.add('js-rv'); setTimeout(function(){doc.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},1600);
   var els = doc.querySelectorAll('.rv'); if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
   var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
   els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e); });
