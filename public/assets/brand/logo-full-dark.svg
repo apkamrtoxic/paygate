@@ -1,12 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" role="img" aria-label="MyPay — Kryo Pay, Made by Kryo">
-  <title>MyPay — Kryo Pay</title>
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#0db8a6"/></linearGradient>
-  <clipPath id="c"><rect x="40" y="40" width="400" height="400" rx="96"/></clipPath></defs>
-  <rect x="40" y="40" width="400" height="400" rx="96" fill="url(#g)"/>
-  <g clip-path="url(#c)"><ellipse cx="140" cy="0" rx="200" ry="180" fill="#fff" opacity=".11"/></g>
-  <path d="M132 331V158l94 103 89-97v167" fill="none" stroke="#fff" stroke-width="45" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="359" cy="140" r="27" fill="#f5b731"/><circle cx="359" cy="140" r="12" fill="#fff" opacity=".92"/>
-  <text x="500" y="222" font-family="Inter,'Noto Sans',Arial,sans-serif" font-size="172" font-weight="800" letter-spacing="-4"><tspan fill="#ffffff">My</tspan><tspan fill="#818cf8">Pay</tspan><tspan fill="#f5b731">.</tspan></text>
-  <text x="506" y="356" font-family="Inter,'Noto Sans',Arial,sans-serif" font-size="54" font-weight="700" letter-spacing="14" fill="#94a3b8">KRYO PAY</text>
-  <text x="506" y="416" font-family="Inter,'Noto Sans',Arial,sans-serif" font-size="40" fill="#94a3b8">Made by Kryo</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 480" role="img" aria-label="Kryo Pay, Made by Kryo">
+  <title>Kryo Pay</title>
+  <rect x="40" y="40" width="400" height="400" rx="22" fill="#0d0d12"/>
+  <path d="M164 340V140M299 140L188 245M205 257L312 340" fill="none" stroke="#ffffff" stroke-width="49" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <rect x="327" y="140" width="44" height="44" fill="#00bfa6"/>
+  <text x="500" y="238" font-family="Inter,'Noto Sans',Arial,sans-serif" font-size="152" font-weight="800" letter-spacing="-3"><tspan fill="#ffffff">Kryo </tspan><tspan fill="#009b77">Pay</tspan><tspan fill="#009b77">.</tspan></text>
+  <text x="506" y="356" font-family="Inter,'Noto Sans',Arial,sans-serif" font-size="42" font-weight="500" letter-spacing="7" fill="#9ca3af">PAYMENT GATEWAY • MADE BY KRYO</text>
 </svg>

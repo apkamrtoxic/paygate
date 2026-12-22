@@ -1,13 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="MyPay logo">
-  <title>MyPay — Kryo Pay</title>
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#4f46e5"/><stop offset=".55" stop-color="#7c3aed"/><stop offset="1" stop-color="#0db8a6"/>
-    </linearGradient>
-    <clipPath id="c"><rect width="512" height="512" rx="123"/></clipPath>
-  </defs>
-  <rect width="512" height="512" rx="123" fill="url(#g)"/>
-  <g clip-path="url(#c)"><ellipse cx="128" cy="-51" rx="256" ry="230" fill="#fff" opacity=".11"/></g>
-  <path d="M118 372V150l120 132 114-124v214" fill="none" stroke="#fff" stroke-width="58" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="408" cy="128" r="34" fill="#f5b731"/><circle cx="408" cy="128" r="15" fill="#fff" opacity=".92"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Kryo Pay logo">
+  <title>Kryo Pay</title>
+  <rect width="512" height="512" rx="28" fill="#0d0d12"/>
+  <path d="M159 384V128M332 128L190 262M212 278L348 384" fill="none" stroke="#ffffff" stroke-width="62" stroke-linecap="butt" stroke-linejoin="miter"/>
+  <rect x="368" y="128" width="56" height="56" fill="#00bfa6"/>
 </svg>
