@@ -26,5 +26,15 @@
       "destination": "/app.html#/admin",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/api",
+      "destination": "/api/index?__path="
+    },
+    {
+      "source": "/api/:path*",
+      "destination": "/api/index?__path=:path*"
+    }
   ]
 }

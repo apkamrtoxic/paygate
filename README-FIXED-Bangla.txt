@@ -1,3 +1,31 @@
+MyPay — v2 Update (2026-12-22): Admin login fix + Menu bar
+============================================================
+
+আসল সমস্যা ছিল: /api/health চলত, কিন্তু /api/admin/login-এর মতো দুই-অংশের (nested)
+API ঠিকানা Vercel-এ সার্ভারে পৌঁছাতই না (404), তাই স্ক্রিনে শুধু
+"কিছু একটা ভুল হয়েছে" দেখাত। পাসওয়ার্ড বা env-এর সমস্যা ছিল না।
+v2-তে routing ঠিক করা হয়েছে (api/index.js + vercel.json rewrite), তাই
+সব nested API (admin login, payment method, SMS webhook ইত্যাদি) এখন চলবে।
+সাথে Dashboard ও Admin-এ professional menu bar এসেছে (সব অপশন আলাদা
+section-এ, মোবাইলে hamburger menu)।
+
+আবার deploy (শুধু এটুকুই, env আবার বসাতে হবে না)
+--------------------------------------------------
+1. mypay-vercel-fixed-v2.zip (বা mypay-vercel-fixed.zip — একই ফাইল) unzip করুন।
+2. ভেতরের সব ফাইল আপনার আগের Vercel project-এ আপলোড করুন
+   (GitHub repo-তে replace করে push, অথবা Vercel CLI: vercel --prod)।
+   Framework: Other। Environment Variables আগেরগুলোই থাকবে, বদলাতে হবে না।
+3. Deploy শেষ হলে যাচাই করুন:
+   - https://paygate-phi.vercel.app/api/health  (আগের মতোই true দেখাবে)
+   - https://paygate-phi.vercel.app/app.html#/admin  খুলে admin পাসওয়ার্ড দিন।
+     ভুল পাসওয়ার্ডে এখন পরিষ্কার "অ্যাডমিন পাসওয়ার্ড ভুল" দেখাবে;
+     ঠিক পাসওয়ার্ডে Admin panel খুলবে, উপরে menu bar দেখা যাবে।
+   - Dashboard-এ login করে menu থেকে Settings খুলুন: প্রোফাইল /
+     ওয়ালেট নম্বর / পেমেন্ট লিংক ও SMS নম্বর — তিনটি আলাদা অংশ।
+4. পুরনো পেজ দেখালে ব্রাউজারে hard refresh করুন (Ctrl+Shift+R)।
+
+নিচে আগের পুরো guide রইল (env, প্রথম সেটআপ, সীমাবদ্ধতা)।
+
 MyPay — Fixed Version Deploy Guide (বাংলা)
 ==========================================
 

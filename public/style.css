@@ -148,3 +148,30 @@ input[type=file]{padding:10px;background:#fff;border-style:dashed}.row2{display:
 button.ghost,.btn.ghost{background:#eef2ff;color:var(--p);box-shadow:none}button.ghost:hover{background:#e0e7ff;box-shadow:none}
 
 .amount{overflow-wrap:anywhere;word-break:break-word}.num{overflow-wrap:anywhere}code{overflow-wrap:anywhere}
+
+/* professional menu bar + sections */
+.topbar.wide{max-width:1040px}
+.wrap.wide{max-width:1040px}
+.menubar{position:sticky;top:10px;z-index:40;max-width:1000px;margin:2px auto 6px;padding:0 20px}
+.menu-items{display:flex;flex-wrap:wrap;gap:6px;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid rgba(226,232,240,.9);border-radius:16px;padding:6px;box-shadow:0 14px 34px -16px rgba(30,41,90,.35)}
+.menu-item{display:inline-flex;align-items:center;gap:7px;padding:9px 13px;border-radius:11px;text-decoration:none;color:var(--mut);font-size:14px;font-weight:600;transition:.2s}
+.menu-item:hover{background:#eef2ff;color:var(--ink)}
+.menu-item.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 8px 18px -6px rgba(79,70,229,.55)}
+.menu-btn{display:none;width:auto;margin:0;padding:10px 16px;border-radius:12px}
+main[data-sec] .sec{display:none}
+main[data-sec="overview"] .sec-overview,main[data-sec="new"] .sec-new,main[data-sec="links"] .sec-links,
+main[data-sec="design"] .sec-design,main[data-sec="device"] .sec-device,main[data-sec="api"] .sec-api,
+main[data-sec="settings"] .sec-settings,main[data-sec="billing"] .sec-billing,main[data-sec="account"] .sec-account,
+main[data-sec="p"] .sec-p,main[data-sec="users"] .sec-users,main[data-sec="messages"] .sec-messages,
+main[data-sec="auto"] .sec-auto,main[data-sec="methods"] .sec-methods,main[data-sec="backup"] .sec-backup,
+main[data-sec="audit"] .sec-audit{display:block}
+main[data-sec="overview"] .stats.sec-overview{display:grid}
+.set-sec{border:1.5px solid var(--line);border-radius:16px;padding:16px;margin:14px 0;background:#fbfcff}
+.set-sec h3{display:flex;align-items:center;gap:8px;font-size:15px;margin:0 0 6px}
+.set-sec h3 .ic{color:var(--p)}
+@media(max-width:820px){
+  .menu-btn{display:inline-flex}
+  .menu-items{display:none;flex-direction:column;margin-top:8px}
+  .menubar.open .menu-items{display:flex}
+  .menu-item{padding:12px 14px}
+}
