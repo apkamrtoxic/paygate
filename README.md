@@ -61,3 +61,8 @@ SMS অ্যাপ, মার্চেন্ট API ও webhook সবসময
 - গ্রাহক বাংলা বা English-এ দেখে, সাথে "রসিদ" বাটন (রসিদের PNG ছবি নামে)।
 - মার্চেন্ট API-তে `return_url` দিলে ডিজাইনের "সম্পন্ন" বাটন গ্রাহককে সেই URL-এ পাঠায়।
 - নতুন ডিজাইন যোগ করতে চাইলে `public/designs.js` ও `public/designs.css`-এ নতুন `d11` যোগ করে `IDS` (designs.js) এবং `DESIGN_RE`, `DESIGN_ORDER` (lib/core.js) বাড়ান।
+
+## ৯. মার্কেটিং ওয়েবসাইট (নতুন)
+- `public/` এখন পুরো ওয়েবসাইট: `index.html` (হোম), `services.html`, `solutions.html`, `pricing.html`, `about.html`, `faq.html`, `contact.html`। অ্যাপটি `app.html`-এ (রেজিস্টার/লগইন/ড্যাশবোর্ড/চেকআউট)।
+- নাম, যোগাযোগের তথ্য ও মূল্যের প্ল্যান `public/site-config.js` ফাইলে। প্রকাশের আগে নমুনা তথ্য বদলান।
+- মার্চেন্ট API-র `checkout_url` এখন `.../app.html#/c/REF`।

@@ -27,7 +27,7 @@ const t=(n,c)=>{c?ok++:bad++;console.log((c?'PASS ':'FAIL ')+n)};
  r=await call('/api/status?ref='+ref); t('status paid',r.j.status==='paid');
  r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 500.00 from 01712345678. TrxID BBBB2222'}}); t('duplicate SMS ignored',r.j.duplicate===true);
  r=await call('/api/status?ref='+ref,{h:{'X-API-Key':apiKey}}); t('merchant status with API key',r.j.status==='paid'&&r.j.via==='auto'&&r.j.trx==='BBBB2222');
- r=await call('/api/create.php',{m:'POST',h:{'X-API-Key':apiKey},body:{amount:250}}); t('merchant create API',r.s===200&&r.j.checkout_url.includes('/#/c/')); const ref2=r.j.ref;
+ r=await call('/api/create.php',{m:'POST',h:{'X-API-Key':apiKey},body:{amount:250}}); t('merchant create API',r.s===200&&r.j.checkout_url.includes('/app.html#/c/')); const ref2=r.j.ref;
  r=await call('/api/create',{m:'POST',h:{'X-API-Key':'bad'},body:{amount:250}}); t('merchant create bad key 401',r.s===401);
  await call('/api/payment/method',{m:'POST',body:{ref:ref2,method:'bkash'}}); await call('/api/payment/submit',{m:'POST',body:{ref:ref2,sender:'01898765432',trx:'ZZ11YY22'}});
  r=await call('/api/device_sms',{m:'POST',h:{'X-Device-Key':dk},body:{message:'You have received Tk 250.00 from 01555000111. TrxID ZZ11YY22'}}); t('match by TrxID even with a different sender number',r.j.matched===1);

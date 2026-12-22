@@ -24,7 +24,7 @@ chk('invalid design id rejected (422)',bad)
 with sync_playwright() as p_:
     b=p_.chromium.launch(); errs=[]
     ctx=b.new_context(viewport={'width':430,'height':900},device_scale_factor=2,accept_downloads=True); pg=ctx.new_page(); pg.on('pageerror',lambda e:errs.append(str(e)))
-    pg.goto(B+'#/login'); pg.fill('[name=email]','r@e.com'); pg.fill('[name=pass]','secret123'); pg.click('button[type=submit]'); pg.wait_for_selector('.stats')
+    pg.goto(B+'app.html#/login'); pg.fill('[name=email]','r@e.com'); pg.fill('[name=pass]','secret123'); pg.click('button[type=submit]'); pg.wait_for_selector('.stats')
     chk('picker shows 10 designs',pg.locator('.dc').count()==10); chk('default design d3 is selected',pg.locator('.dc.sel').get_attribute('data-d')=='d3')
     pg.wait_for_timeout(1200); pg.locator('#dz').screenshot(path=O+'picker.png')
     pg.click('.dc[data-d=d4]'); pg.wait_for_timeout(600); chk('clicking a second design adds it (rotation of 2)',api('api/me',None,U)['user']['designs']==['d3','d4'])
@@ -34,11 +34,11 @@ with sync_playwright() as p_:
     for i in range(1,11):
         d=f'd{i}'; api('api/design',{'design':d},U); ref=paid_ref()
         c2=b.new_context(viewport={'width':430,'height':900},device_scale_factor=2); q=c2.new_page(); q.on('pageerror',lambda e:errs.append(f'{d}: {e}'))
-        q.goto(B+'#/c/'+ref); q.wait_for_selector(f'.cz.{d}',timeout=8000); q.wait_for_timeout(2600)
+        q.goto(B+'app.html#/c/'+ref); q.wait_for_selector(f'.cz.{d}',timeout=8000); q.wait_for_timeout(2600)
         chk(f'{d} renders on the real confirmed page (amount + ref shown)', '500' in q.inner_text('.cz') and ref in q.inner_text('.cz'))
         q.screenshot(path=O+f'design-{i}.png',full_page=True); c2.close()
     # receipt download + English + done button
-    api('api/design',{'design':'d1'},U); ref=paid_ref(); c3=b.new_context(viewport={'width':430,'height':900},accept_downloads=True); q=c3.new_page(); q.goto(B+'#/c/'+ref); q.wait_for_selector('.cz.d1'); q.click('[data-lang=en]'); q.wait_for_timeout(700)
+    api('api/design',{'design':'d1'},U); ref=paid_ref(); c3=b.new_context(viewport={'width':430,'height':900},accept_downloads=True); q=c3.new_page(); q.goto(B+'app.html#/c/'+ref); q.wait_for_selector('.cz.d1'); q.click('[data-lang=en]'); q.wait_for_timeout(700)
     chk('English text on design',  'Payment successful' in q.inner_text('.cz') and 'Receipt' in q.inner_text('.cz'))
     with q.expect_download() as dl: q.click('[data-rcpt]')
     chk('receipt image downloads',dl.value.suggested_filename==f'Receipt-{ref}.png'); dl.value.save_as(O+'receipt.png')

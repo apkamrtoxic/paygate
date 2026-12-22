@@ -29,8 +29,8 @@ api('api/design',{'designs':['d1','d2','d3','d4','d5','d6','d7','d8','d9','d10']
 with sync_playwright() as p:
     b=p.chromium.launch(); errs=[]
     for want,ref in zip(g[:3],allr[:3]):
-        c=b.new_context(viewport={'width':430,'height':900}); q=c.new_page(); q.on('pageerror',lambda e:errs.append(str(e))); q.goto(B+'#/c/'+ref); q.wait_for_selector('.cz'); chk(f'confirm page for payment shows its own design ({want})',q.locator(f'.cz.{want}').count()==1); c.close()
-    c=b.new_context(viewport={'width':430,'height':900},device_scale_factor=2); pg=c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto(B+'#/login'); pg.fill('[name=email]','r@e.com'); pg.fill('[name=pass]','secret123'); pg.click('button[type=submit]'); pg.wait_for_selector('.dc')
+        c=b.new_context(viewport={'width':430,'height':900}); q=c.new_page(); q.on('pageerror',lambda e:errs.append(str(e))); q.goto(B+'app.html#/c/'+ref); q.wait_for_selector('.cz'); chk(f'confirm page for payment shows its own design ({want})',q.locator(f'.cz.{want}').count()==1); c.close()
+    c=b.new_context(viewport={'width':430,'height':900},device_scale_factor=2); pg=c.new_page(); pg.on('pageerror',lambda e:errs.append(str(e))); pg.goto(B+'app.html#/login'); pg.fill('[name=email]','r@e.com'); pg.fill('[name=pass]','secret123'); pg.click('button[type=submit]'); pg.wait_for_selector('.dc')
     chk('picker shows all 10 selected with numbers',pg.locator('.dc.sel').count()==10 and pg.locator('.nxt').count()==1)
     pg.click('.dc[data-d=d10]'); pg.click('.dc[data-d=d9]'); pg.click('.dc[data-d=d8]'); pg.click('.dc[data-d=d7]'); pg.click('.dc[data-d=d5]'); pg.click('.dc[data-d=d2]'); pg.wait_for_timeout(900)
     chk('toggling off 6 leaves 4 selected',pg.locator('.dc.sel').count()==4 and api('api/me',None,U)['user']['designs']==['d1','d3','d4','d6'])

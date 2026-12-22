@@ -65,7 +65,7 @@ function authPage(kind, e) {
 <form id="f">${reg ? field('user', `name="name" placeholder="${t('আপনার নাম', 'Your name')}" required`) : ''}${field('mail', `name="email" type="email" placeholder="${t('ইমেইল', 'Email')}" required`)}
 ${field('lock', `name="pass" type="password" placeholder="${reg ? t('পাসওয়ার্ড (কমপক্ষে ৬ অক্ষর)', 'Password (at least 6 characters)') : t('পাসওয়ার্ড', 'Password')}" required`)}
 <button type="submit">${reg ? t('রেজিস্টার', 'Register') : t('লগইন', 'Log in')} ${ic('arrow', 18)}</button></form>
-<p class="muted center" style="margin-top:16px">${reg ? t('আগে থেকে অ্যাকাউন্ট আছে?', 'Already have an account?') + ` <a href="#/login">${t('লগইন', 'Log in')}</a>` : `<a href="#/register">${t('নতুন অ্যাকাউন্ট খুলুন', 'Create a new account')}</a>`}</p></div></main>`);
+<p class="muted center" style="margin-top:10px"><a href="index.html">${ic('back', 14)} ${t('ওয়েবসাইটে ফিরুন', 'Back to website')}</a></p><p class="muted center" style="margin-top:16px">${reg ? t('আগে থেকে অ্যাকাউন্ট আছে?', 'Already have an account?') + ` <a href="#/login">${t('লগইন', 'Log in')}</a>` : `<a href="#/register">${t('নতুন অ্যাকাউন্ট খুলুন', 'Create a new account')}</a>`}</p></div></main>`);
   $('#f').onsubmit = async ev => {
     ev.preventDefault(); const f = new FormData(ev.target), b = ev.target.querySelector('button');
     try { const r = await busy(b, () => api(reg ? '/api/register' : '/api/login', { body: Object.fromEntries(f) })); localStorage.setItem('tok', r.token); location.hash = '#/dashboard'; }
