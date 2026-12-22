@@ -80,7 +80,7 @@ async function req(method, path, body, headers) {
   r = await req('GET', '/api/admin/referrals', null, AH); ok('12 admin referrals', Array.isArray(r.j.items || r.j.referrals), r.j);
   // 15 support admin
   r = await req('POST', '/api/admin/admins', { email: 'support@test.bd', pass: 'supportpass1', role: 'support', name: 'Support' }, AH); ok('15 support admin create', r.j.ok || r.j.admin, r.j);
-  r = await req('POST', '/api/admin/login', { email: 'support@test.bd', password: 'supportpass1' });
+  r = await req('POST', '/api/admin/login', { password: 'supportpass1' });
   const SH = { Authorization: 'Bearer ' + r.j.token }; ok('15 support login', !!r.j.token, r.j);
   r = await req('POST', '/api/admin/settings', { announcement: 'hack' }, SH); ok('15 support blocked settings', r.status === 403, r.status);
   r = await req('GET', '/api/admin/overview', null, SH); ok('15 support can view', r.status === 200, r.status);

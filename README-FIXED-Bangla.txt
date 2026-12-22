@@ -1,4 +1,11 @@
-MyPay — Final bd1b-gap update (2026-12-22 রাত)
+Kryo Pay — Site name update (2026-12-23)
+================================================================================
+সাইটের নাম এখন Kryo Pay: হোমপেজ, অ্যাপ, ডকস, চেকআউট, ব্রাউজার টাইটেল,
+লোগো wordmark ও WooCommerce প্লাগইনে Kryo Pay দেখাবে। Admin > সাইট সেটিংস
+থেকে নাম বদলানো যাবে; খালি রাখলে Kryo Pay-ই থাকবে। Redeploy দুটোই
+(Vercel + InfinityFree), env বদলাতে হবে না।
+
+Kryo Pay — Final bd1b-gap update (2026-12-22 রাত)
 ================================================================================
 1) সাপোর্ট টিকিট: ইউজার ড্যাশবোর্ড "সাপোর্ট টিকিট" থেকে বিষয়/বিভাগ/অগ্রাধিকার/
    বার্তা দিয়ে টিকিট খুলতে পারবে; অ্যাডমিন "সাপোর্ট টিকিট" ট্যাব থেকে উত্তর দিলে
@@ -19,7 +26,7 @@ MyPay — Final bd1b-gap update (2026-12-22 রাত)
    বসালে রেফারেল অংশে ইউজার দেখতে পাবে।
 Redeploy দুটোই (Vercel + InfinityFree), env বদলাতে হবে না।
 
-MyPay — Inside-dashboard + Crypto update (2026-12-22 রাত)
+Kryo Pay — Inside-dashboard + Crypto update (2026-12-22 রাত)
 ================================================================================
 1) যাচাইয়ের ধরন (Settings > যাচাই, ফি, থিম ও Telegram): TrxID /
    Sender Number Auto / Unique Amount Auto (পরিমাণে অনন্য পয়সা, যেমন ৳100.37;
@@ -48,7 +55,7 @@ MyPay — Inside-dashboard + Crypto update (2026-12-22 রাত)
    কোনো exchanger/custody নেই। Bybit UID ম্যানুয়াল যাচাই।
 Redeploy দুটোই (Vercel + InfinityFree), env বদলাতে হবে না।
 
-MyPay — Competitor compare update (2026-12-22 রাত)
+Kryo Pay — Competitor compare update (2026-12-22 রাত)
 ================================================================================
 gateway.bd1b.com-এর সাথে তুলনা করে যোগ হয়েছে (তাদের branding/copy/দাম নেওয়া হয়নি):
 1) নতুন মাধ্যম: iPay, SureCash, mCash, myCash + Binance Pay ও Bybit (crypto:
@@ -69,7 +76,7 @@ gateway.bd1b.com-এর সাথে তুলনা করে যোগ হয�
    ফাঁকা থাকলে লুকানো — ভুয়া সংখ্যা দেখানো হয় না।
 Redeploy দুটোই (Vercel + InfinityFree), env বদলাতে হবে না।
 
-MyPay — Live-check 4 fix (2026-12-22 রাত)
+Kryo Pay — Live-check 4 fix (2026-12-22 রাত)
 ================================================================================
 1) Footer-এ TODO placeholder ইমেইল আর দেখাবে না; অ্যাডমিন প্যানেলে support email
    বসালে footer/contact-এ দেখাবে, WhatsApp/Telegram-ও অ্যাডমিন সেটিং থেকে আসবে।
@@ -81,7 +88,7 @@ MyPay — Live-check 4 fix (2026-12-22 রাত)
 4) ব্রাউজার ট্যাবের title প্রতিটি পেজ অনুযায়ী বদলাবে (Dashboard/Settings/Admin ইত্যাদি)।
 Redeploy দুটোই (Vercel + InfinityFree), env বদলাতে হবে না।
 
-MyPay — All 22 Features + Docs (2026-12-22 রাত)
+Kryo Pay — All 22 Features + Docs (2026-12-22 রাত)
 ================================================================================
 নতুন ২২টি ফিচার: ইনভয়েস, স্থায়ী পেমেন্ট পেজ (shop slug: app.html#/shop/নাম),
 কুপন/ছাড়, আংশিক পেমেন্ট (ইনভয়েসের বকেয়া), রিফান্ড অনুরোধ+অ্যাডমিন অনুমোদন,
@@ -97,7 +104,7 @@ Redeploy দুটোই: 1) Vercel-এ mypay-vercel-fixed-v2.zip-এর ফা�
 Env বদলাতে হবে না। সীমা: রিফান্ড/প্ল্যান পেমেন্ট ম্যানুয়াল (অ্যাডমিন অনুমোদন),
 রিমাইন্ডার WhatsApp লিংক দিয়ে (SMTP লাগে না), টিম সদস্য শুধু দেখতে পারে।
 
-MyPay — Big Update (2026-12-22 রাত): ধরন (Personal/Merchant/Agent/Bangla QR) + একটাই Bangla QR + User/Admin panel features + CORS fix
+Kryo Pay — Big Update (2026-12-22 রাত): ধরন (Personal/Merchant/Agent/Bangla QR) + একটাই Bangla QR + User/Admin panel features + CORS fix
 ================================================================================
 জরুরি CORS fix: kryopay.kesug.com থেকে "সার্ভারে পৌঁছানো যায়নি" আসছিল কারণ
 Vercel-এ ALLOWED_ORIGIN-এর শেষে / (slash) ছিল, ব্রাউজার সেটা মানে না।
@@ -139,7 +146,7 @@ maintenance মোড, রেজিস্ট্রেশন চালু/বন�
 ঘোষণা ব্যানার); যোগাযোগ বার্তায় উত্তর দেওয়া হয়েছে চিহ্ন; অডিট লগ খোঁজা;
 ইউজার/পেমেন্ট CSV export।
 
-MyPay — v2 Update (2026-12-22 রাত): Settings improve + SMS প্রেরকের নাম/নম্বর
+Kryo Pay — v2 Update (2026-12-22 রাত): Settings improve + SMS প্রেরকের নাম/নম্বর
 ================================================================================
 Settings পেজ আরও professional করা হয়েছে: বড় layout, এক লাইনের scrollable
 menu bar, লোগোসহ wallet row (Personal/Merchant/Agent), ১১ সংখ্যার নম্বর যাচাই,
@@ -151,7 +158,7 @@ SMS প্রেরক এখন নাম + নম্বর দুটোই ব
 নতুন তালিকায় চলে আসবে।
 Redeploy আগের মতোই: zip-এর ফাইল replace করে deploy, env বদলাতে হবে না।
 
-MyPay — v2 Update (2026-12-22): Admin login fix + Menu bar + OTP বন্ধ (SMTP নেই বলে)
+Kryo Pay — v2 Update (2026-12-22): Admin login fix + Menu bar + OTP বন্ধ (SMTP নেই বলে)
 ================================================================================
 ইমেইল পাঠানোর ব্যবস্থা (SMTP/Resend) সেট করা নেই, তাই এখন OTP verification
 বন্ধ: Register করলেই সরাসরি Dashboard খুলবে, API key একবার দেখা যাবে,
@@ -167,7 +174,7 @@ Forgot password: ইমেইল না থাকলে reset link Admin panel-�
 যাচাই: /api/health-এ এখন emailVerification: false দেখাবে।
 Redeploy আগের মতোই: zip-এর ফাইল replace করে deploy, env বদলাতে হবে না।
 
-MyPay — v2 Update (2026-12-22): Admin login fix + Menu bar
+Kryo Pay — v2 Update (2026-12-22): Admin login fix + Menu bar
 ============================================================
 
 আসল সমস্যা ছিল: /api/health চলত, কিন্তু /api/admin/login-এর মতো দুই-অংশের (nested)
@@ -195,7 +202,7 @@ section-এ, মোবাইলে hamburger menu)।
 
 নিচে আগের পুরো guide রইল (env, প্রথম সেটআপ, সীমাবদ্ধতা)।
 
-MyPay — Fixed Version Deploy Guide (বাংলা)
+Kryo Pay — Fixed Version Deploy Guide (বাংলা)
 ==========================================
 
 কী ঠিক হয়েছে (সংক্ষেপে)
@@ -223,13 +230,13 @@ MyPay — Fixed Version Deploy Guide (বাংলা)
    - WEBHOOK_SECRET              (লম্বা random লেখা)
 
    ঐচ্ছিক কিন্তু সুপারিশ করা:
-   - RESEND_API_KEY + EMAIL_FROM (যেমন MyPay <noreply@your-domain.com>) — ইমেইল verification/reset পাঠাতে।
+   - RESEND_API_KEY + EMAIL_FROM (যেমন Kryo Pay <noreply@your-domain.com>) — ইমেইল verification/reset পাঠাতে।
      অথবা SMTP_HOST + SMTP_PORT + SMTP_USER + SMTP_PASS + SMTP_FROM।
      কোনোটাই না থাকলে OTP verification বন্ধ থাকবে (Register সরাসরি চালু হবে);
      শুধু forgot-password-এর reset link Admin panel-এ দেখা যাবে।
    - EMAIL_VERIFICATION=off/on (ঐচ্ছিক) — OTP জোর করে বন্ধ/চালু করতে।
    - ADMIN_TOTP_SECRET           (authenticator app-এর 2FA secret, base32)
-   - SITE_NAME                   (ডিফল্ট MyPay)
+   - SITE_NAME                   (ডিফল্ট Kryo Pay)
    - ALLOWED_ORIGIN + FRONTEND_URL (UI InfinityFree-তে রাখলে সেই ডোমেইন)
 
 3. Env বসানোর পর অবশ্যই Redeploy করুন (Deployments > ... > Redeploy)।
@@ -287,3 +294,159 @@ OTP on/off দুই অবস্থার টেস্ট: node dev/test-otp.js
 - এনক্রিপ্টেড webhook (ঐচ্ছিক): সেটিংস > Advanced-এ নিজের webhook secret বসিয়ে AES-256-GCM এনক্রিপ্টেড payload চালু করা যায়; ডকসে PHP/Python/Node decrypt নমুনা আছে। Secret ব্যাকআপ export-এ যায় না — restore-এর পর আবার বসাতে হবে।
 - টিউটোরিয়াল ভিডিও: Admin > সাইট সেটিংসে প্রতি লাইনে "শিরোনাম | URL | ক্যাটাগরি" বসালে ড্যাশবোর্ডের Tutorials অংশে দেখাবে।
 - Deploy: আগের মতোই দুই zip-ই redeploy করুন (Vercel + InfinityFree)। Env var বদলাতে হবে না। নতুন মাধ্যম পুরনো DB-তে নিজে নিজে চালু হয়ে যাবে (একবারের migration); পরে Admin > মাধ্যম সেটিংস থেকে বন্ধ করা যাবে।
+
+নতুন আপডেট (প্রফেশনাল লোগো)
+------------------------------
+- Kryo Pay-এর নতুন প্রফেশনাল লোগো: হোমপেজ, অ্যাপ, ডকস ও চেকআউটে নতুন লোগো মার্ক; favicon ও অ্যাপ আইকন আপডেট। ফুটারে "Made by Kryo"।
+- লোগো ফাইল: public/assets/brand/ (logo-mark.svg, logo-full-light/dark.svg+png, icon 16–1024px, favicon.ico)।
+- Deploy: আগের মতোই দুই zip-ই redeploy করুন (Vercel + InfinityFree)। Env var বদলাতে হবে না।
+
+Official method logos update (2026-12-23): text-logo SVGs replaced with official brand logos in public/assets/methods/ (+coins), sources in assets/methods/SOURCES.txt. Redeploy both zips, env unchanged.
+
+[2026-12-23] Admin login: email field removed — password only (support admin password also works, no email needed). Redeploy both zips, env vars unchanged.
+
+[Update 2026-12-23] Ekadhik number + rotation + per-number receive limit:
+- Settings > Wallet numbers: ek method-e comma diye ekadhik number (01711111111, 01822222222), max 10.
+- Checkout-e number ghure ghure (kom byabohrito age) customer-ke dekhay; limit sesh number bad jay.
+- Proti number-er daily/monthly hisab alada; number bodlale notun number shunno theke shuru.
+- Personal limit dine 50,000 / mashe 300,000 (Bangladesh Bank MFS); Merchant 500,000/5,000,000; Agent 300,000/3,000,000; Bangla QR 500,000/5,000,000.
+- Admin > Site settings theke type-wise limit, user wallet theke per-method limit bodlano jay (0 = unlimited admin-e).
+- Dashboard Settings-e per-number usage bar dekhay.
+
+[2026-12-23] Limit reminder: personal limit 80%/100% hole dashboard popup + notification + Telegram reminder; method checkout e hide/block hobe na, warning badge dekhabe (limit full — may fail, try another number/method). Rotation under-limit number age nibe.
+
+[2026-12-23] Liquid Glass UI + notun admin/user feature:
+- iOS Liquid Glass look: frosted translucent card/header/menu, strong blur, aurora gradient background, dark glass mode, iOS sliding segmented control/toggle (spring animation), smooth page transition.
+- Admin notun tab: Live stats, Control center (feature flags, fraud rules, announcement/maintenance schedule, bulk action, user view-only impersonate), System health (DB/env check, auto backup schedule + ekhon-i backup).
+- User notun section: Activity feed, Export center (payments/invoices/customers/wallet CSV), API playground, Saved checkout themes preview, Quick actions, Ctrl+K search command palette, Notification preferences.
+- Deploy: ager motoi dui zip-i redeploy korun (Vercel + InfinityFree). Env var bodlate hobe na.
+
+[Update 2026-12-23] Growth features (second list, NO KYC):
+- User (#/growth menu): smart routing (least limit-used + most successful method first, recommended badge),
+  success sound + confetti toggles, customer blacklist (phone/email blocks payment creation),
+  invoice auto-reminder schedule (days before due, WhatsApp link + notification + Telegram),
+  monthly sales goal tracker, staff roles view/cashier/manager (invite-time role; cashier=payments/invoices/links,
+  manager=everything except settings/billing/team), checkout A/B test (design A/B, traffic split, conversion stats),
+  WhatsApp catalog (from e-store products, share + public catalog page #/catalog/<uid>),
+  tax/VAT report + CSV, backup schedule daily/weekly (server-made, downloadable), API IP whitelist.
+- Admin (#/admin-growth menu): merchant risk score, promo campaign page (#/promo/<id>), server cost/profit tracker,
+  churn alert (14+ days idle) + win-back message, method success-rate ranking, broadcast to merchants (by plan),
+  IP whitelist overview, webhook retry queue (auto-retry with backoff, manual retry), landing A/B headline + view/click stats.
+- No KYC document upload/approval anywhere. Redeploy both zips, env vars unchanged.
+
+[2026-12-23] Demo checkout proper flow:
+- #/demo (ba #/sandbox): nijer icchamoto amount bosano jay, Random button + quick chip (100/250/500/1000/5000) ache.
+- Gateway/method logo grid theke select (MFS/Bank/QR + Crypto tab), Submit dile asol checkout-er moto pay step: nirdeshona, demo number/UID copy, Bangla QR, crypto exact USDT, 15-min expiry timer.
+- "Ami payment korechi" -> sender number + Transaction ID (auto-fill demo button ache) -> Verify -> verifying animation -> success receipt (ref/method/amount/TrxID).
+- DEMO banner sob step-e; kono asol taka jay na, DB-te kichu lekha hoy na. Redeploy dui zip-i, env var bodlabe na.
+
+[Update 2026-12-23] Third feature list (voice notification BAD, KYC nai):
+- User (#/tools3, "Aro tools" button): PWA install + offline app shell (manifest + sw.js),
+  tip/donation checkout-e (merchant on/off, percent/custom), split payment (2-5 part, alada link, group status),
+  payment link expiry (ghonta) + password, custom invoice number format (INV-{YYYY}{MM}-{SEQ:4}),
+  expense tracker (category/month total), profit calculator (margin/break-even, save), customer review
+  (paid payment-er pore star+comment), multi-currency display (USD/EUR/GBP/INR/AED/SAR/SGD/MYR approx).
+- Admin (#/admin-tools3): merchant leaderboard (paid amount onujayi), trial-abuse detection
+  (same phone/disposable email/trial spike), auto-suspend suspicious (rule on/off + run now),
+  email campaign builder (audience all/active/plan; Resend/SMTP na thakle 0 sent, saved thakbe),
+  FAQ editor (public /api/f3-public/faq), changelog popup (version onujayi ekbar), referral-fraud detection
+  (self/same-phone/loop/burst/dead), DB storage monitor (count + approx MB), API rate limit per plan
+  (trial 30/starter 60/pro 300/business 1000 per minute, SMS-verify API-te enforce), maintenance countdown
+  (start/end + BN/EN message, site-e banner countdown).
+- Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+
+[Update 2026-12-23] Design: 10 checkout page designs (select one or rotate multiple, applied to real checkout) + 10 dashboard themes (instant apply, saved per user) in Design section. Redeploy both zips, env vars unchanged.
+
+[Update 2026-12-23] Digital product selling + fifth feature list (KYC nai, voice nai):
+- Digital product (#/digital): seller file upload (max ~2.5MB) ba Drive/download link diye product banay,
+  flash sale price + countdown, cover image, download limit + expiry days set kora jay.
+- Buyer age naam/email/mobile dey, tarpor checkout-e payment kore; payment VERIFY holei secure
+  expiring download link pay (delivery page #/delivery/<id>, email provider set thakle email-eo jay,
+  na thakle link + WhatsApp share). Seller dashboard-e order + delivery log, resend/revoke ache,
+  notification + Telegram-e khobor jay. Digital store: #/dshop/<shop-slug>, product link #/dproduct/<id>.
+- User: live visitor counter, store credit (grant + checkout-e use), first-order discount %,
+  customer referral (code, discount + credit reward), QR standee print, monthly statement
+  (print/PDF), bank reconciliation (CSV paste), team notes, auto dark schedule.
+- Admin (#/admin-digital): verified badge (merchant email diye manual), plan comparison editor,
+  blog manager (#/blog), testimonial manager, partner logos, public status page (#/status)
+  + incidents, cron monitor, cache clear, retention editor + cleanup, admin 2FA force
+  (on korle ADMIN_TOTP_SECRET env + 6-digit code lagbe — age secret set kore nio).
+- Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+
+[Update 2026-12-23] Fourth feature list (KYC nai, voice nai):
+- User (#/insights): AI sales insight (best hour/day, method, trend, forecast, BN/EN tips),
+  abandoned-checkout WhatsApp recovery (wa.me link), bundle discount (create + checkout link),
+  customer segments (VIP/repeat/new/inactive), payment calendar heatmap (90 days),
+  custom thank-you page (#/thanks/REF), store SEO editor (+ district for geo),
+  low-stock alert (threshold + notification), order tracking (#/track/REF, delivery status update),
+  gift cards (create/check/redeem/disable).
+- Admin (#/admin-insights): merchant onboarding checklist progress, canned reply templates,
+  revenue by method, geo map (district-wise merchants/revenue), plan upgrade nudge (send notification),
+  backup restore test (temp snapshot validate, live data untouched), error log viewer (server+client),
+  feature usage analytics, promo banner manager (site-wide top banner), social proof popup manager
+  (anonymized recent payments + custom messages).
+- Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+
+[Update 2026-12-23] Register terms checkbox fix: checkbox + Bangla/English terms-privacy text ek row-te flex, checkbox left-e native size, text clean wrap (mobile+desktop). Sob checkbox/radio-r full-width input style bondho. Redeploy dui zip-i, env var bodlabe na.
+
+[Copy button update] Sob copyable jinisher pashe copy icon button: API key, webhook URL, payment/invoice/referral/team link, wallet number, ref, TrxID, crypto address, UID, coupon/referral code, pairing/device key, download link, docs code. Copy hole check icon + "কপি হয়েছে" toast dekhabe. Masked API key-r pasher button chaple bujhiye dibe key lukano, notun key banale ekbar dekhabe tokhon copy korte hobe.
+
+[Homepage premium update] Hero-te Logo 5 brand, animated checkout mockup (method cycle, progress, success), 35+ official method logo wall (bank shoho), capability stats, bento features, homepage pricing, how-it-works, FAQ. Testimonials section admin theke real testimonial dilei dekhabe — fake testimonial/stats nai. Liquid Glass, mobile perfect, BN/EN. Redeploy duitai, env var bodlabe na.
+
+[Update 2026-12-23] Sixth feature list (KYC nai, voice nai):
+- User (#/sixth, "Aro tools" menu): course sell + video unlock (payment verify hole lesson khule),
+  event ticket QR (check-in + reuse block), donation page (goal bar + donor list),
+  booking calendar (slot payment, full slot block), COD advance (due hisab + delivered),
+  EMI/installment (down + monthly schedule, next installment pay link),
+  WhatsApp order link, Facebook comment keyword payment-link reply generator,
+  customer wallet/history login (#/customer, merchant credit dite pare),
+  price-drop alert (dam target-e namle email/history alert), plan gift code redeem.
+- Public: #/course/ID #/event/ID #/donate/ID #/book/ID #/cod/ID?key= #/emi/ID?key=
+  #/waorder/ID #/fbpay/ID #/pricealert/ID #/stories #/training #/regions + live chat widget.
+- Admin (#/admin-sixth): success story, demo booking confirm, affiliate contest leaderboard,
+  flash coupon campaign (real admin coupon-o toiri hoy), server region status,
+  training course lesson, live chat reply, method request approve, plan gift code generate,
+  yearly wrapped (merchant-wise total/payments).
+- Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+
+[AI setup update 2026-12-23] Docs page-er upore + dashboard API section-e "Ek click-e AI diye setup" card:
+ChatGPT / Claude / Gemini-r asol official logo shoho. "AI setup prompt copy korun" chaple ekta
+complete prompt copy hobe — jekono AI-te paste korlei AI nije jiggesh korbe API key kothay paben,
+website ki dhoroner, success/cancel/webhook URL ki, tarpor dorkari file khuje ba baniye
+checkout + webhook signature verify + /api/verify setup kore test porjonto korbe.
+Prompt-e API key thake na; key sudhu server environment variable-e bosate hobe.
+Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+
+[Mobile menu update] Mobile-e bottom nav (Home/Links/+New/Invoices/Wallet/More, admin-e Home/Checks/Payments/Users/More) + glass drawer: search, grouped sections, swipe-down/overlay/Esc close, safe-area. Desktop menu ager motoi. Redeploy both zips, env vars unchanged.
+
+[Device key modal + SMS app v2 2026-12-23] Device/API key ekhon browser alert-e ashe na —
+page-er bhitore glass modal card-e copy button shoho ashe (Esc/backdrop-e bondho).
+SMS app v2.0 source ready (sms-app/ + downloads/kryo-pay-sms-app-v2-source.zip):
+modern UI, pairing code diye connect (POST /api/devices/pair — one-time code, notun
+device key, purono key bondho), sender filter, battery unrestricted guidance.
+Ei machine-e Android SDK/JDK na thakay notun APK compile hoyni — download-e ager
+pay-sms.apk ache; Android Studio diye build kore pay-sms.apk replace korun
+(sms-app/README-Bangla.txt). Redeploy dui zip-i, env var bodlabe na.
+
+[Logo update] Aparna chose logo option 5 (black minimal geometric K, teal square). New mark/full/favicon/icons applied in both builds; theme-color #0d0d12. Redeploy both zips, env vars unchanged.
+
+[Mobile app v3 2026-12-23] Pay SMS ekhon puro Kryo Pay mobile app (v3.0, Logo 5):
+login/pairing/device-key, web data sync (dashboard stats, payments, invoices/links,
+notifications, device status, SMS log), payment approve/reject, notun link toiri,
+copy/share, SMS forwarding pause/resume. Backend: /api/mobile/sync, payment-act,
+link, sms-pause, notifications-read (user token ba X-Device-Key). Source:
+sms-app/ + downloads/kryo-pay-sms-app-v3-source.zip. Redeploy dui zip-i, env var bodlabe na.
+
+[Invoice templates update 2026-12-23] Design section-e 10-ta professional invoice
+template: Classic Indigo, Emerald Ledger, Minimal White, Dark Premium, Aurora Glass,
+Sunset Coral, Ocean Corporate, Rose Elegant, Gold Royal, Bank Formal. Preview card
+shoho; ekta bachle sob invoice-e setai, ekadhik bachle notun invoice-e ghure ghure
+asbe. Template public invoice page + Print/PDF (Print / Save PDF button)-e apply hoy.
+Plan gating: Trial prothom 2-ta, Starter 5-ta, Pro/Business 10-tai khola; lock kora
+template-er preview dekha jabe, use korte upgrade lagbe. Admin Site settings >
+Plan limits-e proti plan-e koyta template khola thakbe (1-10) bodlano jabe.
+Redeploy dui zip-i (Vercel + InfinityFree), env var bodlabe na.
+APK v3.0 compile kore pay-sms.apk duita build-ei bosano hoyeche (notun signing key:
+update na hole purono app uninstall kore install + abar login/pair).
+
+Digital Product menu update: main user menu-te Payment page-er porei Digital products (BN/EN), mobile drawer-er Main group-eo ache. Digital seller page-e professional header, design category card + mobile group header glass fix, AI setup card shudhu API section-e. Redeploy dui zip-i, env var bodlabe na.

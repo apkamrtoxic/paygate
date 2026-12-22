@@ -1,4 +1,4 @@
-# MyPay — Vercel + Upstash Redis সংস্করণ
+# Kryo Pay — Vercel + Upstash Redis সংস্করণ
 
 ব্যাকএন্ড: Vercel serverless (Node.js)  ·  ডাটাবেস: Upstash Redis  ·  UI: স্ট্যাটিক HTML/JS (বাংলা + English)
 
