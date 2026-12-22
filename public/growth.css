@@ -1,0 +1,37 @@
+/* Kryo Pay growth panel — liquid-glass friendly */
+.gx-wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.gx-h1{margin:10px 0 16px}
+.gx-card{margin:14px 0;padding:18px;border-radius:20px}
+.gx-card h2{margin:0 0 12px;font-size:18px}
+.gx-field{display:block;margin:10px 0}
+.gx-field span{display:block;font-size:13px;opacity:.75;margin-bottom:5px}
+.gx-field input,.gx-field select,.gx-card textarea,.gx-card>input,.gx-row input,.gx-row select{
+  width:100%;padding:10px 12px;border-radius:12px;border:1px solid rgba(120,130,160,.35);
+  background:rgba(255,255,255,.55);backdrop-filter:blur(14px);color:inherit;font:inherit}
+.gx-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end;margin:10px 0}
+.gx-row>*{flex:1;min-width:140px}
+.gx-row .btn{flex:0 0 auto}
+.gx-check{display:flex;gap:9px;align-items:center;margin:9px 0;cursor:pointer}
+.gx-check input{width:18px;height:18px;accent-color:#4f46e5}
+.gx-meter{height:14px;border-radius:99px;background:rgba(120,130,160,.25);overflow:hidden}
+.gx-meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#4f46e5);transition:width .6s}
+.gx-list{list-style:none;padding:0;margin:10px 0}
+.gx-list li{padding:8px 0;border-bottom:1px solid rgba(120,130,160,.2)}
+.gx-pre{white-space:pre-wrap;background:rgba(120,130,160,.12);padding:12px;border-radius:14px}
+.gx-save{width:100%;padding:14px;font-size:16px;margin-top:8px}
+.gx-toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,20px);opacity:0;z-index:9999;
+  background:#111827;color:#fff;padding:11px 18px;border-radius:99px;transition:.3s;max-width:90vw}
+.gx-toast.show{opacity:1;transform:translate(-50%,0)}
+.gx-toast.bad{background:#b91c1c}
+.gx-risk-high{color:#dc2626}.gx-risk-medium{color:#d97706}.gx-risk-low{color:#16a34a}
+.gx-promo{text-align:center;padding:44px 24px}
+.gx-coupon{display:inline-block;border:2px dashed #4f46e5;color:#4f46e5;font-weight:800;
+  letter-spacing:2px;padding:10px 22px;border-radius:14px;margin:16px 0;font-size:20px}
+.gx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:16px 0}
+.gx-product{border:1px solid rgba(120,130,160,.3);border-radius:16px;padding:14px;
+  background:rgba(255,255,255,.45);backdrop-filter:blur(12px)}
+.gx-cf{position:fixed;top:38vh;width:9px;height:14px;border-radius:3px;z-index:9998;pointer-events:none;
+  animation:gx-fall 2.2s ease-out forwards}
+@keyframes gx-fall{to{transform:translate(var(--x),46vh) rotate(640deg);opacity:0}}
+body.dark .gx-field input,body.dark .gx-field select,body.dark .gx-card textarea,
+body.dark .gx-card>input,body.dark .gx-row input,body.dark .gx-row select{background:rgba(20,24,40,.55)}

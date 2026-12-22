@@ -4,7 +4,7 @@ const H = () => window.PGH;
 const IDS = ['d1', 'd2', 'd3', 'd4', 'd5', 'd6', 'd7', 'd8', 'd9', 'd10'];
 const NAMES = () => { const t = H().t; return { d1: t('রসিদ', 'Receipt'), d2: t('সবুজ হিরো', 'Green hero'), d3: t('মিনিমাল', 'Minimal'), d4: t('ডার্ক প্রিমিয়াম', 'Dark premium'), d5: t('টাইমলাইন', 'Timeline'), d6: t('টিকিট', 'Ticket'), d7: t('অরোরা গ্লাস', 'Aurora glass'), d8: t('বোল্ড পোস্টার', 'Bold poster'), d9: t('পেস্টেল পার্টি', 'Pastel party'), d10: t('ব্যাংক অ্যাপ', 'Bank app') }; };
 const BODY = { d1: '#e4f4ee', d2: '#f1f5f9', d3: '#fff', d4: '#070b17', d5: '#f1f5f9', d6: '#0f766e', d7: '#14123a', d8: '#10b981', d9: '#fdf2f8', d10: '#f4f6fa' };
-const SAMPLE = () => ({ amount: 500, ref: 'P7B20C9E5A13', trx: '8N7A6D5EX', paidAt: Date.now(), via: 'auto', merchant: 'MyPay', method: { name: 'Nagad', logo: 'assets/logos/nagad.png' }, sender: '01712345678', returnUrl: '', createdAt: Date.now() - 240000 });
+const SAMPLE = () => ({ amount: 500, ref: 'P7B20C9E5A13', trx: '8N7A6D5EX', paidAt: Date.now(), via: 'auto', merchant: 'Kryo Pay', method: { name: 'Nagad', logo: 'assets/logos/nagad.png' }, sender: '01712345678', returnUrl: '', createdAt: Date.now() - 240000 });
 const chk = () => '<svg class="draw" viewBox="0 0 52 52"><circle class="c" cx="26" cy="26" r="24"/><path class="t" d="M14 27l8 8 16-17"/></svg>';
 const tick = () => '<svg class="tickonly" viewBox="0 0 52 52"><path class="t" d="M12 27l9 9 19-20"/></svg>';
 
@@ -23,7 +23,7 @@ function ctxOf(c) {
   return { t, esc, fmt, ic, c, when, time, timeC, meth, masked, rows, rowsA, amt: '৳ ' + fmt(c.amount), amt0: '৳ ' + Math.round(c.amount),
     auto: c.via === 'auto' ? t('অটো মিলেছে', 'Matched automatically') : t('যাচাই করা হয়েছে', 'Verified'), mname,
     title: t('পেমেন্ট সফল হয়েছে', 'Payment successful'), sub: t('আপনার টাকা সফলভাবে পাওয়া গেছে', 'Your payment was received'),
-    brand: `<a class="brand" href="#/"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">MyPay</a>`, lang: H().langSwitch(),
+    brand: `<a class="brand" href="#/"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">Kryo Pay</a>`, lang: H().langSwitch(),
     btnR: `<button type="button" class="btn b1" data-rcpt>${ic('download', 18)}${t('রসিদ', 'Receipt')}</button>`,
     btnD: c.__done !== false ? `<a class="btn b2" data-done href="${esc(c.returnUrl || '#/dashboard')}">${t('সম্পন্ন', 'Done')} ${ic('arrow', 18)}</a>` : '' };
 }
@@ -71,7 +71,7 @@ async function receipt(c) {
   g.fillStyle = '#16a34a'; g.beginPath(); g.arc(W / 2, 130, 70, 0, 7); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 12; g.lineCap = 'round'; g.lineJoin = 'round'; g.beginPath(); g.moveTo(W / 2 - 30, 132); g.lineTo(W / 2 - 8, 156); g.lineTo(W / 2 + 34, 108); g.stroke();
   g.textAlign = 'center'; g.fillStyle = '#0f172a'; g.font = `700 44px ${F}`; g.fillText(x.title, W / 2, 262); g.font = `800 76px ${F}`; g.fillStyle = '#16a34a'; g.fillText('৳ ' + fmt(c.amount), W / 2, 372);
   g.textAlign = 'left'; let y = 450; rows.forEach(r => { g.strokeStyle = '#e2e8f0'; g.lineWidth = 2; g.beginPath(); g.moveTo(70, y - 44); g.lineTo(W - 70, y - 44); g.stroke(); g.fillStyle = '#64748b'; g.font = `500 28px ${F}`; g.fillText(r[0], 70, y); g.fillStyle = '#0f172a'; g.font = `600 30px ${F}`; g.textAlign = 'right'; g.fillText(r[1], W - 70, y); g.textAlign = 'left'; y += 86; });
-  g.textAlign = 'center'; g.fillStyle = '#94a3b8'; g.font = `500 24px ${F}`; g.fillText('MyPay · ' + (c.merchant ? c.merchant + ' · ' : '') + x.auto, W / 2, Hh - 50);
+  g.textAlign = 'center'; g.fillStyle = '#94a3b8'; g.font = `500 24px ${F}`; g.fillText('Kryo Pay · ' + (c.merchant ? c.merchant + ' · ' : '') + x.auto, W / 2, Hh - 50);
   const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = 'Receipt-' + c.ref + '.png'; a.click();
 }
 function bind(root, c, id, thumb) {

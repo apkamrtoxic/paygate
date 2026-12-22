@@ -304,5 +304,46 @@ body.dark .demo-banner{background:#451a03;border-color:#92400e;color:#fde68a}
 .demo-method .lg img{max-width:100%;max-height:38px;object-fit:contain}
 .demo-method select{flex:1;padding:14px 10px}
 @media(max-width:640px){.wallet-row.crypto-row{grid-template-columns:1fr}.wallet-row.crypto-row .wallet-chip{grid-column:auto}}
-/* MyPay / Kryo Pay logo */
+/* Kryo Pay logo */
 .brand .logo-mark{width:38px;height:38px;border-radius:11px;display:block;flex:none;box-shadow:0 8px 18px rgba(79,70,229,.35)}
+
+/* receive limit rotation */
+.num-chips{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+.recv-lim{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.recv-lim input{flex:1;min-width:150px;padding:9px 11px;border:1px solid var(--line,#e2e8f0);border-radius:10px;background:transparent;color:inherit}
+.recv-usage{margin-top:12px}
+.recv-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:7px 0;border-bottom:1px dashed rgba(100,116,139,.25)}
+.recv-bar{flex:1;min-width:90px;height:8px;border-radius:99px;background:rgba(100,116,139,.18);overflow:hidden}
+.recv-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#6366f1,#14b8a6)}
+
+/* demo checkout: amount row + quick chips */
+.demo-amt-row{display:flex;gap:8px;align-items:stretch}.demo-amt-row .field{flex:1;margin:0}
+.demo-chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 4px}
+.demo-chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;cursor:pointer;transition:.2s}
+.demo-chip:hover{border-color:var(--p);color:var(--p);transform:translateY(-1px)}
+body.dark .demo-chip{background:#111827}
+
+/* checkbox/radio must never inherit the full-width text-input style (register terms row) */
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-width:18px;padding:0;margin:0;flex:0 0 auto;accent-color:var(--p);cursor:pointer;vertical-align:middle}
+.terms-check{display:flex;align-items:flex-start;gap:10px;width:100%;margin:12px 2px;font-size:14px;line-height:1.55;text-align:left;cursor:pointer}
+.terms-check input[type=checkbox]{margin-top:3px}
+.terms-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.terms-text a{white-space:normal}
+@media(max-width:480px){.terms-check{gap:9px;font-size:13.5px;margin:10px 0}}
+
+/* Secret key modal */
+.secret-modal{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(15,18,40,.45);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+.secret-card{position:relative;width:min(520px,100%);background:rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(1.7);-webkit-backdrop-filter:blur(24px) saturate(1.7);border:1px solid rgba(255,255,255,.65);border-radius:24px;padding:26px;box-shadow:0 24px 60px rgba(30,27,90,.28)}
+.secret-card h3{margin:10px 0 6px;font-size:19px}
+.secret-ic{width:46px;height:46px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#111,#0f766e);color:#fff}
+.secret-x{position:absolute;top:12px;right:12px;width:36px;height:36px;padding:0;border-radius:50%;background:rgba(0,0,0,.06);color:inherit;box-shadow:none}
+.secret-row code{word-break:break-all;font-size:13.5px}
+@media (prefers-color-scheme:dark){.secret-card{background:rgba(24,26,40,.85);color:#f3f4f6}}
+
+/* header name never wraps (desktop + mobile) */
+.topbar{gap:12px}
+.brand{white-space:nowrap;flex:none;flex-shrink:0}
+.brand .logo-mark{flex:none}
+.topbar .tr{flex:none;flex-shrink:0}
+.topbar .lang,.topbar .theme-btn,.topbar .top-link{flex:none;white-space:nowrap}
+@media(max-width:640px){.topbar{padding:12px 14px;gap:8px}.brand{font-size:17px;gap:7px}.brand .logo-mark{width:32px;height:32px;border-radius:10px}.topbar .tr{gap:6px}.topbar .lang{padding:3px 4px 3px 7px}.topbar .lang a{padding:4px 7px!important;font-size:12px}}

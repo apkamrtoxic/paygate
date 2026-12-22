@@ -1,0 +1,26 @@
+/* Kryo Pay fourth feature list */
+.f4-wrap{display:grid;gap:16px}
+.f4-card h2{margin-top:0}
+.f4-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.f4-field{display:grid;gap:5px;margin:8px 0;font-size:14px}
+.f4-field input,.f4-field textarea,.f4-field select{padding:10px 12px;border-radius:12px;border:1px solid rgba(120,120,160,.35);background:rgba(255,255,255,.55);color:inherit;width:100%;box-sizing:border-box}
+.f4-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+.f4-table{width:100%;border-collapse:collapse;font-size:14px}
+.f4-table td,.f4-table th{padding:7px 8px;border-bottom:1px solid rgba(120,120,160,.2);text-align:left}
+.f4-heat{display:grid;grid-template-columns:repeat(auto-fill,minmax(14px,1fr));gap:3px}
+.f4-heat i{display:block;aspect-ratio:1;border-radius:4px;background:rgba(99,102,241,.12)}
+.f4-bar{height:10px;border-radius:99px;background:rgba(99,102,241,.15);overflow:hidden;min-width:90px}
+.f4-bar i{display:block;height:100%;background:linear-gradient(90deg,#6366f1,#14b8a6)}
+.f4-badge{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(99,102,241,.16);font-size:12px}
+.f4-toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,20px);opacity:0;transition:.3s;background:#111827;color:#fff;padding:11px 18px;border-radius:99px;z-index:9999;max-width:90vw}
+.f4-toast.show{opacity:1;transform:translate(-50%,0)}
+.f4-toast.bad{background:#b91c1c}
+#f4-promo{position:relative;z-index:60;text-align:center;padding:9px 14px;color:#fff;font-weight:600}
+#f4-promo a{color:#fff;text-decoration:underline}
+#f4-proof{position:fixed;left:16px;bottom:16px;z-index:9998;max-width:min(340px,86vw);padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.72);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 12px 40px rgba(0,0,0,.18);color:#111827;transform:translateY(24px);opacity:0;transition:.45s cubic-bezier(.2,.9,.25,1.2);font-size:14px}
+#f4-proof.show{transform:none;opacity:1}
+@media(prefers-color-scheme:dark){#f4-proof{background:rgba(20,22,38,.72);color:#f3f4f6}
+.f4-field input,.f4-field textarea,.f4-field select{background:rgba(20,22,38,.55)}}
+
+/* checkbox/radio native size inside form grids */
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-width:18px;padding:0;flex:0 0 auto;accent-color:#4f46e5}

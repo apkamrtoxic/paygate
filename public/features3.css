@@ -1,0 +1,24 @@
+/* Kryo Pay features3 — PWA/tip/split/link/expense/profit/review/currency + admin tools */
+.f3-wrap{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+.f3-card{background:var(--card,rgba(255,255,255,.72));border:1px solid var(--border,rgba(0,0,0,.08));border-radius:18px;padding:18px;margin:14px 0;backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
+.f3-card h3{margin:0 0 10px;font-size:17px}
+.f3-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.f3-row label{display:flex;flex-direction:column;gap:4px;font-size:13px;flex:1;min-width:140px}
+.f3-in{padding:10px 12px;border:1px solid var(--border,#ccc);border-radius:12px;background:rgba(255,255,255,.6);font:inherit}
+.f3-btn{padding:10px 18px;border:0;border-radius:12px;background:linear-gradient(135deg,#4f46e5,#7c3aed,#0d9488);color:#fff;font-weight:600;cursor:pointer}
+.f3-btn.ghost{background:rgba(127,127,127,.15);color:inherit}
+.f3-table{width:100%;border-collapse:collapse;font-size:14px}
+.f3-table td,.f3-table th{padding:8px;border-bottom:1px solid rgba(127,127,127,.18);text-align:left}
+.f3-muted{opacity:.7;font-size:13px}
+.f3-badge{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(217,119,6,.16);color:#b45309;font-size:12px;font-weight:600}
+.f3-tipbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.f3-tipbar button{padding:8px 16px;border-radius:99px;border:1px solid rgba(127,127,127,.35);background:rgba(255,255,255,.55);cursor:pointer;font:inherit}
+.f3-tipbar button.on{background:#4f46e5;color:#fff;border-color:#4f46e5}
+.f3-modal{position:fixed;inset:0;background:rgba(10,10,30,.45);display:flex;align-items:center;justify-content:center;z-index:9999;padding:16px}
+.f3-modal-box{background:rgba(255,255,255,.92);color:#111;border-radius:22px;padding:24px;max-width:460px;width:100%;backdrop-filter:blur(24px);box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.f3-maint{position:sticky;top:0;z-index:9000;background:linear-gradient(90deg,#b45309,#dc2626);color:#fff;text-align:center;padding:9px 12px;font-weight:600;font-size:14px}
+.f3-stars button{font-size:26px;background:none;border:0;cursor:pointer;color:#d1d5db;padding:2px}
+.f3-stars button.on{color:#f59e0b}
+.f3-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:#111827;color:#fff;padding:11px 20px;border-radius:99px;z-index:10000;opacity:0;transition:.3s;font-size:14px}
+.f3-toast.show{opacity:1;transform:translate(-50%,0)}
+.f3-toast.bad{background:#dc2626}

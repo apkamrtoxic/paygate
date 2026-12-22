@@ -1,0 +1,74 @@
+/* Kryo Pay features20 — glass-friendly, works over liquid-glass theme */
+.fx-page{max-width:1180px;margin:0 auto;padding:18px 14px 60px}
+.fx-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.fx-head h1{font-size:24px;margin:0;flex:1}
+.fx-back{text-decoration:none;font-weight:600;opacity:.85}
+.fx-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.fx-card{background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);
+  border:1px solid rgba(255,255,255,.6);border-radius:20px;padding:18px;box-shadow:0 10px 34px rgba(31,38,135,.14)}
+html[data-theme="dark"] .fx-card,body.dark .fx-card{background:rgba(20,22,38,.55);border-color:rgba(255,255,255,.14)}
+.fx-card h2{font-size:17px;margin:0 0 12px}
+.fx-center{text-align:center;max-width:440px;margin:40px auto}
+.fx-big{font-size:40px;font-weight:800;margin:10px 0}
+.fx-btn{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border:0;border-radius:12px;padding:9px 16px;
+  font-weight:700;cursor:pointer;transition:transform .18s cubic-bezier(.34,1.56,.64,1),box-shadow .18s}
+.fx-btn:hover{transform:translateY(-1px);box-shadow:0 8px 20px rgba(79,70,229,.35)}
+.fx-btn:active{transform:scale(.97)}
+.fx-btn.ghost{background:rgba(127,127,160,.14);color:inherit;border:1px solid rgba(127,127,160,.3)}
+.fx-btn.danger{color:#dc2626}
+.fx-btn.big{font-size:18px;padding:14px 28px;border-radius:16px}
+.fx-row{display:flex;align-items:center;gap:10px;padding:7px 0;flex-wrap:wrap}
+.fx-grow{flex:1;min-width:140px}
+.fx-form{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.fx-form input,.fx-row input,.fx-row select{padding:9px 12px;border-radius:11px;border:1px solid rgba(127,127,160,.35);
+  background:rgba(255,255,255,.6);color:inherit;font:inherit}
+html[data-theme="dark"] .fx-form input,body.dark .fx-form input,
+html[data-theme="dark"] .fx-row input,body.dark .fx-row input{background:rgba(255,255,255,.08)}
+.fx-chip{display:inline-block;padding:2px 10px;border-radius:999px;background:rgba(99,102,241,.15);font-size:12px;font-weight:700}
+.fx-chip.warn{background:rgba(245,158,11,.22);color:#b45309}
+.fx-chip.danger{background:rgba(220,38,38,.16);color:#dc2626}
+.fx-note{font-size:12px;opacity:.75;line-height:1.55}
+.fx-empty{opacity:.7}
+.fx-limit{padding:10px 0;border-bottom:1px dashed rgba(127,127,160,.3)}
+.fx-limit-head{display:flex;gap:8px;align-items:center;margin-bottom:6px;flex-wrap:wrap}
+.fx-bar-wrap{height:9px;border-radius:99px;background:rgba(127,127,160,.2);overflow:hidden;margin:4px 0 2px}
+.fx-bar{height:100%;border-radius:99px;background:linear-gradient(90deg,#22c55e,#14b8a6);transition:width .6s cubic-bezier(.22,1,.36,1)}
+.fx-bar.warn{background:linear-gradient(90deg,#f59e0b,#f97316)}
+.fx-bar.full{background:linear-gradient(90deg,#ef4444,#dc2626)}
+.fx-table{width:100%;border-collapse:collapse;font-size:13px}
+.fx-table th,.fx-table td{padding:6px 8px;border-bottom:1px solid rgba(127,127,160,.18);text-align:left;vertical-align:top}
+.fx-scroll{overflow-x:auto}
+.fx-lim{width:86px;padding:6px 8px;border-radius:9px;border:1px solid rgba(127,127,160,.35);background:rgba(255,255,255,.55);color:inherit}
+.fx-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.fx-stat{background:rgba(99,102,241,.1);border-radius:14px;padding:12px;text-align:center}
+.fx-stat b{display:block;font-size:19px}
+.fx-stat span{font-size:12px;opacity:.75}
+.fx-code{background:rgba(10,10,25,.88);color:#a5f3fc;border-radius:14px;padding:14px;overflow:auto;font-size:12px;max-height:260px}
+.fx-phone{--fx-brand:#4f46e5;max-width:300px;margin:14px auto;border-radius:30px;padding:22px;text-align:center;
+  background:rgba(255,255,255,.75);backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.7);
+  box-shadow:0 18px 44px rgba(31,38,135,.22);transition:background .3s}
+.fx-phone.dark{background:rgba(15,17,32,.9);color:#fff}
+.fx-phone-head{font-weight:800}
+.fx-phone-amt{font-size:34px;font-weight:800;color:var(--fx-brand);margin:12px 0}
+.fx-phone-methods{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.fx-phone-methods span{padding:6px 12px;border-radius:99px;background:rgba(127,127,160,.16);font-size:13px;font-weight:600}
+.fx-phone-pay{background:var(--fx-brand);color:#fff;border:0;border-radius:14px;padding:13px 30px;font-weight:800;cursor:pointer;width:100%}
+.fx-palette{position:fixed;inset:0;background:rgba(10,10,25,.45);backdrop-filter:blur(8px);z-index:9999;display:flex;justify-content:center;padding-top:12vh}
+.fx-palette-box{width:min(560px,92vw);height:fit-content;background:rgba(255,255,255,.82);backdrop-filter:blur(24px) saturate(170%);
+  border-radius:20px;border:1px solid rgba(255,255,255,.7);box-shadow:0 30px 70px rgba(0,0,0,.35);overflow:hidden}
+html[data-theme="dark"] .fx-palette-box,body.dark .fx-palette-box{background:rgba(22,24,42,.88);color:#fff}
+.fx-palette-box input{width:100%;box-sizing:border-box;padding:17px 20px;border:0;outline:0;font-size:17px;background:transparent;color:inherit}
+.fx-palette-list{max-height:46vh;overflow:auto;padding:6px}
+.fx-palette-item{display:block;width:100%;text-align:left;padding:11px 14px;border:0;border-radius:12px;background:transparent;color:inherit;cursor:pointer;font:inherit}
+.fx-palette-item.sel{background:rgba(99,102,241,.18)}
+.fx-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:rgba(17,24,39,.92);color:#fff;
+  padding:12px 20px;border-radius:14px;z-index:10000;opacity:0;transition:all .3s cubic-bezier(.22,1,.36,1);max-width:90vw}
+.fx-toast.show{opacity:1;transform:translate(-50%,0)}
+.fx-toast.bad{background:rgba(185,28,28,.95)}
+.fx-heat{border-collapse:collapse;font-size:10px}
+.fx-heat th,.fx-heat td{padding:3px 4px;text-align:center;border-radius:4px;min-width:20px}
+.fx-menu-link{font-weight:700}
+@media(max-width:560px){.fx-grid{grid-template-columns:1fr}.fx-head h1{font-size:20px}}
+
+/* checkbox/radio native size inside form grids */
+input[type=checkbox],input[type=radio]{width:18px;height:18px;min-width:18px;padding:0;flex:0 0 auto;accent-color:#4f46e5}

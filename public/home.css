@@ -1,0 +1,73 @@
+/* Kryo Pay homepage premium layer — Liquid Glass, animated mockup, mobile-first */
+.hero{padding:84px 0 72px;background:radial-gradient(900px 480px at 88% -10%,rgba(0,191,166,.28),transparent 60%),radial-gradient(820px 460px at -8% 25%,rgba(124,58,237,.30),transparent 60%),radial-gradient(640px 380px at 55% 115%,rgba(236,72,153,.20),transparent 60%),transparent}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(79,70,229,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(79,70,229,.055) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(75% 70% at 50% 35%,#000,transparent);pointer-events:none}
+.hero .wrapx{position:relative}
+.hero h1{font-size:clamp(34px,5.2vw,58px);line-height:1.14;letter-spacing:-1.4px}
+.hero h1 em{font-style:normal;background:linear-gradient(92deg,#4338ca,#9333ea 55%,#00a88f);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .lead{font-size:clamp(16px,2vw,19px)}
+.hero-brand{display:inline-flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:99px;background:rgba(255,255,255,.55);backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.7);box-shadow:0 14px 34px -16px rgba(30,41,90,.45),inset 0 1px 0 rgba(255,255,255,.8);margin-bottom:18px}
+.hero-brand img{width:40px;height:40px;border-radius:12px}
+.hero-brand b{font-size:17px;letter-spacing:-.3px}.hero-brand small{display:block;color:var(--mut);font-size:11.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase}
+.hero .cta .btn{box-shadow:0 18px 36px -16px rgba(79,70,229,.65)}
+/* animated checkout mockup */
+.mockwrap{perspective:1100px}
+.mock{width:min(340px,92vw);border-radius:34px;padding:22px;background:rgba(255,255,255,.62)!important;backdrop-filter:blur(26px) saturate(1.8);-webkit-backdrop-filter:blur(26px) saturate(1.8);border:1px solid rgba(255,255,255,.75)!important;box-shadow:0 50px 90px -34px rgba(30,41,90,.55),inset 0 1px 0 rgba(255,255,255,.85);transition:transform .35s ease}
+.mock::before{content:"";display:block;width:96px;height:6px;border-radius:99px;background:rgba(15,23,42,.16);margin:-8px auto 14px}
+.mock .mh b{display:inline-flex;align-items:center;gap:7px;color:#0f172a}
+.mock .mh b img{width:22px;height:22px;border-radius:6px}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 0 rgba(22,163,74,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+.mock .mamt{background:linear-gradient(135deg,#111827,#312e81 55%,#0f766e);border-radius:22px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.mock .mm span{transition:.3s;opacity:.55;filter:saturate(.7)}
+.mock .mm span.sel{opacity:1;filter:none;border-color:#00a88f;background:rgba(204,251,241,.75);transform:translateY(-3px) scale(1.04);box-shadow:0 14px 26px -14px rgba(0,168,143,.8)}
+.mock-method{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--mut);margin:2px 2px 10px}
+.mock-method b{color:#0f172a}
+.mock-progress{height:7px;border-radius:99px;background:rgba(15,23,42,.09);overflow:hidden;margin:12px 0}
+.mock-progress i{display:block;height:100%;width:18%;border-radius:99px;background:linear-gradient(90deg,#4f46e5,#00bfa6);transition:width .7s cubic-bezier(.32,1.25,.35,1)}
+.mock-steps{display:flex;justify-content:space-between;font-size:11px;font-weight:700;color:#94a3b8;margin-bottom:12px}
+.mock-steps span.on{color:#0f766e}
+.mock .mok{transition:.4s}
+.mock.done .mok{background:rgba(220,252,231,.85);transform:scale(1.02)}
+.chip{background:rgba(255,255,255,.62)!important;backdrop-filter:blur(18px) saturate(1.7);-webkit-backdrop-filter:blur(18px) saturate(1.7);border:1px solid rgba(255,255,255,.75);box-shadow:0 20px 40px -18px rgba(30,41,90,.5)}
+.chip.c3{left:-8px;bottom:38px;animation:floaty 7s 1.2s ease-in-out infinite}
+.chip.c4{right:-4px;top:44%;animation:floaty 6.4s .6s ease-in-out infinite}
+/* methods wall */
+.methods{background:transparent}
+.methods .lg2 span{background:rgba(255,255,255,.58);backdrop-filter:blur(16px) saturate(1.6);-webkit-backdrop-filter:blur(16px) saturate(1.6);border:1px solid rgba(255,255,255,.7);border-radius:18px;min-width:104px;height:58px}
+.methods .lg2 img{max-height:40px;max-width:96px}
+/* capability stats */
+.capstats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:8px}
+.capstat{text-align:center;padding:26px 14px;border-radius:26px;background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 44px -24px rgba(30,41,90,.45),inset 0 1px 0 rgba(255,255,255,.8)}
+.capstat b{display:block;font-size:clamp(28px,4vw,42px);letter-spacing:-1.2px;background:linear-gradient(92deg,#4338ca,#0f766e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.capstat span{color:var(--mut);font-weight:600;font-size:14px}
+/* bento + testimonials */
+.bento .card{min-height:100%}
+.bento .card:hover,.tcard:hover{transform:translateY(-5px)}
+.bento .card,.tcard{transition:transform .3s}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.tcard{padding:26px;border-radius:26px;background:rgba(255,255,255,.55);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.7);box-shadow:0 22px 44px -24px rgba(30,41,90,.45)}
+.tcard .stars{color:#f59e0b;letter-spacing:3px;font-size:17px}
+.tcard p{color:#334155;line-height:1.65}
+.tcard b{display:block;margin-top:14px}.tcard small{color:var(--mut)}
+.home-pricing .plan{background:rgba(255,255,255,.58);backdrop-filter:blur(22px) saturate(1.7);-webkit-backdrop-filter:blur(22px) saturate(1.7);border:1px solid rgba(255,255,255,.72);box-shadow:0 26px 52px -28px rgba(30,41,90,.5)}
+.home-pricing .plan.pop{background:linear-gradient(165deg,rgba(49,46,129,.94),rgba(109,40,217,.92) 60%,rgba(15,118,110,.9));color:#fff}
+.home-pricing .plan.pop .d,.home-pricing .plan.pop li{color:rgba(255,255,255,.86)}
+.home-pricing .plan.pop .btn.pri{background:#fff;color:#4338ca}
+.trial-note{text-align:center;color:var(--mut);margin-top:20px;font-weight:600}
+@media(max-width:980px){.capstats{grid-template-columns:1fr 1fr}.tgrid{grid-template-columns:1fr}.chip.c3{left:0}.chip.c4{right:0}}
+@media(max-width:640px){
+ .hero{padding:40px 0 46px}.hero .cta{display:grid;grid-template-columns:1fr}.hero .cta .btn{justify-content:center;width:100%}
+ .hero-brand{margin-bottom:14px}.mockwrap{margin-top:26px}.chip{display:inline-flex!important;font-size:12px;padding:8px 11px}
+ .chip.c1{left:0;top:-16px}.chip.c2{right:0;bottom:-14px}.chip.c3,.chip.c4{display:none!important}
+ .methods .lg2{gap:9px}.methods .lg2 span{min-width:82px;height:50px;padding:5px 9px;border-radius:15px}.methods .lg2 img{max-height:34px;max-width:72px}
+ .capstats{gap:11px}.capstat{padding:20px 8px;border-radius:21px}
+ .band .btn{width:100%;justify-content:center;margin:6px 0!important}
+}
+@media(prefers-reduced-motion:reduce){.mock,.chip,.live-dot{animation:none!important;transition:none!important}}
+@media(prefers-reduced-transparency:reduce){.mock,.chip,.capstat,.tcard,.methods .lg2 span,.home-pricing .plan{background:#fff!important;backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* hero brand name one line */
+.hero-brand{white-space:nowrap;max-width:100%}
+.hero-brand b,.hero-brand small{white-space:nowrap}
+.hero-brand img{flex:none}
+@media(max-width:480px){.hero-brand{gap:9px;padding:7px 13px 7px 7px}.hero-brand img{width:34px;height:34px}.hero-brand b{font-size:15px}.hero-brand small{font-size:10px;letter-spacing:.1em}}

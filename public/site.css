@@ -71,5 +71,20 @@ footer .copy{border-top:1px solid rgba(255,255,255,.1);margin-top:36px;padding-t
 .wa-float:hover{transform:translateY(-2px);box-shadow:0 20px 40px -10px rgba(22,163,74,.75)}
 .wa-float svg{flex:none}
 @media(max-width:640px){.statsgrid{grid-template-columns:1fr}.wa-float{right:14px;bottom:14px;padding:12px 15px 12px 13px}}
-/* MyPay / Kryo Pay logo */
+/* Kryo Pay logo */
 .brand .logo-mark{width:38px;height:38px;border-radius:11px;display:block;flex:none;box-shadow:0 8px 18px rgba(79,70,229,.35)}
+
+/* header name never wraps (desktop + mobile) */
+.brand{white-space:nowrap;flex:none;flex-shrink:0}
+.brand [data-brand],.brand span{white-space:nowrap}
+.brand .logo-mark{flex:none}
+.nav .wrapx{max-width:1240px;gap:12px}
+.nav nav{margin-left:4px;min-width:0}
+.nav nav a{white-space:nowrap;padding:8px 10px;font-size:14.5px}
+.nr{flex:none;flex-shrink:0;gap:8px}
+.nr .lang,.nr .btn{flex:none}
+@media(max-width:1180px){.nav nav a{padding:8px 7px;font-size:13.5px}.brand{font-size:18px;gap:8px}.brand .logo-mark{width:34px;height:34px}.lang a{padding:5px 8px}.nr .btn.sm{padding:8px 12px}}
+@media(max-width:1020px){.nav nav{position:absolute;top:68px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);flex-direction:column;padding:10px 16px 16px;margin:0;display:none;box-shadow:0 20px 30px -20px rgba(15,23,42,.3)}.nav nav.open{display:flex}.nav nav a{padding:13px 12px;font-size:15px}.burger{display:grid;place-items:center;flex:none}.nr .btn.sec{display:none}.mnav-login{display:block}}
+@media(max-width:640px){.nav .wrapx{gap:8px;padding:0 14px}.brand{font-size:17px;gap:7px}.brand .logo-mark{width:32px;height:32px;border-radius:10px}.lang a{padding:4px 7px;font-size:12px}.nr{gap:6px}.nr .btn.pri{padding:8px 11px;font-size:13px}.burger{width:38px;height:38px}}
+@media(max-width:480px){.nr .btn.pri{display:none}}
+footer .brand{white-space:nowrap}

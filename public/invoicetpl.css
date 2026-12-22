@@ -1,0 +1,65 @@
+/* Kryo Pay — 10 professional invoice templates (i1..i10), plan-gated */
+.invgal{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}
+.invcard.locked .invmock{filter:saturate(.55);opacity:.82}
+.invlock{position:absolute;top:6px;left:6px;z-index:3;background:#0f172a;color:#fff;font-size:10px;font-weight:800;padding:3px 8px;border-radius:99px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+/* mini invoice paper mock */
+.invmock{--iv1:#4f46e5;--iv2:#7c3aed;--ivbg:#fff;--ivink:#0f172a;--ivline:#e2e8f0;--ivsoft:#eef2ff;--ivrad:14px;
+  border-radius:var(--ivrad);overflow:hidden;border:1px solid rgba(15,23,42,.1);background:var(--ivbg);color:var(--ivink);font-size:10px;box-shadow:0 8px 20px -12px rgba(15,23,42,.35)}
+.invmock .ih{display:flex;align-items:center;gap:7px;padding:10px 11px;background:linear-gradient(135deg,var(--iv1),var(--iv2));color:#fff}
+.invmock .ilogo{width:24px;height:24px;border-radius:7px;background:rgba(255,255,255,.2);display:grid;place-items:center;font-weight:900;font-size:14px;flex:none}
+.invmock .ih b{display:block;font-size:12px;line-height:1.1}.invmock .ih small{opacity:.85;font-size:7.5px;letter-spacing:.08em}
+.invmock .ititle{margin-left:auto;text-align:right;font-weight:900;letter-spacing:.06em;font-size:12px}.invmock .ititle small{display:block;font-weight:600;opacity:.85;letter-spacing:0}
+.invmock .imeta{display:flex;gap:8px;justify-content:space-between;padding:9px 11px 4px;color:color-mix(in srgb,var(--ivink) 62%,transparent)}
+.invmock .imeta b{display:block;color:var(--ivink);font-size:10.5px;margin-top:1px}
+.invmock .irow{display:grid;grid-template-columns:1fr 34px 58px;gap:6px;padding:6px 11px;border-top:1px solid var(--ivline)}
+.invmock .irow span:last-child{text-align:right;font-weight:700}.invmock .irow span:nth-child(2){text-align:center}
+.invmock .ihd{background:var(--ivsoft);font-weight:800;color:var(--iv1);border-top:none;margin-top:7px}
+.invmock .itot{display:flex;justify-content:space-between;align-items:center;margin:8px 11px;padding:9px 11px;border-radius:10px;background:linear-gradient(135deg,var(--iv1),var(--iv2));color:#fff}
+.invmock .itot b{font-size:15px}
+.invmock .ifoot{padding:0 11px 10px;text-align:center;opacity:.65;font-size:9px}
+.invmock.big{font-size:13px}.invmock.big .ih{padding:16px}.invmock.big .ih b{font-size:17px}.invmock.big .ititle{font-size:18px}
+.invmock.big .irow{padding:10px 16px;grid-template-columns:1fr 50px 90px}.invmock.big .imeta{padding:14px 16px 6px}
+.invmock.big .itot{margin:12px 16px;padding:13px 16px}.invmock.big .itot b{font-size:22px}.invmock.big .ifoot{padding-bottom:16px}
+.invmodal .box{max-width:560px}
+/* template palettes */
+.invmock.i1{--iv1:#4f46e5;--iv2:#7c3aed;--ivsoft:#eef2ff}
+.invmock.i2{--iv1:#047857;--iv2:#10b981;--ivsoft:#ecfdf5;--ivrad:18px}
+.invmock.i3{--iv1:#0f172a;--iv2:#475569;--ivsoft:#f1f5f9;--ivrad:6px}
+.invmock.i4{--iv1:#6366f1;--iv2:#a855f7;--ivbg:#0b1120;--ivink:#f1f5f9;--ivline:#1f2937;--ivsoft:#1e293b;--ivrad:20px}
+.invmock.i5{--iv1:#06b6d4;--iv2:#8b5cf6;--ivbg:linear-gradient(150deg,#eff6ff,#fdf4ff);--ivsoft:rgba(139,92,246,.12);--ivrad:24px}
+.invmock.i6{--iv1:#f97316;--iv2:#ec4899;--ivsoft:#fff7ed;--ivrad:18px}
+.invmock.i7{--iv1:#0369a1;--iv2:#0284c7;--ivsoft:#f0f9ff;--ivrad:10px}
+.invmock.i8{--iv1:#be123c;--iv2:#f472b6;--ivsoft:#fff1f2;--ivrad:20px}
+.invmock.i9{--iv1:#92400e;--iv2:#f59e0b;--ivbg:#fffbeb;--ivink:#451a03;--ivline:#fde68a;--ivsoft:#fef3c7;--ivrad:12px}
+.invmock.i10{--iv1:#1e3a8a;--iv2:#1d4ed8;--ivsoft:#eff6ff;--ivrad:4px}
+/* ===== applied to real invoice page ===== */
+body.inv-on{--iv1:#4f46e5;--iv2:#7c3aed;--ivbg:#fff;--ivink:#0f172a;--ivline:#e2e8f0;--ivsoft:#eef2ff;--ivrad:20px}
+body.inv-i1{--iv1:#4f46e5;--iv2:#7c3aed;--ivsoft:#eef2ff}
+body.inv-i2{--iv1:#047857;--iv2:#10b981;--ivsoft:#ecfdf5;--ivrad:26px}
+body.inv-i3{--iv1:#0f172a;--iv2:#475569;--ivsoft:#f1f5f9;--ivrad:10px}
+body.inv-i4{--iv1:#6366f1;--iv2:#a855f7;--ivbg:#0b1120;--ivink:#f1f5f9;--ivline:#1f2937;--ivsoft:#1e293b;--ivrad:26px}
+body.inv-i5{--iv1:#06b6d4;--iv2:#8b5cf6;--ivbg:linear-gradient(150deg,#eff6ff,#fdf4ff);--ivsoft:rgba(139,92,246,.12);--ivrad:32px}
+body.inv-i6{--iv1:#f97316;--iv2:#ec4899;--ivsoft:#fff7ed;--ivrad:24px}
+body.inv-i7{--iv1:#0369a1;--iv2:#0284c7;--ivsoft:#f0f9ff;--ivrad:14px}
+body.inv-i8{--iv1:#be123c;--iv2:#f472b6;--ivsoft:#fff1f2;--ivrad:26px}
+body.inv-i9{--iv1:#92400e;--iv2:#f59e0b;--ivbg:#fffbeb;--ivink:#451a03;--ivline:#fde68a;--ivsoft:#fef3c7;--ivrad:16px}
+body.inv-i10{--iv1:#1e3a8a;--iv2:#1d4ed8;--ivsoft:#eff6ff;--ivrad:8px}
+body.inv-on .wrap .card.inv-sheet{background:var(--ivbg)!important;color:var(--ivink);border-radius:var(--ivrad);border:1px solid var(--ivline)!important}
+body.inv-i5 .wrap .card.inv-sheet{backdrop-filter:blur(24px) saturate(1.8);-webkit-backdrop-filter:blur(24px) saturate(1.8)}
+body.inv-on .inv-sheet .hero{background:linear-gradient(135deg,var(--iv1),var(--iv2))!important;border-radius:calc(var(--ivrad) - 6px)}
+body.inv-on .inv-sheet table thead th{background:var(--ivsoft);color:var(--iv1)}
+body.inv-on .inv-sheet .kv{border-bottom:1px dashed var(--ivline)}
+body.inv-on .inv-sheet button:not(.ghost):not(.small){background:linear-gradient(135deg,var(--iv1),var(--iv2))!important;border:none;color:#fff}
+body.inv-i4 .inv-sheet .muted{color:#94a3b8}
+body.inv-i4 .inv-sheet input{background:#0f172a;color:#f1f5f9;border-color:#334155}
+.inv-printbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:13px}
+/* ===== print / PDF ===== */
+@media print{
+  body.inv-on{background:#fff!important}
+  body.inv-on .bg,body.inv-on .topbar,body.inv-on .menubar,body.inv-on .mobilemenu,body.inv-on .inv-printbar,
+  body.inv-on #inv-pay,body.inv-on .secure,body.inv-on footer,body.inv-on .toast{display:none!important}
+  body.inv-on main.wrap{max-width:100%;padding:0;margin:0}
+  body.inv-on .wrap .card.inv-sheet{box-shadow:none!important;border:1px solid #cbd5e1!important;border-radius:12px;page-break-inside:avoid}
+  body.inv-on .inv-sheet .hero{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  @page{margin:14mm}
+}

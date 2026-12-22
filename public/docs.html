@@ -1,10 +1,11 @@
 <!doctype html>
 <html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ডকুমেন্টেশন — MyPay</title>
-<meta name="description" content="MyPay সেটআপ গাইড: ওয়ালেট, Bangla QR, SMS ডিভাইস, পেমেন্ট লিংক ও API integration।">
-<meta name="theme-color" content="#4f46e5">
+<title>ডকুমেন্টেশন — Kryo Pay</title>
+<meta name="description" content="Kryo Pay সেটআপ গাইড: ওয়ালেট, Bangla QR, SMS ডিভাইস, পেমেন্ট লিংক ও API integration।">
+<meta name="theme-color" content="#0d0d12">
 <script>try{document.documentElement.lang=localStorage.getItem('lang')||'bn'}catch(e){}</script>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png">
+<link rel="stylesheet" href="copybtn.css"><link rel="stylesheet" href="aisetup.css">
 <style>
 :root{--p:#4f46e5;--p2:#7c3aed;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--ok:#16a34a;--bg:#f8fafc;--code:#0f172a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Inter','Hind Siliguri',system-ui,-apple-system,'Noto Sans Bengali',sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -12,7 +13,7 @@ html[lang=bn] [data-l=en],html[lang=en] [data-l=bn]{display:none!important}
 a{color:var(--p);text-decoration:none}a:hover{text-decoration:underline}
 .top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
 .top .in{max-width:1240px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}.brand:hover{text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink);white-space:nowrap;flex:none;flex-shrink:0}.brand:hover{text-decoration:none}
 .brand .logo-mark{width:36px;height:36px;border-radius:11px;display:block;flex:none;box-shadow:0 8px 18px rgba(79,70,229,.35)}.brand .bi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 8px 18px rgba(79,70,229,.35)}
 .top .ttl{color:var(--mut);font-weight:600;font-size:14.5px;border-left:1px solid var(--line);padding-left:16px}
 .top .sp{flex:1}
@@ -99,11 +100,12 @@ footer a{color:#cbd5e1}
   .hero{padding:28px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head>
+</style><link rel="stylesheet" href="glass.css">
+</head>
 <body>
 <header class="top"><div class="in">
 <button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
-<a class="brand" href="index.html"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">MyPay</a>
+<a class="brand" href="index.html"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">Kryo Pay</a>
 <span class="ttl"><span data-l="bn">ডকুমেন্টেশন ও সেটআপ গাইড</span><span data-l="en">Documentation &amp; setup guide</span></span>
 <span class="sp"></span>
 <div class="lang"><a data-setlang="bn">বাংলা</a><a data-setlang="en">English</a></div>
@@ -137,9 +139,9 @@ footer a{color:#cbd5e1}
 </aside>
 <main>
 <div class="hero">
-<h1><span data-l="bn">MyPay সেটআপ গাইড</span><span data-l="en">MyPay setup guide</span></h1>
+<h1><span data-l="bn">Kryo Pay সেটআপ গাইড</span><span data-l="en">Kryo Pay setup guide</span></h1>
 <p><span data-l="bn">অ্যাকাউন্ট খোলা থেকে API integration পর্যন্ত সব ধাপ এখানে সহজ ভাষায় দেওয়া আছে। টাকা সরাসরি আপনার নিজের ওয়ালেটে যায় — আমরা শুধু পেমেন্ট এসেছে কিনা যাচাই করে নিজে থেকেই নিশ্চিত করি।</span><span data-l="en">Every step from creating your account to API integration, in plain language. Money goes straight to your own wallet — we only verify that it arrived and confirm the payment automatically.</span></p>
-<div class="row"><a class="btn pri" href="app.html#/register"><span data-l="bn">বিনামূল্যে অ্যাকাউন্ট খুলুন</span><span data-l="en">Create a free account</span></a><a class="btn sec" href="app.html#/demo"><span data-l="bn">ডেমো দেখুন</span><span data-l="en">Watch demo</span></a><a class="btn sec" href="#api"><span data-l="bn">API ডকসে যান</span><span data-l="en">Jump to API docs</span></a></div>
+<div class="row"><a class="btn pri" href="app.html#/register"><span data-l="bn">বিনামূল্যে অ্যাকাউন্ট খুলুন</span><span data-l="en">Create a free account</span></a><a class="btn sec" href="app.html#/demo"><span data-l="bn">ডেমো দেখুন</span><span data-l="en">Watch demo</span></a><a class="btn sec" href="#ai-setup"><span data-l="bn">AI দিয়ে সেটআপ</span><span data-l="en">AI setup</span></a><a class="btn sec" href="#api"><span data-l="bn">API ডকসে যান</span><span data-l="en">Jump to API docs</span></a></div>
 </div>
 
 <section class="doc" id="start">
@@ -165,6 +167,8 @@ footer a{color:#cbd5e1}
 <div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg>Agent</b><p><span data-l="bn">এজেন্ট নম্বর। গ্রাহককে <b>Cash In</b> করতে বলা হয়।</span><span data-l="en">An agent number. The customer is told to <b>Cash In</b>.</span></p></div>
 <div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>Bangla QR</b><p><span data-l="bn">একটি QR ছবি আপলোড করলেই সব MFS অ্যাপ (bKash, Nagad, Rocket ইত্যাদি) থেকে স্ক্যান করে পেমেন্ট করা যায়। নম্বর লেখার দরকার নেই।</span><span data-l="en">Upload one QR image and customers can scan-pay from any MFS app (bKash, Nagad, Rocket and more). No number needed.</span></p></div>
 </div>
+<h3><span data-l="bn">একাধিক নম্বর, রোটেশন ও রিসিভ লিমিট</span><span data-l="en">Multiple numbers, rotation &amp; receive limits</span></h3>
+<p><span data-l="bn">এক মাধ্যমে একাধিক নম্বর <b>কমা দিয়ে</b> বসানো যায় (যেমন <code>01711111111, 01822222222</code>)। চেকআউটে নম্বরগুলো ঘুরে ঘুরে (কম ব্যবহৃতটা আগে) গ্রাহককে দেখায়, আর প্রতিটি নম্বরের দৈনিক/মাসিক রিসিভ হিসাব <b>আলাদা</b> থাকে — নম্বর বদলালে নতুন নম্বর শূন্য থেকে শুরু হয়। লিমিট শেষ নম্বর অটো বাদ যায়; সব নম্বরের লিমিট শেষ হলে সেই মাধ্যম চেকআউটে বন্ধ দেখায়। Personal লিমিট দিনে ৳৫০,০০০ / মাসে ৳৩,০০,০০০ (Bangladesh Bank MFS সীমা); Merchant (দিনে ৳৫,০০,০০০ / মাসে ৳৫০,০০,০০০) ও Agent (দিনে ৳৩,০০,০০০ / মাসে ৳৩০,০০,০০০)-এর লিমিট অনেক বেশি — প্রোভাইডার অনুযায়ী অ্যাডমিন বা আপনি নিজে ওয়ালেট সেটিংস থেকে বদলাতে পারবেন।</span><span data-l="en">Add multiple numbers per method <b>separated by comma</b> (e.g. <code>01711111111, 01822222222</code>). They rotate at checkout (least-used first), each number keeps <b>separate</b> daily/monthly receive accounting, and a changed number starts from zero. Full-limit numbers are skipped automatically; if all are full the method shows as limit-full. Personal: ৳50,000/day, ৳300,000/month (Bangladesh Bank MFS cap); Merchant (৳500,000/day, ৳5,000,000/month) and Agent (৳300,000/day, ৳3,000,000/month) are much higher — admin or you can adjust them per provider in wallet settings.</span></p>
 <h3><span data-l="bn">একটি Bangla QR — সব মাধ্যমে</span><span data-l="en">One Bangla QR for all wallets</span></h3>
 <p><span data-l="bn">Bangla QR আন্তঃপরিচালনযোগ্য (interoperable), তাই <b>একটি মাত্র QR ছবি</b> আপলোড করলেই তা সব মোবাইল ব্যাংকিং অ্যাপে কাজ করে — প্রতিটি মাধ্যমের জন্য আলাদা QR লাগে না। ড্যাশবোর্ডের সেটিংস / মাধ্যম সেটিংস থেকে আপনার Bangla QR ছবিটি আপলোড করুন। QR আপলোড না থাকলে চেকআউটে Bangla QR মাধ্যমটি “সেট করা হয়নি” দেখাবে এবং গ্রাহক অন্য মাধ্যম বাছতে বলা হবে।</span><span data-l="en">Bangla QR is interoperable, so uploading <b>a single QR image</b> makes it work in every mobile banking app — you do not need a separate QR per method. Upload your Bangla QR image from Settings / Method settings in the dashboard. Until it is uploaded, the Bangla QR method shows as “not set up” at checkout and customers are asked to pick another method.</span></p>
 <h3><span data-l="bn">ব্যাংক মাধ্যম সেটআপ</span><span data-l="en">Bank method setup</span></h3>
@@ -453,7 +457,7 @@ echo "ok";</pre></div>
 
 <section class="doc" id="ipn">
 <h2><span data-l="bn">১১. IPN / Webhook callback</span><span data-l="en">11. IPN / Webhook callback</span></h2>
-<p class="sub"><span data-l="bn">পেমেন্টের অবস্থা বদলালে (paid/failed/expired) MyPay আপনার সার্ভারে IPN (Instant Payment Notification) পাঠায় — এটাই webhook callback। ব্রাউজারের success পেজের উপর ভরসা না করে IPN + সার্ভার-সাইড verify দিয়ে অর্ডার সম্পন্ন করুন।</span><span data-l="en">When a payment status changes (paid/failed/expired), MyPay sends an IPN (Instant Payment Notification) to your server — this is the webhook callback. Complete orders using the IPN plus server-side verification, never by trusting the browser success page.</span></p>
+<p class="sub"><span data-l="bn">পেমেন্টের অবস্থা বদলালে (paid/failed/expired) Kryo Pay আপনার সার্ভারে IPN (Instant Payment Notification) পাঠায় — এটাই webhook callback। ব্রাউজারের success পেজের উপর ভরসা না করে IPN + সার্ভার-সাইড verify দিয়ে অর্ডার সম্পন্ন করুন।</span><span data-l="en">When a payment status changes (paid/failed/expired), Kryo Pay sends an IPN (Instant Payment Notification) to your server — this is the webhook callback. Complete orders using the IPN plus server-side verification, never by trusting the browser success page.</span></p>
 <div class="cards">
 <div class="card"><b><span data-l="bn">কীভাবে সেট করবেন</span><span data-l="en">How to set it up</span></b><p><span data-l="bn">পেমেন্ট তৈরির সময় <code>callback_url</code> দিন, অথবা ড্যাশবোর্ডের API অংশে স্থায়ী webhook URL বসান (পেমেন্টের নিজের callback থাকলে সেটাই আগে)। URL অবশ্যই publicly accessible HTTPS হতে হবে। ড্যাশবোর্ড থেকে webhook test পাঠিয়ে ও webhook log দেখে নিশ্চিত হোন।</span><span data-l="en">Pass <code>callback_url</code> when creating the payment, or set a permanent webhook URL in the dashboard API section (a per-payment callback takes priority). The URL must be a publicly accessible HTTPS endpoint. Send a webhook test from the dashboard and check the webhook log.</span></p></div>
 <div class="card"><b><span data-l="bn">IPN payload</span><span data-l="en">IPN payload</span></b><p><code>POST</code> JSON: <code>{"event":"payment.paid","ref":"PXXXXXX","amount":500,"method":"bkash","status":"paid"}</code> <span data-l="bn">— header-এ <code>X-Signature</code> (HMAC-SHA256) থাকে।</span><span data-l="en">— with an <code>X-Signature</code> header (HMAC-SHA256).</span></p></div>
@@ -466,9 +470,9 @@ echo "ok";</pre></div>
 <h2><span data-l="bn">১২. WooCommerce / WHMCS / SMM integration</span><span data-l="en">12. WooCommerce / WHMCS / SMM integration</span></h2>
 <p class="sub"><span data-l="bn">সব integration-এর মূলনীতি একই: সার্ভার থেকে API key দিয়ে পেমেন্ট তৈরি করুন, গ্রাহককে চেকআউটে পাঠান, তারপর সার্ভারেই <code>GET /api/verify?ref=...</code> অথবা webhook দিয়ে যাচাই করে তবেই অর্ডার/ব্যালেন্স সম্পন্ন করুন। ব্রাউজারের success পেজ দেখেই কখনো paid ধরবেন না। API rate limit: প্রতি API key-তে মিনিটে ৬০টি অনুরোধ (বেশি হলে <code>429</code>)।</span><span data-l="en">Every integration follows the same rule: create the payment server-side with your API key, redirect the customer to checkout, then verify server-side with <code>GET /api/verify?ref=...</code> or the webhook before completing the order/balance. Never mark paid just because the browser reached a success page. API rate limit: 60 requests/minute per API key (<code>429</code> beyond that).</span></p>
 <div class="cards">
-<div class="card"><b>WooCommerce (WordPress)</b><p><span data-l="bn">তৈরি প্লাগইন ডাউনলোড করুন, WordPress Admin → Plugins → Add New → Upload Plugin থেকে zip টি আপলোড করে Activate করুন। তারপর WooCommerce → Settings → Payments → MyPay-তে API base URL ও API key (ড্যাশবোর্ড → API, অথবা স্টোর API key) বসিয়ে Save করুন। গ্রাহক MyPay বাছলে চেকআউটে যাবে; পেমেন্ট যাচাই হলেই অর্ডার paid হবে।</span><span data-l="en">Download the ready plugin, upload the zip in WordPress Admin → Plugins → Add New → Upload Plugin and activate it. Then in WooCommerce → Settings → Payments → MyPay, set the API base URL and API key (Dashboard → API, or a store API key) and save. Customers choosing MyPay go to checkout; the order is marked paid only after verification.</span></p>
+<div class="card"><b>WooCommerce (WordPress)</b><p><span data-l="bn">তৈরি প্লাগইন ডাউনলোড করুন, WordPress Admin → Plugins → Add New → Upload Plugin থেকে zip টি আপলোড করে Activate করুন। তারপর WooCommerce → Settings → Payments → Kryo Pay-তে API base URL ও API key (ড্যাশবোর্ড → API, অথবা স্টোর API key) বসিয়ে Save করুন। গ্রাহক Kryo Pay বাছলে চেকআউটে যাবে; পেমেন্ট যাচাই হলেই অর্ডার paid হবে।</span><span data-l="en">Download the ready plugin, upload the zip in WordPress Admin → Plugins → Add New → Upload Plugin and activate it. Then in WooCommerce → Settings → Payments → Kryo Pay, set the API base URL and API key (Dashboard → API, or a store API key) and save. Customers choosing Kryo Pay go to checkout; the order is marked paid only after verification.</span></p>
 <p><a class="btn pri" href="downloads/mypay-woocommerce.zip" download><span data-l="bn">WooCommerce প্লাগইন ডাউনলোড (zip)</span><span data-l="en">Download WooCommerce plugin (zip)</span></a></p></div>
-<div class="card"><b>WHMCS</b><p><span data-l="bn">WHMCS-এ একটি payment gateway module বানান: invoice পেজ থেকে <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URL) করে <code>checkout_url</code>-এ redirect করুন। Callback/webhook এলে <code>GET /api/verify?ref=</code> দিয়ে <code>paid: true</code> নিশ্চিত হয়ে <code>addInvoicePayment()</code> ডাকুন; একই ref দুইবার যাতে credit না হয়, WHMCS transaction ID হিসেবে MyPay ref ব্যবহার করুন।</span><span data-l="en">Build a WHMCS payment gateway module: from the invoice page call <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URLs) and redirect to <code>checkout_url</code>. On callback/webhook, confirm <code>paid: true</code> via <code>GET /api/verify?ref=</code>, then call <code>addInvoicePayment()</code>; use the MyPay ref as the WHMCS transaction ID so the same payment is never credited twice.</span></p></div>
+<div class="card"><b>WHMCS</b><p><span data-l="bn">WHMCS-এ একটি payment gateway module বানান: invoice পেজ থেকে <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URL) করে <code>checkout_url</code>-এ redirect করুন। Callback/webhook এলে <code>GET /api/verify?ref=</code> দিয়ে <code>paid: true</code> নিশ্চিত হয়ে <code>addInvoicePayment()</code> ডাকুন; একই ref দুইবার যাতে credit না হয়, WHMCS transaction ID হিসেবে Kryo Pay ref ব্যবহার করুন।</span><span data-l="en">Build a WHMCS payment gateway module: from the invoice page call <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URLs) and redirect to <code>checkout_url</code>. On callback/webhook, confirm <code>paid: true</code> via <code>GET /api/verify?ref=</code>, then call <code>addInvoicePayment()</code>; use the Kryo Pay ref as the WHMCS transaction ID so the same payment is never credited twice.</span></p></div>
 <div class="card"><b><span data-l="bn">SMM প্যানেল</span><span data-l="en">SMM panel</span></b><p><span data-l="bn">Add Funds পেজে পরিমাণ নিয়ে <code>POST /api/create</code> করুন (<code>metadata: {user_id}</code>, callback URL)। Webhook/callback-এ সার্ভারে verify করে, ref আগে credit হয়েছে কিনা দেখে, তবেই ইউজারের ব্যালেন্স যোগ করুন। গ্রাহক TrxID দিলে <code>POST /api/sms/verify</code> (<code>payment_id</code> + <code>trx_id</code>, X-API-Key header) দিয়েও যাচাই চালানো যায়।</span><span data-l="en">On the Add Funds page, take the amount and call <code>POST /api/create</code> (<code>metadata: {user_id}</code>, callback URL). On webhook/callback, verify server-side, check the ref was not already credited, and only then add the user balance. If the customer submits a TrxID, you can also trigger verification with <code>POST /api/sms/verify</code> (<code>payment_id</code> + <code>trx_id</code>, X-API-Key header).</span></p></div>
 <div class="card"><b><span data-l="bn">SMS verify API</span><span data-l="en">SMS verify API</span></b><p><code>POST /api/sms/verify</code> · header <code>X-API-Key</code> · body <code>{"payment_id":"PXXXXXX","trx_id":"ABC123XYZ9"}</code> → <code>{verified, paid, status, ...}</code>. <span data-l="bn">SMS ডিভাইস থেকে আসা SMS-এর সাথে মিললে পেমেন্ট paid হবে; না মিললে verifying অবস্থায় থাকবে। Rate limit মিনিটে ৬০টি/API key।</span><span data-l="en">If it matches an SMS received from your device, the payment becomes paid; otherwise it stays verifying. Rate limit 60/minute per API key.</span></p></div>
 </div>
@@ -564,7 +568,7 @@ function decryptWebhook($body, $secret) {
 </main>
 </div>
 <footer><div class="in">
-<span>© <span id="yr"></span> MyPay · Made by Kryo</span>
+<span>© <span id="yr"></span> Kryo Pay · Made by Kryo</span>
 <a href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
 <a href="pricing.html"><span data-l="bn">মূল্য</span><span data-l="en">Pricing</span></a>
 <a href="faq.html"><span data-l="bn">প্রশ্নোত্তর</span><span data-l="en">FAQ</span></a>
@@ -581,7 +585,7 @@ function setLang(l){
   if(l!=='en')l='bn';
   html.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
   doc.querySelectorAll('[data-setlang]').forEach(function(a){a.classList.toggle('on',a.dataset.setlang===l)});
-  doc.title=l==='en'?'Documentation — MyPay':'ডকুমেন্টেশন — MyPay';
+  doc.title=l==='en'?'Documentation — Kryo Pay':'ডকুমেন্টেশন — Kryo Pay';
 }
 doc.addEventListener('click',function(e){
   var l=e.target.closest('[data-setlang]');
@@ -636,4 +640,5 @@ if('IntersectionObserver' in window){
 }
 })();
 </script>
+<script src="copybtn.js"></script><script src="aisetup.js"></script>
 </body></html>

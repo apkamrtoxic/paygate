@@ -17,7 +17,7 @@ function icons() {
 function bl(bn, en) { return '<span data-l="bn">' + bn + '</span><span data-l="en">' + en + '</span>'; }
 function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 function fillConfig() {
-  doc.querySelectorAll('[data-brand]').forEach(function (e) { e.textContent = CFG.brand || 'MyPay'; });
+  doc.querySelectorAll('[data-brand]').forEach(function (e) { e.textContent = CFG.brand || 'Kryo Pay'; });
   var c = CFG.contact || {};
   doc.querySelectorAll('[data-c]').forEach(function (e) {
     var k = e.dataset.c, v = c[k]; if (!v || /todo|your-domain|example\.com/i.test(String(v))) { e.closest('[data-cwrap]') && (e.closest('[data-cwrap]').style.display = 'none'); return; }
@@ -197,7 +197,7 @@ function loadContent() {
     var apiBase = (window.PG_API || '').replace(/\/+$/, '');
     fetch(apiBase + '/api/config')
       .then(function (r) { if (!r.ok) throw new Error('config'); return r.json(); })
-      .then(function (j) { applyContent(j && (j.content || j));
+      .then(function (j) { if (j && j.site) { CFG.brand = String(j.site); ['data-title-bn','data-title-en'].forEach(function (k) { var v = doc.body.getAttribute(k); if (v) doc.body.setAttribute(k, v.split('Kryo Pay').join(CFG.brand)); }); if (doc.title) doc.title = doc.title.split('Kryo Pay').join(CFG.brand); } applyContent(j && (j.content || j));
         if (j) { var c = CFG.contact = CFG.contact || {};
           if (j.supportWhatsapp) c.whatsapp = j.supportWhatsapp;
           waFloat(('supportWhatsapp' in j) ? j.supportWhatsapp : c.whatsapp);

@@ -1,0 +1,37 @@
+/* Kryo Pay — neutral professional links + desktop left sidebar (full menu always visible).
+   Mobile (<=820px) keeps hamburger + left slider drawer from mobilemenu.css. */
+/* neutral links: no raw blue/indigo underlined text */
+a{color:#1f2937;font-weight:600;text-decoration:underline;text-decoration-color:rgba(13,148,136,.45);text-underline-offset:3px}
+a:hover{color:#0f766e;text-decoration-color:#0f766e}
+a.menu-item,a.top-link,a.brand,.tabs a,.lang a,a.qa,a.btn,.mm-item,.mm-bottom a,.dnav-card,a.back,a.chg{text-decoration:none}
+.badge.blue{background:#e6f4f1;color:#115e59}
+button.ghost,.btn.ghost,.ghost{background:rgba(15,23,42,.06);color:#1f2937;box-shadow:none}
+button.ghost:hover,.btn.ghost:hover{background:rgba(15,23,42,.1);color:#0f172a;box-shadow:none}
+body.dark a{color:#e5e7eb;text-decoration-color:rgba(45,212,191,.5)}
+body.dark a:hover{color:#5eead4}
+body.dark button.ghost,body.dark .btn.ghost,body.dark .ghost{background:rgba(255,255,255,.08);color:#e5e7eb}
+body.dark .badge.blue{background:rgba(45,212,191,.16);color:#5eead4}
+@media(min-width:821px){
+  body:has(>#root>.menubar){padding-left:256px}
+  .menubar{position:fixed;left:14px;top:14px;bottom:14px;width:228px;max-width:none;margin:0;padding:0;z-index:70}
+  .menubar .menu-btn{display:none!important}
+  .menubar .menu-items{display:flex;flex-direction:column;flex-wrap:nowrap;overflow-y:auto;overflow-x:hidden;height:100%;max-height:100%;
+    padding:16px 10px 14px;gap:2px;border-radius:24px;scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.35) transparent}
+  .menubar .menu-items::-webkit-scrollbar{width:5px;display:block}
+  .menubar .menu-items::-webkit-scrollbar-thumb{background:rgba(100,116,139,.35);border-radius:99px}
+  .menubar .menu-items::before{content:"KRYO PAY · MENU";display:block;padding:2px 12px 10px;font-size:11px;font-weight:800;letter-spacing:.14em;color:#8a92ad}
+  .menubar .menu-item{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;color:#3f4756;font-size:14px;font-weight:600;white-space:normal}
+  .menubar .menu-item svg{flex:none;color:#7c8598}
+  .menubar .menu-item:hover{background:rgba(15,23,42,.06);color:#0f172a}
+  .menubar .menu-item.on{background:#111827;color:#fff;box-shadow:0 10px 22px -10px rgba(17,24,39,.7),inset 0 1px 0 rgba(255,255,255,.18)}
+  .menubar .menu-item.on svg{color:#2dd4bf}
+  body.dark .menubar .menu-item{color:#c3cad9}
+  body.dark .menubar .menu-item:hover{background:rgba(255,255,255,.08);color:#fff}
+  body.dark .menubar .menu-item.on{background:#f3f4f6;color:#111827}
+  body.dark .menubar .menu-item.on svg{color:#0f766e}
+  .topbar.wide,.wrap.wide{max-width:1040px}
+}
+@media print{body:has(>#root>.menubar){padding-left:0}.menubar{display:none!important}}
+/* beat dashboard-theme gradient on active sidebar item: neutral black */
+body[data-dash] .menubar .menu-item.on{background:#111827!important;color:#fff!important}
+body.dark[data-dash] .menubar .menu-item.on{background:#f3f4f6!important;color:#111827!important}
