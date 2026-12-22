@@ -94,8 +94,8 @@ ${reg ? field('lock', `name="pass2" type="password" placeholder="${t('পাস�
     if (reg && f.pass !== f.pass2) return authPage(kind, t('দুটি পাসওয়ার্ড মিলছে না', 'Passwords do not match'), f.email);
     try {
       const r = await busy(b, () => api(reg ? '/api/register' : '/api/login', { body: f }));
-      if (reg) { sessionStorage.setItem('verifyEmail', f.email); location.hash = '#/verify'; return; }
-      localStorage.setItem('tok', r.token); location.hash = '#/dashboard';
+      if (reg && r.needsVerification) { sessionStorage.setItem('verifyEmail', f.email); location.hash = '#/verify'; return; }
+      localStorage.setItem('tok', r.token); if (r.apiKey) sessionStorage.setItem('newApiKey', r.apiKey); location.hash = '#/dashboard';
     } catch (x) { if (x.code === 'EMAIL_NOT_VERIFIED') { sessionStorage.setItem('verifyEmail', f.email); location.hash = '#/verify'; return; } authPage(kind, x.message, f.email); }
   };
 }
@@ -103,7 +103,7 @@ function verifyPage(e, msg) {
   document.title = t('ইমেইল যাচাই', 'Verify email') + ' — ' + SITE;
   const email = sessionStorage.getItem('verifyEmail') || '';
   page(`<main class="wrap"><div class="card"><div class="auth-ic">${ic('mail', 26)}</div><h1>${t('ইমেইল যাচাই করুন', 'Verify your email')}</h1>
-<p class="muted">${t('আপনার ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটি এখানে দিন। ইমেইল সেটআপ না থাকলে সাইট অ্যাডমিনের কাছে কোড চান।', 'A 6-digit code was sent to your email. Enter it here. If email is not set up yet, ask the site admin for the code.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
+<p class="muted">${t('আপনার ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটি এখানে দিন।', 'A 6-digit code was sent to your email. Enter it here.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
 <form id="f">${field('mail', `name="email" type="email" placeholder="Email" value="${esc(email)}" required`)}${field('key', `name="code" placeholder="${t('৬ সংখ্যার কোড', '6-digit code')}" inputmode="numeric" maxlength="6" required`)}
 <button type="submit">${t('যাচাই করুন', 'Verify')} ${ic('arrow', 18)}</button></form>
 <p class="muted center" style="margin-top:14px"><a href="#" id="resend">${t('কোড আবার পাঠান', 'Resend code')}</a> · <a href="#/login">${t('লগইন', 'Log in')}</a></p></div></main>`);
@@ -115,11 +115,11 @@ function verifyPage(e, msg) {
 function forgotPage(e, msg) {
   document.title = t('পাসওয়ার্ড রিসেট', 'Reset password') + ' — ' + SITE;
   page(`<main class="wrap"><div class="card"><div class="auth-ic">${ic('key', 26)}</div><h1>${t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot password?')}</h1>
-<p class="muted">${t('ইমেইল দিন, রিসেট লিংক পাঠানো হবে।', 'Enter your email and we will send a reset link.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
+<p class="muted">${t('ইমেইল দিন। ইমেইল সেটআপ থাকলে রিসেট লিংক ইমেইলে যাবে; না থাকলে সাইট অ্যাডমিনের কাছ থেকে রিসেট লিংক নিতে হবে।', 'Enter your email. If email is set up, the reset link will be emailed; otherwise ask the site admin for the reset link.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
 <form id="f">${field('mail', 'name="email" type="email" placeholder="Email" required')}<button type="submit">${t('রিসেট লিংক পাঠান', 'Send reset link')}</button></form>
 <p class="muted center" style="margin-top:14px"><a href="#/login">${t('লগইনে ফিরুন', 'Back to log in')}</a></p></div></main>`);
   $('#f').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
-    try { const r = await busy(ev.target.querySelector('button'), () => api('/api/forgot', { body: f })); forgotPage('', r.message); } catch (x) { forgotPage(x.message); } };
+    try { const r = await busy(ev.target.querySelector('button'), () => api('/api/forgot', { body: f })); forgotPage('', LANG === 'en' ? r.message : (r.message_bn || r.message)); } catch (x) { forgotPage(x.message); } };
 }
 function resetPage(token, email, e) {
   document.title = t('নতুন পাসওয়ার্ড', 'New password') + ' — ' + SITE;

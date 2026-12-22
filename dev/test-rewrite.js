@@ -10,7 +10,7 @@ async function req(method, path, body, headers) {
 }
 (async () => {
   let r = await req('GET', '/api/index?__path=health');
-  ok('rewrite health shape', r.j.ok && 'databaseConfigured' in r.j && 'adminPasswordSet' in r.j, r);
+  ok('rewrite health shape + emailVerification flag', r.j.ok && 'databaseConfigured' in r.j && 'adminPasswordSet' in r.j && r.j.emailVerification === false, r);
   r = await req('POST', '/api/index?__path=admin/login', { password: 'wrong' });
   ok('rewrite admin login wrong = clear 401', r.status === 401 && /Wrong admin/.test(r.j.error) && !!r.j.error_bn, r);
   r = await req('POST', '/api/index?__path=admin/login', { password: process.env.ADMIN_PASSWORD || 'test-admin-pass' });

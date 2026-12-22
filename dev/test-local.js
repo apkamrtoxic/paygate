@@ -9,22 +9,19 @@ async function req(method, path, body, headers) {
   return { status: r.status, j };
 }
 (async () => {
-  let r = await req('GET', '/api/health'); ok('health', r.j.ok && r.j.adminPasswordSet, r);
+  let r = await req('GET', '/api/health'); ok('health + emailVerification off (no provider)', r.j.ok && r.j.adminPasswordSet && r.j.emailVerification === false && r.j.emailProviderSet === false, r);
   // register validation
   r = await req('POST', '/api/register', { name: 'Test', email: 'a@test.com', phone: '01700000000', pass: 'short', pass2: 'short', terms: true });
   ok('register weak pass rejected', r.status === 422, r);
   r = await req('POST', '/api/register', { name: 'Test Shop', email: 'a@test.com', phone: '01700000000', pass: 'password123', pass2: 'password123', terms: true });
-  ok('register + devCode', r.j.needsVerification && r.j.devCode, r);
-  const code = r.j.devCode;
-  r = await req('POST', '/api/login', { email: 'a@test.com', pass: 'password123' });
-  ok('login blocked unverified', r.status === 403 && r.j.code === 'EMAIL_NOT_VERIFIED', r);
-  r = await req('POST', '/api/verify', { email: 'a@test.com', code: '000000' });
-  ok('verify wrong code', r.status === 401, r);
-  r = await req('POST', '/api/verify', { email: 'a@test.com', code });
-  ok('verify ok + apiKey once', !!r.j.token && !!r.j.apiKey, r);
+  ok('register no OTP: direct token + apiKey once', r.j.needsVerification === false && r.j.emailVerification === false && !!r.j.token && !!r.j.apiKey && !r.j.devCode, r);
   const tok = r.j.token, apiKey = r.j.apiKey, H = { Authorization: 'Bearer ' + tok };
+  r = await req('POST', '/api/login', { email: 'a@test.com', pass: 'password123' });
+  ok('login works immediately (no verify step)', !!r.j.token, r);
+  r = await req('POST', '/api/resend-code', { email: 'a@test.com' });
+  ok('resend-code says verification off', r.j.ok && r.j.needsVerification === false, r);
   r = await req('GET', '/api/me', null, H);
-  ok('me masked key + trial plan', r.j.user.apiKeyMasked.includes('••••') && !JSON.stringify(r.j).includes(apiKey) && r.j.plan.trial && r.j.plan.active, r.j.user);
+  ok('me verified + masked key + trial plan', r.j.user.verified === true && r.j.user.apiKeyMasked.includes('••••') && !JSON.stringify(r.j).includes(apiKey) && r.j.plan.trial && r.j.plan.active, r.j.user);
   // amount validation
   r = await req('POST', '/api/payments', { amount: '' }, H); ok('empty amount error', r.status === 422, r);
   r = await req('POST', '/api/payments', { amount: 999999999 }, H); ok('huge amount error', r.status === 422, r);
@@ -68,7 +65,7 @@ async function req(method, path, body, headers) {
   r = await req('POST', '/api/admin/plan', { id: uid, plan: 'pro', days: 30 }, AH); ok('admin activate plan', r.j.ok, r);
   r = await req('GET', '/api/me', null, H); ok('plan pro active', r.j.plan.plan === 'pro' && r.j.plan.active, r.j.plan);
   // forgot/reset
-  r = await req('POST', '/api/forgot', { email: 'a@test.com' }); ok('forgot devToken', !!r.j.devToken, r);
+  r = await req('POST', '/api/forgot', { email: 'a@test.com' }); ok('forgot admin fallback wording + devToken', !!r.j.devToken && /অ্যাডমিন/.test(r.j.message_bn || ''), r);
   r = await req('POST', '/api/reset', { email: 'a@test.com', token: r.j.devToken, pass: 'newpassword123', pass2: 'newpassword123' }); ok('reset ok', r.j.ok, r);
   r = await req('POST', '/api/login', { email: 'a@test.com', pass: 'newpassword123' }); ok('login new pass', !!r.j.token, r);
   // contact
