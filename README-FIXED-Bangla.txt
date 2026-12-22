@@ -1,3 +1,73 @@
+MyPay — All 22 Features + Docs (2026-12-22 রাত)
+================================================================================
+নতুন ২২টি ফিচার: ইনভয়েস, স্থায়ী পেমেন্ট পেজ (shop slug: app.html#/shop/নাম),
+কুপন/ছাড়, আংশিক পেমেন্ট (ইনভয়েসের বকেয়া), রিফান্ড অনুরোধ+অ্যাডমিন অনুমোদন,
+গ্রাহক তালিকা, টিম view-only, রিমাইন্ডার (WhatsApp), দৈনিক/সাপ্তাহিক রিপোর্ট,
+একাধিক দোকান, অ্যাডমিন কুপন (ট্রায়াল/ছাড়), রেফারেল (দুজনেই ফ্রি দিন),
+সন্দেহজনক পেমেন্ট সতর্কতা, ব্যাকআপ+পুনরুদ্ধার, একাধিক অ্যাডমিন (support সীমিত),
+লাইভ কার্যকলাপ, প্ল্যান মেয়াদ শেষের তালিকা, ওয়েবসাইটের লেখা অ্যাডমিন থেকে সম্পাদনা,
+TrxID নিজে বসানো, পেমেন্ট রসিদ (print/share), ডার্ক মোড চেকআউট, ব্যাংক মাধ্যম।
+Docs/Setup পেজ: docs.html (মেনুতে ডকস) — বাংলা/English, API উদাহরণসহ।
+
+Redeploy দুটোই: 1) Vercel-এ mypay-vercel-fixed-v2.zip-এর ফাইল replace করে deploy
+2) InfinityFree-তে mypay-ui-infinityfree-fixed.zip-এর ফাইল replace।
+Env বদলাতে হবে না। সীমা: রিফান্ড/প্ল্যান পেমেন্ট ম্যানুয়াল (অ্যাডমিন অনুমোদন),
+রিমাইন্ডার WhatsApp লিংক দিয়ে (SMTP লাগে না), টিম সদস্য শুধু দেখতে পারে।
+
+MyPay — Big Update (2026-12-22 রাত): ধরন (Personal/Merchant/Agent/Bangla QR) + একটাই Bangla QR + User/Admin panel features + CORS fix
+================================================================================
+জরুরি CORS fix: kryopay.kesug.com থেকে "সার্ভারে পৌঁছানো যায়নি" আসছিল কারণ
+Vercel-এ ALLOWED_ORIGIN-এর শেষে / (slash) ছিল, ব্রাউজার সেটা মানে না।
+এখন code নিজেই slash সরিয়ে নেয় — env বদলাতে হবে না, slash থাকলেও চলবে।
+তবে অবশ্যই দুটোই redeploy করতে হবে:
+  1) Vercel-এ mypay-vercel-fixed-v2.zip-এর ফাইল replace করে deploy
+  2) InfinityFree-তে mypay-ui-infinityfree-fixed.zip-এর ফাইল replace
+     (config.js-এ আসল backend https://paygate-phi.vercel.app বসানো আছে)
+
+ধরন (Type): Admin > Method settings-এ প্রতিটি মাধ্যমের ধরন এখন dropdown:
+Personal (Send Money), Merchant (Payment), Agent (Cash In), Bangla QR।
+ধরন বদলালে ধাপসমূহ (বাংলা + English) সেই ধরনের ডিফল্ট ধাপ দিয়ে নিজে
+বদলে যাবে; চাইলে নিজে লিখে বদলানোও যাবে। User-এর Settings-এও একই
+৪টি ধরন আছে।
+
+একটাই Bangla QR সব MFS-এ: Admin > Method settings-এর উপরে (অথবা Site
+settings-এ) একটি Bangla QR ছবি আপলোড করুন। যে মাধ্যমের ধরন "Bangla QR"
+করা হবে, চেকআউটে সবগুলোতেই (bKash/Nagad/Rocket/Upay/Tap/OK Wallet)
+এই একই QR বড় করে download বোতামসহ দেখাবে, নম্বর দেখাবে না/লাগবে না।
+কোনো মাধ্যমের নিজের QR থাকলে সেটি আগে, মার্চেন্ট নিজের QR (Settings >
+আমার Bangla QR) দিলে সেটি সবার আগে চলবে। QR আপলোড না থাকলে গ্রাহককে
+পরিষ্কার বার্তা দেখাবে। *** Admin-কে অবশ্যই একবার Bangla QR আপলোড
+করতে হবে এবং যেসব মাধ্যমে QR চান সেগুলোর ধরন "Bangla QR" করতে হবে। ***
+
+User panel নতুন: পেমেন্ট খোঁজা/filter (স্ট্যাটাস/মাধ্যম/তারিখ) + CSV
+export + পেমেন্ট বিস্তারিত (timeline, লিংক copy, WhatsApp share, webhook
+আবার পাঠানো); ড্যাশবোর্ডে ১৪ দিনের chart + মাধ্যম অনুযায়ী মোট + ঘোষণা
+ব্যানার + সতর্কতা (প্ল্যান শেষ/ডিভাইস offline); Notifications মেনু;
+API ব্যবহার/শেষ ব্যবহার + Webhook URL সেভ/টেস্ট/পাঠানোর লগ; ডিভাইসের
+শেষ দেখা সময়; নিজের Bangla QR + ব্যবসার লোগো + চেকআউটের রঙ;
+Billing-এ লিংক/ডিভাইস ব্যবহারের meter।
+
+Admin panel নতুন: সারসংক্ষেপ (ইউজার, আজকের/মোট পেমেন্ট, সফল টাকা,
+পেন্ডিং, ট্রায়াল/পেইড ইউজার + ১৪ দিনের chart); ইউজার খোঁজা/filter,
+বিস্তারিত, স্থগিত/চালু (স্থগিত হলে login ও নতুন পেমেন্ট বন্ধ), ট্রায়াল
+বাড়ানো, API key reset; সব পেমেন্ট খোঁজা/filter + নোটসহ Approve/Reject;
+Site settings (সাইটের নাম, support WhatsApp/Telegram/email, Bangla QR,
+maintenance মোড, রেজিস্ট্রেশন চালু/বন্ধ, ট্রায়ালের দিন, প্ল্যানের দাম,
+ঘোষণা ব্যানার); যোগাযোগ বার্তায় উত্তর দেওয়া হয়েছে চিহ্ন; অডিট লগ খোঁজা;
+ইউজার/পেমেন্ট CSV export।
+
+MyPay — v2 Update (2026-12-22 রাত): Settings improve + SMS প্রেরকের নাম/নম্বর
+================================================================================
+Settings পেজ আরও professional করা হয়েছে: বড় layout, এক লাইনের scrollable
+menu bar, লোগোসহ wallet row (Personal/Merchant/Agent), ১১ সংখ্যার নম্বর যাচাই,
+sticky Save বোতাম।
+SMS প্রেরক এখন নাম + নম্বর দুটোই বসানো যায়: মোবাইল ব্যাংকিং মাধ্যম masking
+নামে SMS পাঠায় (bKash, Nagad ইত্যাদি — এক চাপে যোগ করার chip আছে), কিছু
+ব্যাংক নম্বর থেকে পাঠায়। নাম অথবা নম্বর যেকোনো একটি মিললেই SMS গ্রহণ হবে;
+কিছু না বসালে সব SMS গ্রহণ হবে। আগের শুধু-নম্বরের তালিকা নিজে থেকেই
+নতুন তালিকায় চলে আসবে।
+Redeploy আগের মতোই: zip-এর ফাইল replace করে deploy, env বদলাতে হবে না।
+
 MyPay — v2 Update (2026-12-22): Admin login fix + Menu bar + OTP বন্ধ (SMTP নেই বলে)
 ================================================================================
 ইমেইল পাঠানোর ব্যবস্থা (SMTP/Resend) সেট করা নেই, তাই এখন OTP verification

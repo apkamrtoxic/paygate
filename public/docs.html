@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ডকুমেন্টেশন — MyPay</title>
+<meta name="description" content="MyPay সেটআপ গাইড: ওয়ালেট, Bangla QR, SMS ডিভাইস, পেমেন্ট লিংক ও API integration।">
+<meta name="theme-color" content="#4f46e5">
+<script>try{document.documentElement.lang=localStorage.getItem('lang')||'bn'}catch(e){}</script>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--ok:#16a34a;--bg:#f8fafc;--code:#0f172a}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Inter','Hind Siliguri',system-ui,-apple-system,'Noto Sans Bengali',sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
+html[lang=bn] [data-l=en],html[lang=en] [data-l=bn]{display:none!important}
+a{color:var(--p);text-decoration:none}a:hover{text-decoration:underline}
+.top{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 22px;height:64px;display:flex;align-items:center;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;color:var(--ink)}.brand:hover{text-decoration:none}
+.brand .bi{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 8px 18px rgba(79,70,229,.35)}
+.top .ttl{color:var(--mut);font-weight:600;font-size:14.5px;border-left:1px solid var(--line);padding-left:16px}
+.top .sp{flex:1}
+.lang{display:inline-flex;gap:2px;background:#f1f5f9;border-radius:99px;padding:3px}.lang a{cursor:pointer;font-size:13px;font-weight:600;color:var(--mut);padding:5px 11px;border-radius:99px}.lang a.on{background:#fff;color:var(--p);box-shadow:0 2px 8px rgba(15,23,42,.12)}.lang a:hover{text-decoration:none}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:11px;font-weight:600;font-size:14px;border:0;cursor:pointer;font-family:inherit;white-space:nowrap}
+.btn.pri{color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 10px 20px -8px rgba(79,70,229,.6)}.btn.pri:hover{text-decoration:none;transform:translateY(-1px)}
+.btn.sec{background:#fff;color:var(--ink);border:1.5px solid var(--line)}.btn.sec:hover{text-decoration:none;border-color:#c7d2fe}
+.burger{display:none;background:#f1f5f9;border:0;border-radius:10px;width:42px;height:42px;cursor:pointer;color:var(--ink);place-items:center}
+.layout{max-width:1240px;margin:0 auto;padding:0 22px;display:grid;grid-template-columns:272px minmax(0,1fr);gap:44px;align-items:start}
+.side{position:sticky;top:64px;max-height:calc(100vh - 64px);overflow:auto;padding:30px 0 40px}
+.side h5{margin:0 0 10px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--mut)}
+.side a{display:flex;gap:10px;align-items:center;padding:9px 12px;border-radius:11px;color:#475569;font-weight:500;font-size:14.5px;line-height:1.4}
+.side a:hover{background:#f1f5f9;text-decoration:none;color:var(--ink)}
+.side a.on{background:#eef2ff;color:var(--p);font-weight:700}
+.side a svg{flex:none;color:var(--p)}
+.side .num{flex:none;width:22px;height:22px;border-radius:7px;background:#eef2ff;color:var(--p);display:grid;place-items:center;font-size:12px;font-weight:800}
+.side a.on .num{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff}
+.side .help{margin-top:22px;background:linear-gradient(135deg,#312e81,#6d28d9);color:#fff;border-radius:18px;padding:18px}
+.side .help b{display:block;margin-bottom:4px}.side .help p{margin:0 0 12px;font-size:13.5px;opacity:.88}
+.side .help a{display:inline-flex;background:#fff;color:var(--p);font-weight:700;padding:8px 14px;border-radius:10px;font-size:13.5px}
+main{padding:34px 0 80px;min-width:0}
+.hero{border-radius:26px;padding:36px 34px;color:#fff;background:radial-gradient(600px 300px at 90% -20%,rgba(236,72,153,.45),transparent),linear-gradient(135deg,#312e81,#6d28d9 60%,#a855f7);margin-bottom:14px}
+.hero h1{margin:0 0 10px;font-size:clamp(28px,4vw,40px);letter-spacing:-1px;line-height:1.18}
+.hero p{margin:0;max-width:640px;opacity:.92;font-size:16.5px}
+.hero .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.hero .btn.pri{background:#fff;color:var(--p)}
+section.doc{padding:30px 0 8px;scroll-margin-top:84px;border-bottom:1px solid var(--line)}
+section.doc:last-of-type{border-bottom:0}
+section.doc h2{font-size:26px;letter-spacing:-.6px;margin:0 0 6px;display:flex;align-items:center;gap:12px}
+section.doc h2 .hi{width:42px;height:42px;flex:none;border-radius:13px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 10px 20px -8px rgba(79,70,229,.55)}
+section.doc h3{font-size:18px;margin:26px 0 6px;letter-spacing:-.3px}
+section.doc p{margin:8px 0;color:#334155}
+section.doc ul,section.doc ol{margin:8px 0;padding-left:22px;color:#334155}
+section.doc li{margin:5px 0}
+.sub{color:var(--mut);margin:0 0 14px!important;font-size:16px}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.88em;background:#eef2ff;color:#4338ca;padding:2px 7px;border-radius:7px;word-break:break-all}
+.note,.warn,.tip{border-radius:16px;padding:15px 18px;margin:16px 0;font-size:15px;display:flex;gap:12px}
+.note{background:#eef2ff;border:1px solid #c7d2fe}.warn{background:#fff7ed;border:1px solid #fed7aa}.tip{background:#f0fdf4;border:1px solid #bbf7d0}
+.note svg,.warn svg,.tip svg{flex:none;margin-top:3px}.note svg{color:var(--p)}.warn svg{color:#ea580c}.tip svg{color:var(--ok)}
+.note p,.warn p,.tip p{margin:0}
+.steps{counter-reset:s;display:grid;gap:12px;margin:16px 0}
+.step{display:flex;gap:14px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 18px}
+.step .n{counter-increment:s;flex:none;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.step .n::before{content:counter(s)}
+.step b{display:block}.step p{margin:2px 0 0;color:var(--mut);font-size:15px}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:16px 0}
+.card{border:1px solid var(--line);border-radius:18px;padding:18px;transition:.25s;background:#fff}
+.card:hover{border-color:#c7d2fe;box-shadow:0 18px 34px -24px rgba(30,41,90,.45);transform:translateY(-2px)}
+.card b{display:flex;align-items:center;gap:9px;font-size:16px}.card b svg{color:var(--p)}
+.card p{margin:6px 0 0;color:var(--mut);font-size:14.5px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:14.5px;display:block;overflow-x:auto}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--bg);font-size:13px;letter-spacing:.4px;text-transform:uppercase;color:var(--mut)}
+td code{white-space:nowrap}
+.codebox{position:relative;margin:16px 0;border-radius:18px;overflow:hidden;background:var(--code);box-shadow:0 24px 44px -28px rgba(15,23,42,.7)}
+.codebox .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;background:rgba(255,255,255,.06);color:#cbd5e1;font-size:13px;font-weight:600}
+.codebox .bar .dot{width:10px;height:10px;border-radius:50%}
+.copy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.1);color:#e2e8f0;border:1px solid rgba(255,255,255,.16);border-radius:9px;padding:5px 11px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+.copy:hover{background:rgba(255,255,255,.2)}.copy.done{background:#14532d;border-color:#166534;color:#bbf7d0}
+.codebox pre{margin:0;padding:18px 20px;overflow:auto;color:#e2e8f0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.75}
+.method{display:inline-block;font-weight:800;font-size:12.5px;padding:3px 10px;border-radius:8px;color:#fff;vertical-align:middle}
+.method.post{background:#16a34a}.method.get{background:#0284c7}
+.ep{font-family:ui-monospace,Menlo,Consolas,monospace;font-weight:700;font-size:16px;word-break:break-all}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:16px;padding:2px 20px;margin:10px 0}
+.faq details[open]{border-color:#c7d2fe;box-shadow:0 16px 32px -24px rgba(79,70,229,.5)}
+.faq summary{cursor:pointer;list-style:none;font-weight:600;font-size:16px;padding:15px 0;display:flex;justify-content:space-between;gap:14px;align-items:center}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary svg{flex:none;color:var(--p);transition:transform .3s}
+.faq details[open] summary svg{transform:rotate(45deg)}
+.faq .a{color:#475569;padding:0 0 16px;font-size:15.5px}.faq .a p{margin:6px 0}.faq .a ul{margin:6px 0}
+footer{background:#0b1020;color:#94a3b8;padding:34px 0 26px;font-size:13.5px}
+footer .in{max-width:1240px;margin:0 auto;padding:0 22px;display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:#cbd5e1}
+.scrim{display:none}
+@media(max-width:960px){
+  .layout{grid-template-columns:minmax(0,1fr);gap:0}
+  .burger{display:grid}
+  .side{position:fixed;top:64px;left:0;bottom:0;width:300px;max-width:86vw;background:#fff;z-index:55;padding:20px 16px 40px;box-shadow:24px 0 50px -30px rgba(15,23,42,.5);transform:translateX(-105%);transition:transform .3s;max-height:none}
+  .side.open{transform:none}
+  .scrim{display:block;position:fixed;inset:64px 0 0;background:rgba(15,23,42,.45);z-index:54;opacity:0;pointer-events:none;transition:opacity .3s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .top .ttl{display:none}.top .btn.sec{display:none}
+  .cards{grid-template-columns:1fr}
+  .hero{padding:28px 22px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style></head>
+<body>
+<header class="top"><div class="in">
+<button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+<a class="brand" href="index.html"><span class="bi"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></span>MyPay</a>
+<span class="ttl"><span data-l="bn">ডকুমেন্টেশন ও সেটআপ গাইড</span><span data-l="en">Documentation &amp; setup guide</span></span>
+<span class="sp"></span>
+<div class="lang"><a data-setlang="bn">বাংলা</a><a data-setlang="en">English</a></div>
+<a class="btn sec" href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
+<a class="btn pri" href="app.html#/register"><span data-l="bn">রেজিস্টার</span><span data-l="en">Register</span></a>
+</div></header>
+<div class="scrim" id="scrim"></div>
+<div class="layout">
+<aside class="side" id="side">
+<h5><span data-l="bn">সূচিপত্র</span><span data-l="en">Contents</span></h5>
+<nav id="sidenav">
+<a href="#start"><span class="num">1</span><span data-l="bn">শুরু করুন</span><span data-l="en">Getting started</span></a>
+<a href="#wallets"><span class="num">2</span><span data-l="bn">ওয়ালেট নম্বর ও ধরন</span><span data-l="en">Wallet numbers &amp; types</span></a>
+<a href="#sms-device"><span class="num">3</span><span data-l="bn">SMS ডিভাইস ও APK pairing</span><span data-l="en">SMS device &amp; APK pairing</span></a>
+<a href="#sms-senders"><span class="num">4</span><span data-l="bn">SMS প্রেরক (masking নাম/নম্বর)</span><span data-l="en">SMS senders (masking)</span></a>
+<a href="#links"><span class="num">5</span><span data-l="bn">পেমেন্ট লিংক, ইনভয়েস ও স্থায়ী পেজ</span><span data-l="en">Payment links, invoices &amp; shop page</span></a>
+<a href="#api"><span class="num">6</span><span data-l="bn">API integration</span><span data-l="en">API integration</span></a>
+<a href="#plans"><span class="num">7</span><span data-l="bn">প্ল্যান, ট্রায়াল, কুপন ও রেফারেল</span><span data-l="en">Plans, trial, coupons &amp; referral</span></a>
+<a href="#team"><span class="num">8</span><span data-l="bn">টিম, মাল্টি-স্টোর ও রিফান্ড</span><span data-l="en">Team, multi-store &amp; refunds</span></a>
+<a href="#faq"><span class="num">9</span><span data-l="bn">FAQ ও সমস্যা সমাধান</span><span data-l="en">FAQ &amp; troubleshooting</span></a>
+</nav>
+<div class="help"><b><span data-l="bn">আটকে গেছেন?</span><span data-l="en">Stuck somewhere?</span></b>
+<p><span data-l="bn">সেটআপে সমস্যা হলে আমাদের জানান, আমরা সাহায্য করব।</span><span data-l="en">Tell us if setup gets tricky — we will help.</span></p>
+<a href="contact.html"><span data-l="bn">যোগাযোগ করুন</span><span data-l="en">Contact us</span></a></div>
+</aside>
+<main>
+<div class="hero">
+<h1><span data-l="bn">MyPay সেটআপ গাইড</span><span data-l="en">MyPay setup guide</span></h1>
+<p><span data-l="bn">অ্যাকাউন্ট খোলা থেকে API integration পর্যন্ত সব ধাপ এখানে সহজ ভাষায় দেওয়া আছে। টাকা সরাসরি আপনার নিজের ওয়ালেটে যায় — আমরা শুধু পেমেন্ট এসেছে কিনা যাচাই করে নিজে থেকেই নিশ্চিত করি।</span><span data-l="en">Every step from creating your account to API integration, in plain language. Money goes straight to your own wallet — we only verify that it arrived and confirm the payment automatically.</span></p>
+<div class="row"><a class="btn pri" href="app.html#/register"><span data-l="bn">বিনামূল্যে অ্যাকাউন্ট খুলুন</span><span data-l="en">Create a free account</span></a><a class="btn sec" href="#api"><span data-l="bn">API ডকসে যান</span><span data-l="en">Jump to API docs</span></a></div>
+</div>
+
+<section class="doc" id="start">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.2-2 5-2 5s3.8-.5 5-2"/><path d="M9 15l-3-3c1-4 4-8 9-9 3-.6 6 .5 6 .5s1.1 3 .5 6c-1 5-5 8-9 9l-3.5-3.5z"/><circle cx="15" cy="9" r="2"/></svg></span><span data-l="bn">১. শুরু করুন</span><span data-l="en">1. Getting started</span></h2>
+<p class="sub"><span data-l="bn">কয়েক মিনিটেই প্রথম পেমেন্ট নেওয়ার জন্য তৈরি হয়ে যান।</span><span data-l="en">Be ready to take your first payment in a few minutes.</span></p>
+<div class="steps">
+<div class="step"><span class="n"></span><div><b><span data-l="bn">অ্যাকাউন্ট খুলুন</span><span data-l="en">Create your account</span></b><p><span data-l="bn"><a href="app.html#/register">রেজিস্টার পেজে</a> নাম, ইমেইল, মোবাইল নম্বর ও কমপক্ষে ৮ অক্ষরের পাসওয়ার্ড দিন এবং শর্তাবলি মেনে নিন। ইমেইল যাচাই চালু থাকলে ইমেইলে ৬ সংখ্যার OTP কোড যাবে (১০ মিনিটের মধ্যে ব্যবহার করুন); যাচাই বন্ধ থাকলে সরাসরি ড্যাশবোর্ডে ঢুকে যাবেন।</span><span data-l="en">On the <a href="app.html#/register">register page</a>, enter your name, email, mobile number and a password of at least 8 characters, and accept the terms. If email verification is on, a 6-digit OTP is emailed to you (use it within 10 minutes); if it is off, you go straight to the dashboard.</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">ফ্রি ট্রায়াল শুরু হয় নিজে থেকেই</span><span data-l="en">Your free trial starts automatically</span></b><p><span data-l="bn">রেজিস্টার করলেই ট্রায়াল চালু হয়ে যায় (সাধারণত ৩ দিন) — কোনো কার্ড বা আগাম টাকা লাগে না। ট্রায়ালে সব মূল সুবিধা পরীক্ষা করে দেখতে পারবেন।</span><span data-l="en">Registration starts your trial right away (usually 3 days) — no card or upfront payment needed. You can test all the core features during the trial.</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">API key সংরক্ষণ করুন</span><span data-l="en">Save your API key</span></b><p><span data-l="bn">অ্যাকাউন্ট খোলার সময় একটি API key দেওয়া হয়, যা <b>শুধু একবারই</b> দেখানো হয়। নিরাপদ জায়গায় কপি করে রাখুন। হারিয়ে গেলে ড্যাশবোর্ডের API অংশ থেকে নতুন key তৈরি করা যায় (পুরনোটি তখন আর কাজ করবে না)।</span><span data-l="en">You receive an API key when the account is created, shown <b>only once</b>. Copy it somewhere safe. If you lose it, generate a new one from the API section of the dashboard (the old key then stops working).</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">ওয়ালেট নম্বর ও SMS ডিভাইস সেট করুন</span><span data-l="en">Set up wallet numbers and the SMS device</span></b><p><span data-l="bn">পরের দুটি অংশ অনুসরণ করে ওয়ালেট নম্বর বসান এবং টাকার SMS আসে এমন Android ফোনে Pay SMS অ্যাপ pair করুন। তারপর একটি ছোট অঙ্কের টেস্ট পেমেন্ট করে দেখুন সব ঠিকমতো নিশ্চিত হচ্ছে কিনা।</span><span data-l="en">Follow the next two sections to add your wallet numbers and pair the Pay SMS app on the Android phone that receives money SMS. Then run a small test payment to confirm everything works.</span></p></div></div>
+</div>
+<div class="tip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><p><span data-l="bn"><b>শুরু করতে যা লাগে:</b> একটি অ্যাকাউন্ট, আপনার মোবাইল ব্যাংকিং নম্বর বা Bangla QR, আর টাকার SMS আসে এমন একটি Android ফোন। গ্রাহকের চেকআউট যেকোনো ফোন বা কম্পিউটারে চলে।</span><span data-l="en"><b>What you need:</b> an account, your mobile wallet number or Bangla QR, and an Android phone that receives the money SMS. The customer checkout works on any phone or computer.</span></p></div>
+</section>
+
+<section class="doc" id="wallets">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h13a1 1 0 0 1 1 1v2"/><path d="M3 7v10a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z"/><circle cx="16.5" cy="14" r="1.2" fill="currentColor"/></svg></span><span data-l="bn">২. ওয়ালেট নম্বর ও ধরন</span><span data-l="en">2. Wallet numbers &amp; account types</span></h2>
+<p class="sub"><span data-l="bn">ড্যাশবোর্ড → সেটিংস → ওয়ালেট নম্বর থেকে প্রতিটি মাধ্যমের নম্বর বসান। গ্রাহক চেকআউটে এই নম্বরেই টাকা পাঠায়।</span><span data-l="en">Add each method's number under Dashboard → Settings → Wallet numbers. Customers send money to exactly this number at checkout.</span></p>
+<h3><span data-l="bn">অ্যাকাউন্টের ধরন (type) ঠিকভাবে বাছুন</span><span data-l="en">Choose the right account type</span></h3>
+<p><span data-l="bn">প্রতিটি মাধ্যমের জন্য ধরন বাছতে হয়, কারণ চেকআউটে গ্রাহককে দেওয়া নির্দেশনা ধরন অনুযায়ী বদলায়:</span><span data-l="en">Each method needs a type, because the checkout instructions shown to the customer change with it:</span></p>
+<div class="cards">
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></svg>Personal</b><p><span data-l="bn">ব্যক্তিগত অ্যাকাউন্ট। গ্রাহককে <b>Send Money</b> করতে বলা হয়।</span><span data-l="en">A personal account. The customer is told to use <b>Send Money</b>.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6c0 2-1.5 3.5-3.5 3.5S14 8 12 8s-3.5 1.5-5.5 1.5S3 8 3 6z"/><path d="M9 20v-6h6v6"/></svg>Merchant</b><p><span data-l="bn">মার্চেন্ট অ্যাকাউন্ট। গ্রাহককে <b>Payment</b> অপশন ব্যবহার করতে বলা হয়।</span><span data-l="en">A merchant account. The customer is told to use the <b>Payment</b> option.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg>Agent</b><p><span data-l="bn">এজেন্ট নম্বর। গ্রাহককে <b>Cash In</b> করতে বলা হয়।</span><span data-l="en">An agent number. The customer is told to <b>Cash In</b>.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM21 14v.01M14 21v.01M18 18h3v3h-3z"/></svg>Bangla QR</b><p><span data-l="bn">একটি QR ছবি আপলোড করলেই সব MFS অ্যাপ (bKash, Nagad, Rocket ইত্যাদি) থেকে স্ক্যান করে পেমেন্ট করা যায়। নম্বর লেখার দরকার নেই।</span><span data-l="en">Upload one QR image and customers can scan-pay from any MFS app (bKash, Nagad, Rocket and more). No number needed.</span></p></div>
+</div>
+<h3><span data-l="bn">একটি Bangla QR — সব মাধ্যমে</span><span data-l="en">One Bangla QR for all wallets</span></h3>
+<p><span data-l="bn">Bangla QR আন্তঃপরিচালনযোগ্য (interoperable), তাই <b>একটি মাত্র QR ছবি</b> আপলোড করলেই তা সব মোবাইল ব্যাংকিং অ্যাপে কাজ করে — প্রতিটি মাধ্যমের জন্য আলাদা QR লাগে না। ড্যাশবোর্ডের সেটিংস / মাধ্যম সেটিংস থেকে আপনার Bangla QR ছবিটি আপলোড করুন। QR আপলোড না থাকলে চেকআউটে Bangla QR মাধ্যমটি “সেট করা হয়নি” দেখাবে এবং গ্রাহক অন্য মাধ্যম বাছতে বলা হবে।</span><span data-l="en">Bangla QR is interoperable, so uploading <b>a single QR image</b> makes it work in every mobile banking app — you do not need a separate QR per method. Upload your Bangla QR image from Settings / Method settings in the dashboard. Until it is uploaded, the Bangla QR method shows as “not set up” at checkout and customers are asked to pick another method.</span></p>
+<h3><span data-l="bn">ব্যাংক মাধ্যম সেটআপ</span><span data-l="en">Bank method setup</span></h3>
+<p><span data-l="bn">মোবাইল ব্যাংকিংয়ের পাশাপাশি ব্যাংক অ্যাকাউন্টেও পেমেন্ট নেওয়া যায়। মাধ্যম সেটিংসে ব্যাংক মাধ্যম যোগ করে ব্যাংকের নাম, অ্যাকাউন্টের নাম, অ্যাকাউন্ট নম্বর ও শাখা/রাউটিং তথ্য দিন। গ্রাহক চেকআউটে এই তথ্য দেখে নিজের ব্যাংক অ্যাপ বা NPSB/BEFTN দিয়ে টাকা পাঠায় এবং প্রেরকের তথ্য/TrxID জমা দেয়। ব্যাংক ট্রান্সফারের SMS সাধারণত দেরিতে আসে বা আসেই না, তাই ব্যাংক পেমেন্ট অনেক সময় ড্যাশবোর্ড থেকে হাতে যাচাই করে Approve করতে হয়।</span><span data-l="en">Besides mobile wallets, you can accept bank transfers. Add a bank method in Method settings with the bank name, account name, account number and branch/routing details. At checkout the customer sees these details, pays from their banking app or via NPSB/BEFTN, and submits their sender info / TrxID. Bank SMS often arrives late or not at all, so bank payments frequently need a manual check and Approve from the dashboard.</span></p>
+<div class="warn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2 20h20L12 3z"/><path d="M12 10v4M12 17.5h.01"/></svg><p><span data-l="bn">নম্বর বসানোর সময় ধরন (Personal/Merchant/Agent) ভুল হলে গ্রাহক ভুল অপশনে টাকা পাঠাতে পারে। সংরক্ষণের আগে নম্বর ও ধরন দুটোই মিলিয়ে নিন, তারপর নিজে একটি ছোট টেস্ট পেমেন্ট করুন।</span><span data-l="en">If the type (Personal/Merchant/Agent) is wrong, customers may send money with the wrong option. Double-check both number and type before saving, then run a small test payment yourself.</span></p></div>
+</section>
+
+<section class="doc" id="sms-device">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span data-l="bn">৩. SMS ডিভাইস ও APK pairing</span><span data-l="en">3. SMS device &amp; APK pairing</span></h2>
+<p class="sub"><span data-l="bn">পেমেন্ট অটো নিশ্চিত হয় আপনার ফোনের “টাকা পেয়েছেন” SMS থেকে। Pay SMS অ্যাপ সেই SMS সাইটে পাঠায়।</span><span data-l="en">Payments are confirmed automatically from the “money received” SMS on your phone. The Pay SMS app forwards that SMS to the site.</span></p>
+<div class="steps">
+<div class="step"><span class="n"></span><div><b><span data-l="bn">APK ডাউনলোড ও ইনস্টল করুন</span><span data-l="en">Download and install the APK</span></b><p><span data-l="bn">ড্যাশবোর্ডের SMS ডিভাইস অংশ থেকে Pay SMS APK নামিয়ে টাকার SMS আসে এমন Android ফোনে ইনস্টল করুন। Play Store-এর বাইরে ইনস্টল বলে Google Play Protect সতর্ক করতে পারে — ড্যাশবোর্ডের নির্দেশনা অনুসরণ করে এগিয়ে যান। অ্যাপকে SMS পড়ার অনুমতি দিন; এটি শুধু “টাকা পেয়েছেন” ধরনের SMS-ই পাঠায়।</span><span data-l="en">Download the Pay SMS APK from the SMS devices section of the dashboard and install it on the Android phone that receives money SMS. Because it is installed outside the Play Store, Google Play Protect may warn you — follow the dashboard instructions to continue. Allow the app to read SMS; it forwards only “money received” messages.</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">Pairing code তৈরি করুন</span><span data-l="en">Generate a pairing code</span></b><p><span data-l="bn">ড্যাশবোর্ড → SMS ডিভাইস → নতুন ডিভাইস যোগ করুন। একটি pairing code পাবেন, যা <b>১০ মিনিট</b> পর্যন্ত কার্যকর থাকে।</span><span data-l="en">Go to Dashboard → SMS devices → Add device. You get a pairing code that stays valid for <b>10 minutes</b>.</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">অ্যাপে code বসান</span><span data-l="en">Enter the code in the app</span></b><p><span data-l="bn">Pay SMS অ্যাপ খুলে pairing code বসান। অ্যাপ সাইটের সাথে যুক্ত হয়ে নিজের আলাদা <b>device key</b> পেয়ে যাবে — এরপর থেকে প্রতিটি SMS এই key দিয়েই যাচাই হয়। ড্যাশবোর্ডে ডিভাইসটি “online” দেখালে pairing সফল।</span><span data-l="en">Open the Pay SMS app and enter the pairing code. The app connects to the site and receives its own <b>device key</b> — from then on every SMS is verified with that key. When the dashboard shows the device as “online”, pairing succeeded.</span></p></div></div>
+<div class="step"><span class="n"></span><div><b><span data-l="bn">ফোনটি সচল রাখুন</span><span data-l="en">Keep the phone running</span></b><p><span data-l="bn">ফোনে ইন্টারনেট চালু রাখুন এবং অ্যাপের জন্য ব্যাটারি সাশ্রয় (battery optimization) বন্ধ রাখুন, যাতে অ্যাপ পেছনে চলতে পারে। ফোন বন্ধ বা অফলাইন থাকলে SMS পৌঁছাবে না এবং পেমেন্ট “verifying” অবস্থায় আটকে থাকবে।</span><span data-l="en">Keep the phone online and disable battery optimization for the app so it can run in the background. If the phone is off or offline, SMS cannot arrive and payments stay stuck in “verifying”.</span></p></div></div>
+</div>
+<ul>
+<li><span data-l="bn"><b>Device key গোপন রাখুন।</b> প্রতিটি ডিভাইসের আলাদা key আছে; ফোন হারালে বা সন্দেহ হলে ড্যাশবোর্ড থেকে ডিভাইসটি মুছে দিন — সেই key দিয়ে আর SMS পাঠানো যাবে না।</span><span data-l="en"><b>Keep the device key secret.</b> Each device has its own key; if a phone is lost or you suspect misuse, delete the device in the dashboard — that key can no longer send SMS.</span></li>
+<li><span data-l="bn">একাধিক নম্বর/দোকানের জন্য একাধিক ডিভাইস pair করা যায়; প্ল্যান অনুযায়ী ডিভাইসের সীমা থাকে (স্টার্টার ১টি, প্রো ৫টি, বিজনেস ১০টি)।</span><span data-l="en">You can pair multiple devices for multiple numbers/shops; the limit depends on your plan (Starter 1, Pro 5, Business 10).</span></li>
+<li><span data-l="bn">Pairing code-এর মেয়াদ শেষ হয়ে গেলে ড্যাশবোর্ড থেকে নতুন code তৈরি করুন — পুরনো code আর কাজ করবে না।</span><span data-l="en">If a pairing code expires, generate a fresh one from the dashboard — the old code no longer works.</span></li>
+</ul>
+</section>
+
+<section class="doc" id="sms-senders">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v10z"/></svg></span><span data-l="bn">৪. SMS প্রেরক — masking নাম/নম্বর</span><span data-l="en">4. SMS senders — masking name/number</span></h2>
+<p class="sub"><span data-l="bn">কোন প্রেরকের SMS-কে “টাকা পেয়েছেন” বলে ধরা হবে, তা এই তালিকা দিয়ে ঠিক করা হয়।</span><span data-l="en">This list decides which senders' SMS count as “money received”.</span></p>
+<p><span data-l="bn">bKash, Nagad ইত্যাদির টাকার SMS সাধারণত নম্বর থেকে নয়, <b>masking নাম</b> থেকে আসে — যেমন প্রেরক হিসেবে <code>bKash</code> বা <code>Nagad</code> দেখায়। আবার কিছু ব্যাংক/মাধ্যমের SMS আসে একটি নির্দিষ্ট <b>নম্বর</b> থেকে। ড্যাশবোর্ডের SMS প্রেরক (SMS senders) সেটিংসে প্রতিটি মাধ্যমের জন্য সেই masking নাম বা নম্বরটি হুবহু বসান, যেমনটি আপনার ফোনের SMS-এ দেখায়।</span><span data-l="en">Money SMS from bKash, Nagad and similar services usually come from a <b>masking name</b>, not a number — the sender shows as <code>bKash</code> or <code>Nagad</code>. Some banks/methods send from a specific <b>number</b> instead. In the dashboard's SMS senders settings, enter that masking name or number for each method exactly as it appears in the SMS on your phone.</span></p>
+<ul>
+<li><span data-l="bn"><b>Masking নাম:</b> ফোনে SMS খুলে প্রেরকের নামটি দেখুন (যেমন <code>bKash</code>, <code>Nagad</code>) এবং হুবহু সেটিই বসান। বড়/ছোট হাতের অক্ষরসহ মিলিয়ে নিন।</span><span data-l="en"><b>Masking name:</b> open the SMS on your phone, note the sender name (e.g. <code>bKash</code>, <code>Nagad</code>) and enter it exactly, including capitalisation.</span></li>
+<li><span data-l="bn"><b>ব্যাংকের নম্বর:</b> ব্যাংকের SMS যে নম্বর থেকে আসে সেটি বসান। ব্যাংক একাধিক নম্বর ব্যবহার করলে প্রতিটিই যোগ করুন।</span><span data-l="en"><b>Bank number:</b> enter the number the bank's SMS comes from. If the bank uses several numbers, add each one.</span></li>
+<li><span data-l="bn">তালিকায় না থাকা প্রেরকের SMS উপেক্ষা করা হয় — এতে ভুয়া/অপ্রাসঙ্গিক SMS দিয়ে পেমেন্ট নিশ্চিত হওয়ার ঝুঁকি থাকে না।</span><span data-l="en">SMS from senders not on the list are ignored — so fake or unrelated SMS can never confirm a payment.</span></li>
+<li><span data-l="bn">মাধ্যম বদলালে বা নতুন মাধ্যম যোগ করলে তার প্রেরকও যোগ করতে ভুলবেন না, নইলে সেই মাধ্যমের পেমেন্ট অটো মিলবে না।</span><span data-l="en">When you change or add a method, remember to add its sender too, otherwise that method's payments will not auto-match.</span></li>
+</ul>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v4h1"/></svg><p><span data-l="bn">মিল (match) হয় SMS-এর <b>পরিমাণ</b> ও গ্রাহকের দেওয়া <b>প্রেরক নম্বর</b> (এবং থাকলে TrxID) মিলিয়ে। ম্যাচ না হলে পেমেন্ট কখনও “নিশ্চিত” দেখায় না — তা “verifying/pending” থাকে, আপনি ড্যাশবোর্ড থেকে হাতে Approve/Reject করতে পারেন।</span><span data-l="en">Matching compares the SMS <b>amount</b> with the customer's <b>sender number</b> (and TrxID when given). Without a match a payment never shows “confirmed” — it stays “verifying/pending” for you to Approve/Reject manually in the dashboard.</span></p></div>
+</section>
+
+<section class="doc" id="links">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg></span><span data-l="bn">৫. পেমেন্ট লিংক, ইনভয়েস ও স্থায়ী পেমেন্ট পেজ</span><span data-l="en">5. Payment links, invoices &amp; permanent payment page</span></h2>
+<p class="sub"><span data-l="bn">কোড ছাড়াই পেমেন্ট নেওয়ার সব উপায়।</span><span data-l="en">Every way to take payments without code.</span></p>
+<h3><span data-l="bn">পেমেন্ট লিংক</span><span data-l="en">Payment links</span></h3>
+<p><span data-l="bn">ড্যাশবোর্ড থেকে পরিমাণ ও নোট লিখে পেমেন্ট লিংক তৈরি করুন এবং WhatsApp, Messenger বা যেকোনো জায়গায় গ্রাহককে পাঠান। গ্রাহক লিংক খুলে মাধ্যম বেছে Bangla QR/নম্বর দিয়ে পেমেন্ট করে এবং যে নম্বর থেকে টাকা দিয়েছে সেটি লেখে। প্রতিটি লিংকের মেয়াদ <b>১৫ মিনিট</b> — মেয়াদ শেষ হলে নতুন লিংক তৈরি করে পাঠাতে হয়।</span><span data-l="en">Create a payment link from the dashboard with an amount and note, then send it to the customer over WhatsApp, Messenger or anywhere. The customer opens it, picks a method, pays via Bangla QR/number and enters the number they paid from. Each link is valid for <b>15 minutes</b> — after that, create and send a new one.</span></p>
+<h3><span data-l="bn">ইনভয়েস</span><span data-l="en">Invoices</span></h3>
+<p><span data-l="bn">আইটেম, পরিমাণ ও গ্রাহকের তথ্যসহ ইনভয়েস তৈরি করলে গ্রাহক একটি সুন্দর বিল পেজ পায়, যেখান থেকে সরাসরি পেমেন্ট করা যায়। পেমেন্ট নিশ্চিত হলে ইনভয়েসটি “পরিশোধিত” হিসেবে চিহ্নিত হয় এবং গ্রাহক রসিদ (receipt) ডাউনলোড করতে পারে।</span><span data-l="en">Create an invoice with items, amounts and customer details, and the customer gets a clean bill page they can pay from directly. Once payment is confirmed the invoice is marked “paid” and the customer can download a receipt.</span></p>
+<h3><span data-l="bn">স্থায়ী পেমেন্ট পেজ (shop slug)</span><span data-l="en">Permanent payment page (shop slug)</span></h3>
+<p><span data-l="bn">প্রতিবার লিংক বানাতে না চাইলে আপনার দোকানের নামে একটি স্থায়ী পেমেন্ট পেজ (shop slug) নিন — যেমন <code>আপনার-সাইট/app.html#/shop/আপনার-দোকান</code> ধরনের একটি ঠিকানা, যা ফেসবুক পেজ, ওয়েবসাইট বা প্যাকেজিংয়ে ছাপিয়ে রাখা যায়। গ্রাহক নিজে পরিমাণ লিখে পেমেন্ট করে। Slug ছোট ও সহজ রাখুন এবং একবার ঠিক করলে বদলাবেন না, নইলে পুরনো ছাপানো লিংক কাজ করবে না।</span><span data-l="en">If you do not want to create a link every time, claim a permanent payment page under your shop name (shop slug) — an address like <code>your-site/app.html#/shop/your-shop</code> that you can put on your Facebook page, website or packaging. Customers enter the amount themselves and pay. Keep the slug short and simple, and do not change it later or printed links will break.</span></p>
+<h3><span data-l="bn">কুপন ও আংশিক পেমেন্ট</span><span data-l="en">Coupons &amp; partial payments</span></h3>
+<ul>
+<li><span data-l="bn"><b>কুপন:</b> শতাংশ বা নির্দিষ্ট অঙ্কের ছাড়ের কুপন কোড তৈরি করুন, মেয়াদ ও ব্যবহারের সীমা দিয়ে। গ্রাহক চেকআউটে কোড বসালে পরিশোধযোগ্য পরিমাণ কমে যায়।</span><span data-l="en"><b>Coupons:</b> create percentage or fixed-amount discount codes with an expiry and usage limit. When a customer applies a code at checkout, the payable amount drops.</span></li>
+<li><span data-l="bn"><b>আংশিক পেমেন্ট:</b> বড় অঙ্কের ক্ষেত্রে গ্রাহককে কিস্তিতে/আংশিক পরিশোধের সুযোগ দেওয়া যায় — প্রতিটি আংশিক পেমেন্ট আলাদাভাবে যাচাই হয় এবং মোট পরিশোধ সম্পূর্ণ হলে ইনভয়েস/অর্ডার “পরিশোধিত” হয়। বাকি অঙ্ক ড্যাশবোর্ডে দেখা যায়।</span><span data-l="en"><b>Partial payments:</b> for larger amounts, let customers pay in parts — each part is verified separately, and the invoice/order becomes “paid” once the total is covered. The remaining balance is visible in the dashboard.</span></li>
+</ul>
+<h3><span data-l="bn">TrxID দিয়ে ম্যানুয়াল জমা ও রসিদ</span><span data-l="en">Manual TrxID submission &amp; receipts</span></h3>
+<p><span data-l="bn">গ্রাহক পেমেন্টের পর প্রেরক নম্বর ও চাইলে <b>Transaction ID (TrxID)</b> জমা দিতে পারে। TrxID দিলে মিল খোঁজা আরও নির্ভুল হয়; না জানলে ঘরটি ফাঁকা রাখা যায়। SMS না মিললে আপনি নিজের ওয়ালেট অ্যাপে টাকা দেখে ড্যাশবোর্ড থেকে TrxID মিলিয়ে হাতে Approve করতে পারেন। পেমেন্ট নিশ্চিত হলে গ্রাহক নিশ্চিতকরণ পেজ থেকে <b>রসিদ ডাউনলোড</b> করতে পারে।</span><span data-l="en">After paying, the customer submits their sender number and optionally the <b>Transaction ID (TrxID)</b>. A TrxID makes matching more precise; the field can be left blank if unknown. If the SMS does not match, check your wallet app and Approve manually from the dashboard after verifying the TrxID. Once confirmed, the customer can <b>download a receipt</b> from the confirmation page.</span></p>
+</section>
+
+<section class="doc" id="api">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><span data-l="bn">৬. API integration</span><span data-l="en">6. API integration</span></h2>
+<p class="sub"><span data-l="bn">নিজের ওয়েবসাইট বা অ্যাপ থেকে পেমেন্ট তৈরি করুন, স্ট্যাটাস দেখুন এবং webhook-এ ফলাফল পান।</span><span data-l="en">Create payments from your own site or app, read their status, and receive results by webhook.</span></p>
+<p><span data-l="bn">সব API কল যাবে এই base URL-এ: <code class="api-base">https://your-site.example</code>। প্রতিটি অনুরোধে আপনার API key পাঠাতে হবে <code>X-API-Key</code> header-এ। API key কখনও ব্রাউজারের কোডে (frontend JavaScript-এ) রাখবেন না — সবসময় নিজের সার্ভার থেকে কল করুন।</span><span data-l="en">All API calls go to this base URL: <code class="api-base">https://your-site.example</code>. Send your API key in the <code>X-API-Key</code> header on every request. Never put the API key in browser code (frontend JavaScript) — always call from your own server.</span></p>
+
+<h3><span data-l="bn">পেমেন্ট তৈরি করুন</span><span data-l="en">Create a payment</span></h3>
+<p><span class="method post">POST</span> <span class="ep"><span class="api-base">https://your-site.example</span>/api/create</span></p>
+<table>
+<tr><th><span data-l="bn">ফিল্ড</span><span data-l="en">Field</span></th><th><span data-l="bn">ধরন</span><span data-l="en">Type</span></th><th><span data-l="bn">বিবরণ</span><span data-l="en">Description</span></th></tr>
+<tr><td><code>amount</code></td><td>number</td><td><span data-l="bn">পরিশোধযোগ্য পরিমাণ (টাকা)। আবশ্যক।</span><span data-l="en">Amount to pay (BDT). Required.</span></td></tr>
+<tr><td><code>note</code></td><td>string</td><td><span data-l="bn">ঐচ্ছিক নোট — যেমন অর্ডার নম্বর।</span><span data-l="en">Optional note — e.g. your order number.</span></td></tr>
+<tr><td><code>callback_url</code></td><td>string</td><td><span data-l="bn">ঐচ্ছিক webhook URL। না দিলে ড্যাশবোর্ডে সেট করা webhook URL ব্যবহার হয়।</span><span data-l="en">Optional webhook URL. Falls back to the webhook URL set in your dashboard.</span></td></tr>
+<tr><td><code>return_url</code></td><td>string</td><td><span data-l="bn">ঐচ্ছিক — পেমেন্ট শেষে গ্রাহককে যেখানে ফেরত পাঠানো হবে।</span><span data-l="en">Optional — where the customer is sent back after payment.</span></td></tr>
+</table>
+<p><span data-l="bn">উত্তরে পাবেন <code>ref</code> (পেমেন্টের রেফারেন্স), <code>status: "created"</code> এবং <code>checkout_url</code> — গ্রাহককে এই URL-এ পাঠান। লিংকের মেয়াদ ১৫ মিনিট।</span><span data-l="en">The response contains <code>ref</code> (the payment reference), <code>status: "created"</code> and <code>checkout_url</code> — redirect the customer to that URL. The link is valid for 15 minutes.</span></p>
+
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>cURL<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>curl -X POST <span class="api-base">https://your-site.example</span>/api/create \
+  -H "Content-Type: application/json" \
+  -H "X-API-Key: YOUR_API_KEY" \
+  -d '{
+    "amount": 1250,
+    "note": "Order #1042",
+    "callback_url": "https://your-shop.example/webhook",
+    "return_url": "https://your-shop.example/thank-you"
+  }'
+
+# Response:
+# { "ref": "MP7K2QX9", "status": "created",
+#   "checkout_url": "<span class="api-base">https://your-site.example</span>/app.html#/c/MP7K2QX9" }</pre></div>
+
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>JavaScript (Node.js)<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>const res = await fetch("<span class="api-base">https://your-site.example</span>/api/create", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-API-Key": process.env.MYPAY_API_KEY, // server-side only!
+  },
+  body: JSON.stringify({
+    amount: 1250,
+    note: "Order #1042",
+    callback_url: "https://your-shop.example/webhook",
+    return_url: "https://your-shop.example/thank-you",
+  }),
+});
+const data = await res.json();
+// data.ref, data.status, data.checkout_url
+// Redirect the customer to data.checkout_url</pre></div>
+
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>PHP<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>&lt;?php
+$ch = curl_init("<span class="api-base">https://your-site.example</span>/api/create");
+curl_setopt_array($ch, [
+    CURLOPT_POST =&gt; true,
+    CURLOPT_RETURNTRANSFER =&gt; true,
+    CURLOPT_HTTPHEADER =&gt; [
+        "Content-Type: application/json",
+        "X-API-Key: " . getenv("MYPAY_API_KEY"),
+    ],
+    CURLOPT_POSTFIELDS =&gt; json_encode([
+        "amount" =&gt; 1250,
+        "note" =&gt; "Order #1042",
+        "callback_url" =&gt; "https://your-shop.example/webhook",
+        "return_url" =&gt; "https://your-shop.example/thank-you",
+    ]),
+]);
+$data = json_decode(curl_exec($ch), true);
+// $data["ref"], $data["status"], $data["checkout_url"]
+header("Location: " . $data["checkout_url"]);</pre></div>
+
+<h3><span data-l="bn">পেমেন্টের স্ট্যাটাস দেখুন</span><span data-l="en">Check payment status</span></h3>
+<p><span class="method get">GET</span> <span class="ep"><span class="api-base">https://your-site.example</span>/api/status?ref=MP7K2QX9</span></p>
+<p><span data-l="bn"><code>X-API-Key</code> headerসহ কল করলে পুরো তথ্য পাবেন: <code>ref</code>, <code>amount</code>, <code>status</code>, <code>method</code>, <code>sender</code>, <code>trx</code>, <code>note</code>, <code>created</code>, <code>expiresAt</code>, <code>paidAt</code>। Key ছাড়া কল করলে শুধু <code>status</code> পাওয়া যায়। সম্ভাব্য স্ট্যাটাস:</span><span data-l="en">With the <code>X-API-Key</code> header you get the full record: <code>ref</code>, <code>amount</code>, <code>status</code>, <code>method</code>, <code>sender</code>, <code>trx</code>, <code>note</code>, <code>created</code>, <code>expiresAt</code>, <code>paidAt</code>. Without a key, only <code>status</code> is returned. Possible statuses:</span></p>
+<table>
+<tr><th>status</th><th><span data-l="bn">অর্থ</span><span data-l="en">Meaning</span></th></tr>
+<tr><td><code>created</code></td><td><span data-l="bn">লিংক তৈরি হয়েছে, গ্রাহক এখনো পেমেন্ট জমা দেয়নি।</span><span data-l="en">Link created; customer has not submitted payment yet.</span></td></tr>
+<tr><td><code>verifying</code></td><td><span data-l="bn">গ্রাহক তথ্য জমা দিয়েছে; SMS মিলের অপেক্ষায়।</span><span data-l="en">Customer submitted details; waiting for the SMS match.</span></td></tr>
+<tr><td><code>paid</code></td><td><span data-l="bn">পেমেন্ট নিশ্চিত হয়েছে।</span><span data-l="en">Payment confirmed.</span></td></tr>
+<tr><td><code>failed</code></td><td><span data-l="bn">পেমেন্ট ব্যর্থ/প্রত্যাখ্যাত হয়েছে।</span><span data-l="en">Payment failed or was rejected.</span></td></tr>
+<tr><td><code>expired</code></td><td><span data-l="bn">১৫ মিনিটের মেয়াদ শেষ। নতুন পেমেন্ট তৈরি করুন।</span><span data-l="en">The 15-minute window ended. Create a new payment.</span></td></tr>
+<tr><td><code>cancelled</code></td><td><span data-l="bn">গ্রাহক পেমেন্ট বাতিল করেছে।</span><span data-l="en">The customer cancelled the payment.</span></td></tr>
+</table>
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>cURL<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>curl "<span class="api-base">https://your-site.example</span>/api/status?ref=MP7K2QX9" \
+  -H "X-API-Key: YOUR_API_KEY"</pre></div>
+
+<h3>Webhook</h3>
+<p><span data-l="bn">পেমেন্টের ফলাফল চূড়ান্ত হলে (paid/failed) আপনার <code>callback_url</code>-এ (বা ড্যাশবোর্ডে সেট করা webhook URL-এ) একটি POST অনুরোধ পাঠানো হয়। ড্যাশবোর্ড থেকে টেস্ট webhook পাঠিয়ে ও webhook log দেখে যাচাই করা যায়; ব্যর্থ হলে পেমেন্টের পেজ থেকে আবার পাঠানো (retry) যায়।</span><span data-l="en">When a payment reaches a final result (paid/failed), a POST request is sent to your <code>callback_url</code> (or the webhook URL set in the dashboard). You can send a test webhook and inspect the webhook log from the dashboard, and retry a failed delivery from the payment page.</span></p>
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span><span data-l="bn">Webhook payload</span><span data-l="en">Webhook payload</span><button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>POST https://your-shop.example/webhook
+Content-Type: application/json
+X-Signature: 9f2c…(hex HMAC-SHA256 of the raw body)
+
+{
+  "event": "payment.paid",
+  "ref": "MP7K2QX9",
+  "amount": 1250,
+  "method": "bkash",
+  "status": "paid"
+}</pre></div>
+<p><span data-l="bn"><b>Signature যাচাই:</b> প্রতিটি webhook-এ <code>X-Signature</code> header থাকে, যা raw request body-র উপর webhook secret দিয়ে তৈরি <b>HMAC-SHA256</b> (hex)। নিজের সার্ভারে একই হিসাব করে মিলিয়ে দেখুন; না মিললে অনুরোধটি গ্রহণ করবেন না। Webhook secret ড্যাশবোর্ডের API সেটিংসে দেওয়া থাকে (না থাকলে অ্যাডমিনের কাছ থেকে নিন)। গুরুত্বপূর্ণ: JSON parse করার <b>আগের</b> raw body দিয়েই হিসাব করতে হবে।</span><span data-l="en"><b>Verifying the signature:</b> every webhook carries an <code>X-Signature</code> header — the hex <b>HMAC-SHA256</b> of the raw request body, keyed with your webhook secret. Recompute it on your server and compare; reject the request if it does not match. The webhook secret is shown in the dashboard API settings (ask the admin if it is not there). Important: compute it over the raw body <b>before</b> JSON parsing.</span></p>
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>JavaScript (Express)<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>import crypto from "node:crypto";
+
+// IMPORTANT: read the RAW body (express.raw), not parsed JSON
+app.post("/webhook", express.raw({ type: "application/json" }), (req, res) =&gt; {
+  const expected = crypto
+    .createHmac("sha256", process.env.MYPAY_WEBHOOK_SECRET)
+    .update(req.body) // Buffer of the raw body
+    .digest("hex");
+  const given = req.get("X-Signature") || "";
+  const ok =
+    given.length === expected.length &amp;&amp;
+    crypto.timingSafeEqual(Buffer.from(given), Buffer.from(expected));
+  if (!ok) return res.status(401).send("bad signature");
+
+  const event = JSON.parse(req.body.toString("utf8"));
+  if (event.event === "payment.paid") {
+    // mark order event.ref as paid (amount: event.amount)
+  }
+  res.status(200).send("ok"); // always answer 200 quickly
+});</pre></div>
+<div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>PHP<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
+<pre>&lt;?php
+$raw = file_get_contents("php://input"); // raw body, before parsing
+$expected = hash_hmac("sha256", $raw, getenv("MYPAY_WEBHOOK_SECRET"));
+$given = $_SERVER["HTTP_X_SIGNATURE"] ?? "";
+if (!hash_equals($expected, $given)) {
+    http_response_code(401);
+    exit("bad signature");
+}
+$event = json_decode($raw, true);
+if (($event["event"] ?? "") === "payment.paid") {
+    // mark order $event["ref"] as paid (amount: $event["amount"])
+}
+http_response_code(200);
+echo "ok";</pre></div>
+<div class="note"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></svg><p><span data-l="bn"><b>Sandbox / টেস্ট:</b> আলাদা sandbox নেই — ফ্রি ট্রায়াল অ্যাকাউন্ট দিয়েই টেস্ট করুন। ছোট অঙ্কের (যেমন ১০ টাকা) টেস্ট পেমেন্ট তৈরি করে নিজের অন্য নম্বর থেকে পেমেন্ট করে দেখুন SMS মিলে অটো নিশ্চিত হয় কিনা। SMS ছাড়া শুধু webhook/স্ট্যাটাস পরীক্ষা করতে চাইলে ড্যাশবোর্ড থেকে পেমেন্টটি হাতে <b>Approve</b> করুন — তাতেও webhook যাবে। ড্যাশবোর্ডের “টেস্ট webhook” বোতাম দিয়ে <code>webhook.test</code> ইভেন্টও পাঠানো যায়।</span><span data-l="en"><b>Sandbox / testing:</b> there is no separate sandbox — test with your free trial account. Create a small test payment (e.g. ৳10), pay it from another of your numbers, and watch it auto-confirm via SMS. To test only the webhook/status flow without SMS, <b>Approve</b> the payment manually in the dashboard — the webhook still fires. The dashboard's “test webhook” button also sends a <code>webhook.test</code> event.</span></p></div>
+</section>
+
+<section class="doc" id="plans">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4L11 3H4v7l9.6 10.4a2 2 0 0 0 2.8 0l4.2-4.2a2 2 0 0 0 0-2.8z"/><circle cx="7.5" cy="7.5" r="1.3" fill="currentColor"/></svg></span><span data-l="bn">৭. প্ল্যান, ট্রায়াল, কুপন ও রেফারেল</span><span data-l="en">7. Plans, trial, coupons &amp; referral</span></h2>
+<p class="sub"><span data-l="bn">বিস্তারিত মূল্য <a href="pricing.html">মূল্যের পেজে</a> দেখুন।</span><span data-l="en">See full pricing on the <a href="pricing.html">pricing page</a>.</span></p>
+<ul>
+<li><span data-l="bn"><b>ফ্রি ট্রায়াল:</b> রেজিস্টার করলেই শুরু হয় (সাধারণত ৩ দিন)। ট্রায়াল শেষ হলে প্ল্যান না নিলে নতুন পেমেন্ট তৈরি বন্ধ হয়ে যেতে পারে, তবে আগের হিসাব ড্যাশবোর্ডে দেখা যাবে।</span><span data-l="en"><b>Free trial:</b> starts at registration (usually 3 days). After it ends, creating new payments may pause until you pick a plan, but your past records stay visible in the dashboard.</span></li>
+<li><span data-l="bn"><b>প্ল্যান:</b> স্টার্টার (মাসে ১০০টি পেমেন্ট লিংক, ১টি SMS ডিভাইস, মার্চেন্ট API), প্রো (আনলিমিটেড লিংক, ৫টি ডিভাইস, webhook, অগ্রাধিকার সাপোর্ট) ও বিজনেস (১০টি ডিভাইস, কাস্টমাইজেশন, ডেডিকেটেড সাপোর্ট)। টাকা সরাসরি আপনার ওয়ালেটে যায়; লেনদেনের টাকা থেকে কিছু কাটা হয় না।</span><span data-l="en"><b>Plans:</b> Starter (100 payment links/month, 1 SMS device, merchant API), Pro (unlimited links, 5 devices, webhooks, priority support) and Business (10 devices, customisation, dedicated support). Money goes straight to your wallet; nothing is deducted from your transactions.</span></li>
+<li><span data-l="bn"><b>প্ল্যান কেনা/বদলানো:</b> ড্যাশবোর্ডের প্ল্যান অংশ থেকে প্ল্যান বেছে পেমেন্ট করুন অথবা অনুরোধ পাঠান — অ্যাডমিন নিশ্চিত করলেই প্ল্যান চালু/আপগ্রেড হয়।</span><span data-l="en"><b>Buying/changing a plan:</b> pick a plan in the dashboard's plan section and pay or send a request — the plan activates/upgrades once the admin confirms.</span></li>
+<li><span data-l="bn"><b>কুপন:</b> প্রোমো কুপন কোড থাকলে প্ল্যান কেনার সময় বা চেকআউটে বসালে ছাড় পাওয়া যায়। কুপনের মেয়াদ ও ব্যবহারের সীমা থাকে; মেয়াদ শেষ হলে কোড কাজ করবে না।</span><span data-l="en"><b>Coupons:</b> if you have a promo code, apply it when buying a plan or at checkout for a discount. Coupons have an expiry and usage limit; expired codes stop working.</span></li>
+<li><span data-l="bn"><b>রেফারেল:</b> আপনার রেফারেল লিংক দিয়ে কেউ অ্যাকাউন্ট খুললে দুজনেই সুবিধা (যেমন অতিরিক্ত ট্রায়াল দিন বা ছাড়) পেতে পারেন — চলমান অফার ড্যাশবোর্ডে দেখুন।</span><span data-l="en"><b>Referral:</b> when someone signs up through your referral link, both of you may earn a benefit (such as extra trial days or a discount) — check the dashboard for the current offer.</span></li>
+</ul>
+</section>
+
+<section class="doc" id="team">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M15.5 3.1a4 4 0 0 1 0 7.8"/></svg></span><span data-l="bn">৮. টিম, মাল্টি-স্টোর ও রিফান্ড</span><span data-l="en">8. Team, multi-store &amp; refunds</span></h2>
+<div class="cards">
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg><span data-l="bn">টিম (view-only)</span><span data-l="en">Team (view-only)</span></b><p><span data-l="bn">কর্মী বা হিসাবরক্ষককে view-only অ্যাক্সেস দিন — তারা পেমেন্ট ও রিপোর্ট দেখতে পারবে, কিন্তু সেটিংস, API key বা ওয়ালেট নম্বর বদলাতে পারবে না। নিজের পাসওয়ার্ড কখনও শেয়ার করবেন না।</span><span data-l="en">Give staff or your accountant view-only access — they can see payments and reports but cannot change settings, API keys or wallet numbers. Never share your own password.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10v10h16V10"/><path d="M3 6l1.5-3h15L21 6c0 2-1.5 3.5-3.5 3.5S14 8 12 8s-3.5 1.5-5.5 1.5S3 8 3 6z"/><path d="M9 20v-6h6v6"/></svg><span data-l="bn">মাল্টি-স্টোর</span><span data-l="en">Multi-store</span></b><p><span data-l="bn">একাধিক দোকান/ব্র্যান্ড থাকলে প্রতিটির জন্য আলাদা স্টোর, ওয়ালেট নম্বর, স্থায়ী পেমেন্ট পেজ (slug) ও রিপোর্ট রাখা যায়, যাতে হিসাব আলাদা থাকে।</span><span data-l="en">With several shops/brands, keep a separate store, wallet numbers, permanent payment page (slug) and reports for each, so the books stay apart.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><span data-l="bn">রিফান্ড</span><span data-l="en">Refunds</span></b><p><span data-l="bn">টাকা সরাসরি আপনার ওয়ালেটে আসে বলে রিফান্ডও আপনার ওয়ালেট থেকেই গ্রাহককে ফেরত পাঠাতে হয়। ড্যাশবোর্ডে পেমেন্টটি “refunded” হিসেবে চিহ্নিত করে রাখুন, যাতে হিসাব ও রিপোর্ট ঠিক থাকে।</span><span data-l="en">Because money lands directly in your wallet, refunds are also sent back from your wallet. Mark the payment as “refunded” in the dashboard so records and reports stay correct.</span></p></div>
+<div class="card"><b><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h12v20l-3-2-3 2-3-2-3 2V2z"/><path d="M9 7h6M9 11h6"/></svg><span data-l="bn">রসিদ ও রিপোর্ট</span><span data-l="en">Receipts &amp; reports</span></b><p><span data-l="bn">নিশ্চিত পেমেন্টে গ্রাহক রসিদ ডাউনলোড করতে পারে। ড্যাশবোর্ডে দিন/মাধ্যম অনুযায়ী রিপোর্ট ও চার্ট দেখে ব্যবসার হিসাব মেলান।</span><span data-l="en">Customers can download a receipt for confirmed payments. Use the dashboard's daily/method reports and charts to reconcile your books.</span></p></div>
+</div>
+</section>
+
+<section class="doc" id="faq">
+<h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5A2.5 2.5 0 1 1 12 12.5V14M12 17.5h.01"/></svg></span><span data-l="bn">৯. FAQ ও সমস্যা সমাধান</span><span data-l="en">9. FAQ &amp; troubleshooting</span></h2>
+<p class="sub"><span data-l="bn">সাধারণ সমস্যা ও তার সমাধান।</span><span data-l="en">Common problems and how to fix them.</span></p>
+<div class="faq">
+<details><summary><span data-l="bn">অ্যাডমিন লগইন কাজ করছে না</span><span data-l="en">Admin login is not working</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">অ্যাডমিন পাসওয়ার্ড সার্ভারের Environment Variable দিয়ে সেট করা হয়। পরীক্ষা করুন:</span><span data-l="en">The admin password comes from a server Environment Variable. Check:</span></p>
+<ul>
+<li><span data-l="bn">Vercel-এ <code>ADMIN_PASSWORD</code> সেট করা আছে কিনা। সেট না থাকলে লগইনে “Admin password is not set on the server” দেখাবে — Vercel → Settings → Environment Variables-এ বসিয়ে আবার deploy করুন।</span><span data-l="en">Whether <code>ADMIN_PASSWORD</code> is set on Vercel. If missing, login shows “Admin password is not set on the server” — add it under Vercel → Settings → Environment Variables and redeploy.</span></li>
+<li><span data-l="bn">পাসওয়ার্ড হুবহু মিলছে কিনা (আগে/পরে ফাঁকা জায়গা, বড়-ছোট হাতের অক্ষর)। Environment Variable বদলালে নতুন deploy ছাড়া তা কার্যকর হয় না।</span><span data-l="en">That the password matches exactly (leading/trailing spaces, capitalisation). Changing an Environment Variable only takes effect after a new deploy.</span></li>
+<li><span data-l="bn"><code>ADMIN_TOTP_SECRET</code> সেট থাকলে authenticator অ্যাপের ৬ সংখ্যার 2FA কোডও লাগবে; ফোনের ঘড়ি (time) ঠিক আছে কিনা দেখুন।</span><span data-l="en">If <code>ADMIN_TOTP_SECRET</code> is set, the 6-digit 2FA code from your authenticator app is also required; make sure the phone clock is correct.</span></li>
+</ul></div></details>
+<details><summary><span data-l="bn">Frontend সার্ভারে পৌঁছাতে পারছে না (CORS / config.js)</span><span data-l="en">Frontend cannot reach the server (CORS / config.js)</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">UI আর API একই জায়গায় (Vercel) থাকলে কিছু করতে হয় না। UI অন্য হোস্টে (যেমন InfinityFree) থাকলে:</span><span data-l="en">If the UI and API live together (Vercel), nothing is needed. If the UI is on another host (e.g. InfinityFree):</span></p>
+<ul>
+<li><span data-l="bn"><code>config.js</code>-এ <code>window.PG_API</code>-তে আপনার Vercel URL বসান, <b>শেষে <code>/</code> ছাড়া</b> — যেমন <code>window.PG_API = 'https://your-project.vercel.app';</code></span><span data-l="en">Set <code>window.PG_API</code> in <code>config.js</code> to your Vercel URL <b>without a trailing <code>/</code></b> — e.g. <code>window.PG_API = 'https://your-project.vercel.app';</code></span></li>
+<li><span data-l="bn">Vercel-এ <code>ALLOWED_ORIGIN</code> Environment Variable-এ frontend-এর origin বসান (যেমন <code>https://your-site.example</code>)। <b>শেষে <code>/</code> দেবেন না</b> — ব্রাউজারের Origin-এ trailing slash থাকে না, তাই slashসহ বসালে CORS মিলবে না। একাধিক origin হলে কমা দিয়ে আলাদা করুন। বদলানোর পর redeploy করুন।</span><span data-l="en">Set the <code>ALLOWED_ORIGIN</code> Environment Variable on Vercel to the frontend origin (e.g. <code>https://your-site.example</code>). <b>Do not add a trailing <code>/</code></b> — a browser Origin never has one, so a slash breaks the CORS match. Separate multiple origins with commas. Redeploy after changing it.</span></li>
+<li><span data-l="bn">ব্রাউজারের DevTools → Network ট্যাবে দেখুন অনুরোধ কোন URL-এ যাচ্ছে এবং কী error আসছে।</span><span data-l="en">In browser DevTools → Network, check which URL requests go to and what error comes back.</span></li>
+</ul></div></details>
+<details><summary><span data-l="bn">OTP আসছে না / OTP বন্ধ দেখাচ্ছে</span><span data-l="en">OTP not arriving / OTP seems off</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">সার্ভারে ইমেইল পাঠানোর ব্যবস্থা (SMTP/Resend) সেট না থাকলে ইমেইল যাচাই (OTP) নিজে থেকেই <b>বন্ধ</b> থাকে — তখন রেজিস্টার করলেই অ্যাকাউন্ট চালু হয়ে সরাসরি ড্যাশবোর্ড ও API key পাওয়া যায়, OTP লাগে না। OTP চালু করতে চাইলে সার্ভারে SMTP/Resend-এর Environment Variable বসিয়ে redeploy করুন। OTP চালু থাকা সত্ত্বেও ইমেইল না এলে spam ফোল্ডার দেখুন; কোডের মেয়াদ ১০ মিনিট, প্রয়োজনে নতুন কোড চান বা অ্যাডমিনের কাছে কোডটি জানতে চান (অ্যাডমিন প্যানেলে দেখা যায়)।</span><span data-l="en">If no email sender (SMTP/Resend) is configured on the server, email verification (OTP) is automatically <b>off</b> — registration then activates the account immediately with dashboard and API key access, no OTP needed. To enable OTP, set the SMTP/Resend Environment Variables on the server and redeploy. If OTP is on but the email does not arrive, check the spam folder; codes last 10 minutes — request a new one, or ask the admin for the code (it is visible in the Admin panel).</span></p></div></details>
+<details><summary><span data-l="bn">SMS আসছে, কিন্তু পেমেন্ট মিলছে না</span><span data-l="en">SMS arrives but the payment does not match</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<ul>
+<li><span data-l="bn"><b>প্রেরক তালিকা:</b> SMS-এর প্রেরক (masking নাম যেমন <code>bKash</code>, বা ব্যাংকের নম্বর) ড্যাশবোর্ডের SMS প্রেরক তালিকায় হুবহু আছে কিনা দেখুন (অংশ ৪)।</span><span data-l="en"><b>Sender list:</b> check the SMS sender (masking name like <code>bKash</code>, or the bank number) is in the dashboard SMS senders list exactly as shown (section 4).</span></li>
+<li><span data-l="bn"><b>ডিভাইস online কিনা:</b> ড্যাশবোর্ডে SMS ডিভাইস “online” দেখাচ্ছে কিনা, ফোনে ইন্টারনেট আছে কিনা এবং অ্যাপের ব্যাটারি সাশ্রয় বন্ধ কিনা দেখুন।</span><span data-l="en"><b>Device online:</b> confirm the SMS device shows “online” in the dashboard, the phone has internet, and battery optimization is off for the app.</span></li>
+<li><span data-l="bn"><b>পরিমাণ ও নম্বর:</b> গ্রাহক ঠিক পরিমাণ পাঠিয়েছে কিনা এবং চেকআউটে যে নম্বর থেকে টাকা দিয়েছে সেটিই লিখেছে কিনা। পরিমাণ বা প্রেরক নম্বর না মিললে অটো নিশ্চিত হবে না।</span><span data-l="en"><b>Amount &amp; number:</b> the customer must send the exact amount and enter the number they actually paid from. If amount or sender number differs, it will not auto-confirm.</span></li>
+<li><span data-l="bn"><b>TrxID:</b> গ্রাহক TrxID দিলে তা SMS-এর TrxID-র সাথে মিলতে হবে; ভুল TrxID দিলে মিল আটকে যেতে পারে।</span><span data-l="en"><b>TrxID:</b> if the customer entered a TrxID it must match the one in the SMS; a wrong TrxID can block matching.</span></li>
+<li><span data-l="bn">সব ঠিক থাকলেও না মিললে নিজের ওয়ালেট অ্যাপে টাকা দেখে ড্যাশবোর্ড থেকে হাতে <b>Approve</b> করুন — গ্রাহক কখনও ভুল করে “নিশ্চিত” দেখবে না।</span><span data-l="en">If everything looks right but it still does not match, verify the money in your wallet app and <b>Approve</b> manually — the customer will never wrongly see “confirmed”.</span></li>
+</ul></div></details>
+<details><summary><span data-l="bn">Bangla QR দেখাচ্ছে না</span><span data-l="en">Bangla QR is not showing</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">Bangla QR ছবি আপলোড করা না থাকলে চেকআউটে এই মাধ্যম “সেট করা হয়নি” দেখায়। ড্যাশবোর্ডের সেটিংস / মাধ্যম সেটিংস থেকে <b>একটি</b> Bangla QR ছবি আপলোড করুন — একই QR সব MFS অ্যাপে চলবে (অংশ ২)। আপলোডের পর নতুন পেমেন্ট লিংক তৈরি করে পরীক্ষা করুন; পুরনো খোলা চেকআউট পেজ রিফ্রেশ করতে হতে পারে।</span><span data-l="en">Until a Bangla QR image is uploaded, this method shows as “not set up” at checkout. Upload <b>one</b> Bangla QR image from Settings / Method settings in the dashboard — the same QR works in every MFS app (section 2). Then create a fresh payment link to test; an already-open checkout page may need a refresh.</span></p></div></details>
+<details><summary><span data-l="bn">পেমেন্ট লিংকের মেয়াদ শেষ (expired)</span><span data-l="en">Payment link expired</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">প্রতিটি পেমেন্ট লিংকের মেয়াদ <b>১৫ মিনিট</b>। মেয়াদ শেষ হলে সেই লিংকে আর পেমেন্ট জমা দেওয়া যায় না — ড্যাশবোর্ড বা API দিয়ে নতুন পেমেন্ট তৈরি করে গ্রাহককে নতুন লিংক পাঠান। গ্রাহক টাকা পাঠিয়ে থাকলে কিন্তু লিংক expired হয়ে গেলে, ওয়ালেটে টাকা দেখে নতুন লিংকের পেমেন্ট হাতে Approve করুন বা গ্রাহকের সাথে মিলিয়ে নিন।</span><span data-l="en">Every payment link lasts <b>15 minutes</b>. After that, payment can no longer be submitted on it — create a new payment from the dashboard or API and send the customer the new link. If the customer already sent money but the link expired, verify it in your wallet and manually Approve a fresh link's payment, or reconcile with the customer.</span></p></div></details>
+<details><summary><span data-l="bn">আপনারা কি আমার টাকা ধরে রাখেন?</span><span data-l="en">Do you hold my money?</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
+<p><span data-l="bn">না। গ্রাহক সরাসরি আপনার নিজের মোবাইল ব্যাংকিং নম্বরে টাকা পাঠায়। আমরা শুধু পেমেন্ট এসেছে কিনা যাচাই করি। bKash, Nagad, Rocket, Upay ইত্যাদি তাদের নিজ নিজ মালিকের ট্রেডমার্ক; এই সেবা ওই কোম্পানিগুলোর সাথে যুক্ত বা তাদের অনুমোদিত নয়।</span><span data-l="en">No. The customer sends money straight to your own wallet number. We only verify that the payment arrived. bKash, Nagad, Rocket, Upay and other names are trademarks of their respective owners; this service is not affiliated with or endorsed by them.</span></p></div></details>
+</div>
+</section>
+</main>
+</div>
+<footer><div class="in">
+<span>© <span id="yr"></span> MyPay</span>
+<a href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
+<a href="pricing.html"><span data-l="bn">মূল্য</span><span data-l="en">Pricing</span></a>
+<a href="faq.html"><span data-l="bn">প্রশ্নোত্তর</span><span data-l="en">FAQ</span></a>
+<a href="contact.html"><span data-l="bn">যোগাযোগ</span><span data-l="en">Contact</span></a>
+<a href="app.html#/login"><span data-l="bn">লগইন</span><span data-l="en">Log in</span></a>
+</div></footer>
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var doc=document,html=doc.documentElement;
+function setLang(l){
+  if(l!=='en')l='bn';
+  html.lang=l;try{localStorage.setItem('lang',l)}catch(e){}
+  doc.querySelectorAll('[data-setlang]').forEach(function(a){a.classList.toggle('on',a.dataset.setlang===l)});
+  doc.title=l==='en'?'Documentation — MyPay':'ডকুমেন্টেশন — MyPay';
+}
+doc.addEventListener('click',function(e){
+  var l=e.target.closest('[data-setlang]');
+  if(l){setLang(l.dataset.setlang);e.preventDefault();}
+});
+setLang((function(){try{return localStorage.getItem('lang')||'bn'}catch(e){return 'bn'}})());
+doc.getElementById('yr').textContent=new Date().getFullYear();
+/* API base: config.js PG_API (InfinityFree) else same origin (Vercel) */
+var base=((window.PG_API||'').replace(/\/+$/,''))||location.origin;
+doc.querySelectorAll('.api-base').forEach(function(e){e.textContent=base});
+/* copy buttons */
+doc.querySelectorAll('.codebox .copy').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var pre=btn.closest('.codebox').querySelector('pre');
+    var text=pre.innerText.replace(/\n+$/,'');
+    function done(){
+      btn.classList.add('done');
+      var old=btn.innerHTML;
+      btn.innerHTML='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg>'+(html.lang==='en'?'Copied':'কপি হয়েছে');
+      setTimeout(function(){btn.classList.remove('done');btn.innerHTML=old},1600);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done).catch(function(){fallback()});
+    }else fallback();
+    function fallback(){
+      var ta=doc.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+      doc.body.appendChild(ta);ta.select();
+      try{doc.execCommand('copy');done()}catch(e){}
+      ta.remove();
+    }
+  });
+});
+/* mobile sidebar */
+var side=doc.getElementById('side'),scrim=doc.getElementById('scrim');
+function toggleSide(open){side.classList.toggle('open',open);scrim.classList.toggle('on',open)}
+doc.getElementById('burger').addEventListener('click',function(){toggleSide(!side.classList.contains('open'))});
+scrim.addEventListener('click',function(){toggleSide(false)});
+side.querySelectorAll('a[href^="#"]').forEach(function(a){a.addEventListener('click',function(){toggleSide(false)})});
+/* scrollspy */
+var links={};
+doc.querySelectorAll('#sidenav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if(en.isIntersecting){
+        doc.querySelectorAll('#sidenav a').forEach(function(a){a.classList.remove('on')});
+        var a=links[en.target.id];if(a)a.classList.add('on');
+      }
+    });
+  },{rootMargin:'-80px 0px -65% 0px'});
+  doc.querySelectorAll('section.doc').forEach(function(s){io.observe(s)});
+}
+})();
+</script>
+</body></html>

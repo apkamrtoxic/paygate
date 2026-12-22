@@ -62,5 +62,77 @@ doc.addEventListener('click', function (e) {
   if (e.target.closest('.burger')) { var n = doc.querySelector('.nav nav'); n.classList.toggle('open'); }
   if (e.target.closest('.nav nav a')) doc.querySelector('.nav nav').classList.remove('open');
 });
-fillConfig(); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); reveal();
+function addDocsLink() {
+  var nav = doc.querySelector('.nav nav');
+  if (nav && !nav.querySelector('a[href="docs.html"]')) {
+    var a = doc.createElement('a'); a.href = 'docs.html';
+    if (/docs\.html$/.test(location.pathname)) a.className = 'on';
+    a.innerHTML = bl('ডকস', 'Docs');
+    var login = nav.querySelector('.mnav-login');
+    if (login) nav.insertBefore(a, login); else nav.appendChild(a);
+  }
+  doc.querySelectorAll('footer .fg > div').forEach(function (col) {
+    var faq = col.querySelector('a[href="faq.html"]');
+    if (faq && !col.querySelector('a[href="docs.html"]')) {
+      var d = doc.createElement('a'); d.href = 'docs.html'; d.innerHTML = bl('ডকুমেন্টেশন', 'Documentation');
+      faq.parentNode.insertBefore(d, faq.nextSibling);
+    }
+  });
+}
+function setBilingual(el, bn, en) {
+  if (!el) return;
+  var b = el.querySelector('[data-l="bn"]'), e = el.querySelector('[data-l="en"]');
+  if (b && bn) b.textContent = bn;
+  if (e && en) e.textContent = en;
+  if (!b && !e && (bn || en)) el.textContent = (html.lang === 'en' ? (en || bn) : (bn || en));
+}
+function applyContent(c) {
+  if (!c || typeof c !== 'object') return;
+  setBilingual(doc.querySelector('.hero h1'), c.homeTitleBn, c.homeTitle);
+  setBilingual(doc.querySelector('.hero .lead'), c.homeSubBn, c.homeSub);
+  var plans = doc.getElementById('plans');
+  if (plans && (c.pricingNote || c.pricingNoteBn)) {
+    var note = doc.getElementById('pricing-note');
+    if (!note) {
+      note = doc.createElement('p'); note.id = 'pricing-note';
+      note.style.cssText = 'text-align:center;color:#64748b;margin-top:18px';
+      plans.parentNode.insertBefore(note, plans.nextSibling);
+    }
+    note.innerHTML = bl(esc(c.pricingNoteBn || c.pricingNote || ''), esc(c.pricingNote || c.pricingNoteBn || ''));
+  }
+  var faqBox = doc.querySelector('.faq');
+  if (faqBox && c.faq) {
+    var items = [];
+    if (Array.isArray(c.faq)) items = c.faq.map(function (it) {
+      if (!it || typeof it !== 'object') return null;
+      return {
+        q: it.qBn || it.questionBn || it.titleBn || '', qEn: it.q || it.question || it.title || '',
+        a: it.aBn || it.answerBn || '', aEn: it.a || it.answer || ''
+      };
+    }).filter(function (it) { return it && (it.q || it.qEn) && (it.a || it.aEn); });
+    else if (typeof c.faq === 'string' && c.faq.trim()) items = [{ q: '', qEn: '', a: c.faq, aEn: c.faq, plain: true }];
+    if (items.length) {
+      faqBox.innerHTML = items.map(function (it) {
+        var q = it.plain ? bl('প্রশ্নোত্তর', 'FAQ') : bl(esc(it.q || it.qEn), esc(it.qEn || it.q));
+        var a = bl(esc(it.a || it.aEn).replace(/\n/g, '<br>'), esc(it.aEn || it.a).replace(/\n/g, '<br>'));
+        return '<details><summary>' + q + '<i class="ico" data-ic="plus" data-s="20"></i></summary><div class="a">' + a + '</div></details>';
+      }).join('');
+      icons();
+    }
+  }
+}
+function loadContent() {
+  function go() {
+    var apiBase = (window.PG_API || '').replace(/\/+$/, '');
+    fetch(apiBase + '/api/config')
+      .then(function (r) { if (!r.ok) throw new Error('config'); return r.json(); })
+      .then(function (j) { applyContent(j && (j.content || j)); })
+      .catch(function () { /* keep existing static text */ });
+  }
+  if (typeof window.PG_API === 'undefined') {
+    var s = doc.createElement('script'); s.src = 'config.js';
+    s.onload = go; s.onerror = go; doc.head.appendChild(s);
+  } else go();
+}
+fillConfig(); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); addDocsLink(); reveal(); loadContent();
 })();
