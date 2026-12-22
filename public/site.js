@@ -20,7 +20,7 @@ function fillConfig() {
   doc.querySelectorAll('[data-brand]').forEach(function (e) { e.textContent = CFG.brand || 'MyPay'; });
   var c = CFG.contact || {};
   doc.querySelectorAll('[data-c]').forEach(function (e) {
-    var k = e.dataset.c, v = c[k]; if (!v) { e.closest('[data-cwrap]') && (e.closest('[data-cwrap]').style.display = 'none'); return; }
+    var k = e.dataset.c, v = c[k]; if (!v || /todo|your-domain|example\.com/i.test(String(v))) { e.closest('[data-cwrap]') && (e.closest('[data-cwrap]').style.display = 'none'); return; }
     if (k === 'email') { e.href = 'mailto:' + v; e.textContent = v; }
     else if (k === 'phone') { e.href = 'tel:' + String(v).replace(/[^\d+]/g, ''); e.textContent = v; }
     else if (k === 'whatsapp') { e.href = 'https://wa.me/' + v; e.textContent = '+' + v; }
@@ -100,7 +100,7 @@ function applyContent(c) {
     }
     note.innerHTML = bl(esc(c.pricingNoteBn || c.pricingNote || ''), esc(c.pricingNote || c.pricingNoteBn || ''));
   }
-  var faqBox = doc.querySelector('.faq');
+  var faqBox = doc.querySelector('.faq:not(.faq-home)');
   if (faqBox && c.faq) {
     var items = [];
     if (Array.isArray(c.faq)) items = c.faq.map(function (it) {
@@ -121,12 +121,92 @@ function applyContent(c) {
     }
   }
 }
+
+function addDemoLink() {
+  var nav = doc.querySelector('.nav nav');
+  if (nav && !nav.querySelector('a[href="app.html#/demo"]')) {
+    var a = doc.createElement('a'); a.href = 'app.html#/demo';
+    a.innerHTML = bl('ডেমো', 'Demo');
+    var login = nav.querySelector('.mnav-login');
+    if (login) nav.insertBefore(a, login); else nav.appendChild(a);
+  }
+  doc.querySelectorAll('footer .fg > div').forEach(function (col) {
+    var faq = col.querySelector('a[href="faq.html"]');
+    if (faq && !col.querySelector('a[href="app.html#/demo"]')) {
+      var d = doc.createElement('a'); d.href = 'app.html#/demo';
+      d.innerHTML = bl('ডেমো দেখুন', 'Watch demo');
+      faq.parentNode.insertBefore(d, faq.nextSibling);
+    }
+  });
+}
+function waFloat(num) {
+  var digits = String(num || '').replace(/[^\d]/g, '');
+  var old = doc.getElementById('wa-float');
+  if (digits.length < 7) { if (old) old.remove(); return; }
+  if (old) { old.href = 'https://wa.me/' + digits; return; }
+  var a = doc.createElement('a');
+  a.id = 'wa-float'; a.className = 'wa-float';
+  a.href = 'https://wa.me/' + digits;
+  a.target = '_blank'; a.rel = 'noopener';
+  a.setAttribute('aria-label', 'WhatsApp');
+  a.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.4A8.5 8.5 0 1 1 21 11.5z"/><path d="M9.5 8.5c.3 2.8 3.2 5.7 6 6l1.5-1.5 2.5 1c-.3 1.6-1.6 2.5-3.2 2.3C11.6 15.7 8.3 12.4 7.7 7.7 7.5 6.1 8.4 4.8 10 4.5l1 2.5-1.5 1.5z" fill="currentColor" stroke="none"/></svg>' +
+    bl('WhatsApp-এ সহায়তা', 'WhatsApp support');
+  doc.body.appendChild(a);
+}
+function fmtStat(v) {
+  if (v == null || v === '') return '';
+  var n = Number(v);
+  if (isFinite(n)) { if (n <= 0) return ''; return n.toLocaleString('en-US'); }
+  return String(v).trim();
+}
+function applyStats(stats) {
+  var sec = doc.getElementById('stats');
+  if (!sec) return;
+  var st = (stats && typeof stats === 'object') ? stats : {};
+  var shown = false;
+  [['stat-merchants', st.merchants], ['stat-processed', st.processed]].forEach(function (pair) {
+    var el = doc.getElementById(pair[0]);
+    var box = doc.getElementById(pair[0] + '-box');
+    var val = fmtStat(pair[1]);
+    if (el) el.textContent = val;
+    if (box) box.style.display = val ? '' : 'none';
+    if (val) shown = true;
+  });
+  sec.hidden = !shown;
+  if (shown) sec.querySelectorAll('.rv').forEach(function (e) { e.classList.add('in'); });
+}
+
+function applyMethods(methods, count) {
+  var wall = doc.getElementById('methods-wall');
+  var list = Array.isArray(methods) ? methods.filter(function (m) { return m && m.name; }) : [];
+  var cnt = doc.getElementById('methods-count');
+  if (cnt && list.length) cnt.textContent = (count || list.length) + '+';
+  if (!wall || !list.length) return;
+  wall.innerHTML = '';
+  list.forEach(function (m) {
+    var span = doc.createElement('span'); span.title = m.name;
+    if (m.logo) { var img = doc.createElement('img'); img.src = m.logo; img.alt = m.name;
+      img.onerror = function () { span.classList.add('mtxt'); span.textContent = m.name; };
+      span.appendChild(img);
+    } else { span.classList.add('mtxt'); span.textContent = m.name; }
+    wall.appendChild(span);
+  });
+}
 function loadContent() {
   function go() {
     var apiBase = (window.PG_API || '').replace(/\/+$/, '');
     fetch(apiBase + '/api/config')
       .then(function (r) { if (!r.ok) throw new Error('config'); return r.json(); })
-      .then(function (j) { applyContent(j && (j.content || j)); })
+      .then(function (j) { applyContent(j && (j.content || j));
+        if (j) { var c = CFG.contact = CFG.contact || {};
+          if (j.supportWhatsapp) c.whatsapp = j.supportWhatsapp;
+          waFloat(('supportWhatsapp' in j) ? j.supportWhatsapp : c.whatsapp);
+          applyStats(j.stats); applyMethods(j.methods, j.methodsCount);
+          if (j.supportTelegram) c.telegram = String(j.supportTelegram).replace(/^@/, '');
+          c.email = (j.supportEmail && !/todo|your-domain|example\.com/i.test(j.supportEmail)) ? j.supportEmail : '';
+          doc.querySelectorAll('[data-cwrap]').forEach(function (e) { e.style.display = ''; });
+          fillConfig(); }
+      })
       .catch(function () { /* keep existing static text */ });
   }
   if (typeof window.PG_API === 'undefined') {
@@ -134,5 +214,5 @@ function loadContent() {
     s.onload = go; s.onerror = go; doc.head.appendChild(s);
   } else go();
 }
-fillConfig(); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); addDocsLink(); reveal(); loadContent();
+fillConfig(); addDemoLink(); waFloat((CFG.contact || {}).whatsapp); applyStats(null); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); addDocsLink(); reveal(); loadContent();
 })();

@@ -6,7 +6,7 @@
 window.SITE_CONFIG = {
   brand: 'MyPay',
   contact: {
-    email: 'TODO-support@your-domain.com', // TODO: আসল সাপোর্ট ইমেইল বসান
+    email: '', // অ্যাডমিন প্যানেল থেকে সাপোর্ট ইমেইল বসালে এখানে দেখাবে
     phone: '+880 1830-420737',
     whatsapp: '8801830420737',
     telegram: 'joy_gobinda_roy',

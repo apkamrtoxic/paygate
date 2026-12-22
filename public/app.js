@@ -40,8 +40,8 @@ const USER_MENU = [
   ['coupons', 'ticket', 'কুপন', 'Coupons'], ['refunds', 'refresh', 'রিফান্ড', 'Refunds'],
   ['customers', 'users', 'গ্রাহক', 'Customers'], ['team', 'users', 'টিম', 'Team'],
   ['reminders', 'bell', 'রিমাইন্ডার', 'Reminders'], ['reports', 'chart', 'রিপোর্ট', 'Reports'],
-  ['stores', 'layers', 'দোকান', 'Stores'],
-  ['settings', 'settings', 'সেটিংস', 'Settings'], ['billing', 'card', 'Billing ও প্ল্যান', 'Billing & plan'],
+  ['stores', 'layers', 'দোকান', 'Stores'], ['wallet', 'wallet', 'ওয়ালেট ব্যালেন্স', 'Wallet balance'], ['smsdata', 'message', 'SMS ডেটা', 'SMS data'],
+  ['tickets', 'message', 'সাপোর্ট টিকিট', 'Support tickets'], ['tutorials', 'play', 'টিউটোরিয়াল', 'Tutorials'], ['settings', 'settings', 'সেটিংস', 'Settings'], ['billing', 'card', 'Billing ও প্ল্যান', 'Billing & plan'],
   ['notifications', 'bell', 'নোটিফিকেশন', 'Notifications'], ['account', 'user', 'অ্যাকাউন্ট', 'Account'],
   ['docs', 'book', 'ডকস', 'Docs']];
 const ADMIN_MENU = [
@@ -53,9 +53,55 @@ const ADMIN_MENU = [
   ['suspicious', 'alert', 'সন্দেহজনক', 'Suspicious'], ['activity', 'activity', 'লাইভ কার্যকলাপ', 'Live activity'],
   ['expiring', 'clock', 'মেয়াদ শেষ হচ্ছে', 'Expiring soon'], ['admins', 'shield', 'অ্যাডমিন অ্যাকাউন্ট', 'Admin accounts'],
   ['content', 'file-text', 'ওয়েবসাইট লেখা', 'Website content'], ['referrals', 'gift', 'রেফারেল', 'Referrals'],
-  ['backup', 'download', 'ব্যাকআপ', 'Backup'], ['audit', 'history', 'অডিট লগ', 'Audit log']];
+  ['atopups', 'wallet', 'টপ-আপ ও ব্যালেন্স', 'Top-ups & balance'], ['awithdrawals', 'wallet', 'উইথড্র অনুরোধ', 'Withdrawals'], ['atickets', 'message', 'সাপোর্ট টিকিট', 'Support tickets'], ['backup', 'download', 'ব্যাকআপ', 'Backup'], ['audit', 'history', 'অডিট লগ', 'Audit log']];
 const MTYPES = ['Personal', 'Merchant', 'Agent', 'Bangla QR'];
 const typeLabel = x => ({ 'Personal': t('Personal (Send Money)', 'Personal (Send Money)'), 'Merchant': t('Merchant (Payment)', 'Merchant (Payment)'), 'Agent': t('Agent (Cash In)', 'Agent (Cash In)'), 'Bangla QR': 'Bangla QR' }[x] || x);
+const WALLET_DEFS = [
+  { key: 'bkash', name: 'bKash', logo: 'assets/logos/bkash.png', kind: 'mfs' },
+  { key: 'nagad', name: 'Nagad', logo: 'assets/logos/nagad.png', kind: 'mfs' },
+  { key: 'rocket', name: 'Rocket', logo: 'assets/logos/rocket.png', kind: 'mfs' },
+  { key: 'upay', name: 'Upay', logo: 'assets/logos/upay.png', kind: 'mfs' },
+  { key: 'tap', name: 'Tap', logo: 'assets/logos/tap.png', kind: 'mfs' },
+  { key: 'okwallet', name: 'OK Wallet', logo: 'assets/logos/okwallet.png', kind: 'mfs' },
+  { key: 'cellfin', name: 'CellFin', logo: 'assets/logos/cellfin.svg', kind: 'mfs' },
+  { key: 'ipay', name: 'iPay', logo: 'assets/logos/ipay.svg', kind: 'mfs' },
+  { key: 'surecash', name: 'SureCash', logo: 'assets/logos/surecash.svg', kind: 'mfs' },
+  { key: 'mcash', name: 'mCash', logo: 'assets/logos/mcash.svg', kind: 'mfs' },
+  { key: 'mycash', name: 'myCash', logo: 'assets/logos/mycash.svg', kind: 'mfs' },
+  { key: 'tallypay', name: 'TallyPay', logo: 'assets/logos/tallypay.svg', kind: 'mfs' },
+  { key: 'npsb', name: 'NPSB', logo: 'assets/logos/npsb.svg', kind: 'bank' },
+  { key: 'banglamultiqr', name: 'Bangla Multiple QR', logo: 'assets/logos/banglamultiqr.svg', kind: 'qr' },
+  { key: 'bank_islami', name: 'Islami Bank', logo: 'assets/logos/bank_islami.svg', kind: 'bank' },
+  { key: 'bank_ab', name: 'AB Bank', logo: 'assets/logos/bank_ab.svg', kind: 'bank' },
+  { key: 'bank_city', name: 'City Bank', logo: 'assets/logos/bank_city.svg', kind: 'bank' },
+  { key: 'bank_sonali', name: 'Sonali Bank', logo: 'assets/logos/bank_sonali.svg', kind: 'bank' },
+  { key: 'bank_dbbl', name: 'DBBL', logo: 'assets/logos/bank_dbbl.svg', kind: 'bank' },
+  { key: 'bank_basic', name: 'Basic Bank', logo: 'assets/logos/bank_basic.svg', kind: 'bank' },
+  { key: 'bank_ebl', name: 'EBL', logo: 'assets/logos/bank_ebl.svg', kind: 'bank' },
+  { key: 'bank_brac', name: 'BRAC Bank', logo: 'assets/logos/bank_brac.svg', kind: 'bank' },
+  { key: 'bank_asia', name: 'Bank Asia', logo: 'assets/logos/bank_asia.svg', kind: 'bank' },
+  { key: 'bank_agrani', name: 'Agrani Bank', logo: 'assets/logos/bank_agrani.svg', kind: 'bank' },
+  { key: 'bank_jamuna', name: 'Jamuna Bank', logo: 'assets/logos/bank_jamuna.svg', kind: 'bank' },
+  { key: 'bank_ific', name: 'IFIC Bank', logo: 'assets/logos/bank_ific.svg', kind: 'bank' },
+  { key: 'binance', name: 'Binance Pay', logo: 'assets/logos/binance.svg', kind: 'crypto' },
+  { key: 'bybit', name: 'Bybit', logo: 'assets/logos/bybit.svg', kind: 'crypto' },
+  { key: 'payeer', name: 'Payeer', logo: 'assets/logos/payeer.svg', kind: 'crypto' },
+  { key: 'nowpayments', name: 'NOWPayments', logo: 'assets/logos/nowpayments.svg', kind: 'crypto' },
+  { key: 'oxapay', name: 'OxaPay', logo: 'assets/logos/oxapay.svg', kind: 'crypto' },
+  { key: 'cryptomus', name: 'Cryptomus', logo: 'assets/logos/cryptomus.svg', kind: 'crypto' },
+  { key: 'coinpayments', name: 'CoinPayments', logo: 'assets/logos/coinpayments.svg', kind: 'crypto' },
+  { key: 'upi', name: 'UPI', logo: 'assets/logos/upi.svg', kind: 'mfs' },
+  { key: 'grm', name: 'GRM', logo: 'assets/logos/grm.svg', kind: 'mfs' },
+  { key: 'tallykhataqr', name: 'BanglaQR TallyKhata', logo: 'assets/logos/tallykhataqr.svg', kind: 'qr' },
+  { key: 'cryptocoin', name: 'Crypto (Multi-coin)', logo: 'assets/logos/cryptocoin.svg', kind: 'crypto' }];
+const COINS_FE=[['USDT','Tether USD',['TRC20','BEP20','ERC20','Polygon','Solana']],['BTC','Bitcoin',['Bitcoin','Lightning','BEP20']],['ETH','Ethereum',['ERC20','BEP20','Arbitrum','Polygon']],['BNB','BNB',['BEP20','BEP2']],['TRX','TRON',['TRC20']],['LTC','Litecoin',['Litecoin']],['DOGE','Dogecoin',['Dogecoin']],['XRP','XRP',['XRP Ledger']],['SOL','Solana',['Solana']],['TON','Toncoin',['TON']],['NEAR','NEAR Protocol',['NEAR']],['AVAX','Avalanche',['Avalanche C-Chain','BEP20']],['ADA','Cardano',['Cardano']],['DOT','Polkadot',['Polkadot']]];
+const walletDef = k => WALLET_DEFS.find(x => x.key === k) || {};
+const CRYPTO_KEYS_FE = ['binance','bybit','payeer','nowpayments','oxapay','cryptomus','coinpayments'];
+const isCryptoKey = k => CRYPTO_KEYS_FE.includes(k);
+const isCryptoMethod = m => !!m && (m.kind === 'crypto' || isCryptoKey(m.key));
+const cryptoRiskText = m => { const v = LANG === 'en' ? (m && m.cryptoRisk) : (m && m.cryptoRiskBn); return (v && String(v).trim()) || t('ক্রিপ্টো পাঠানো ফেরত নেওয়া যায় না। UID / ঠিকানা ও নেটওয়ার্ক ভালো করে মিলিয়ে নিন — ভুল ঠিকানা বা ভুল নেটওয়ার্কে পাঠালে টাকা হারাতে পারেন। পাঠানোর পর TxID জমা দিন, মার্চেন্ট যাচাই করে নিশ্চিত করবেন।', 'Crypto transfers cannot be reversed. Check the UID / address and network carefully — sending to a wrong address or on a wrong network can lose your money. After sending, submit the TxID; the merchant verifies and confirms.'); };
+const safeReturnUrl = u => { u = String(u || '').trim(); return /^(https?:\/\/|\/(?!\/))/i.test(u) ? u : ''; };
+const returnBtn = (u, label) => { const x = safeReturnUrl(u); return x ? `<a class="btn green return-btn" href="${esc(x)}" rel="noopener">${ic('arrow', 18)}${label}</a>` : ''; };
 function stepTemplate(type, lang) {
   const T = {
     'Personal': lang === 'en' ? ['Open your {name} app and log in.', 'Choose "Send Money".', '{number} Enter this number as the receiver.', 'Enter the amount ৳{amount}.', 'Enter your PIN and confirm. Keep the Transaction ID.']
@@ -86,7 +132,7 @@ function page(inner, o = {}) {
   const out = o.user ? `<a class="top-link" data-act="logout">${ic('logout', 18)}<span>${t('লগআউট', 'Log out')}</span></a>` : (o.admin ? `<a class="top-link" data-act="alogout">${ic('logout', 18)}<span>${t('লগআউট', 'Log out')}</span></a>` : '');
   const menu = o.menu ? menuBar(o.menu, o.active || '') : '';
   document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
-  $('#root').innerHTML = `<header class="topbar${o.menu ? ' wide' : ''}"><a class="brand" href="#/"><span class="logo">${ic('shield', 20)}</span>${SITE}</a><div class="tr">${langSwitch()}<button type="button" class="theme-btn" data-theme-toggle aria-label="${t('ডার্ক মোড', 'Dark mode')}">${ic(localStorage.getItem('theme') === 'dark' ? 'sun' : 'moon', 17)}</button>${out}</div></header>${menu}${inner}`;
+  $('#root').innerHTML = `<header class="topbar${o.menu ? ' wide' : ''}"><a class="brand" href="#/"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">${SITE}</a><div class="tr">${langSwitch()}<button type="button" class="theme-btn" data-theme-toggle aria-label="${t('ডার্ক মোড', 'Dark mode')}">${ic(localStorage.getItem('theme') === 'dark' ? 'sun' : 'moon', 17)}</button>${out}</div></header>${menu}${inner}`;
   const mb = $('#menu-btn'); if (mb) mb.onclick = () => $('#menubar').classList.toggle('open');
   document.documentElement.lang = LANG;
 }
@@ -100,7 +146,7 @@ function stepper(c, failed, spin = true) {
   }
   return o + '</div>';
 }
-const hero = p => `<div class="hero"${p.brandColor ? ` style="background:linear-gradient(135deg,${esc(p.brandColor)},#312e81)"` : ''}>${p.merchantLogo ? `<img src="${esc(asset(p.merchantLogo))}" alt="" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:14px;padding:5px;margin-bottom:8px">` : ''}<span class="lbl">${ic('lock', 14)}${SITE} Secure Checkout</span>${p.merchant ? `<div class="ref" style="font-size:15px;opacity:.95">${esc(p.merchant)}</div>` : ''}<div class="amount" style="overflow-wrap:anywhere">৳ ${fmt(p.amount)}</div><div class="ref">Ref: ${esc(p.ref)}</div>${p.note ? `<div class="ref">${esc(p.note)}</div>` : ''}${p.status === 'created' && p.expiresAt ? `<div class="ref" id="expiry"></div>` : ''}</div>`;
+const hero = p => `<div class="hero"${p.brandColor ? ` style="background:linear-gradient(135deg,${esc(p.brandColor)},#312e81)"` : ''}>${p.merchantLogo ? `<img src="${esc(asset(p.merchantLogo))}" alt="" style="width:52px;height:52px;object-fit:contain;background:#fff;border-radius:14px;padding:5px;margin-bottom:8px">` : ''}<span class="lbl">${ic('lock', 14)}${SITE} Secure Checkout</span>${p.merchant ? `<div class="ref" style="font-size:15px;opacity:.95">${esc(p.merchant)}</div>` : ''}<div class="amount" style="overflow-wrap:anywhere">৳ ${fmt(p.payAmount || p.amount)}</div>${Number(p.feeAmount||0)>0?`<div class="ref">${t('পরিমাণ','Amount')} ৳${fmt(p.baseAmount||p.amount)} + ${t('ফি','Fee')} ${p.feeType==='flat'?t('নির্দিষ্ট','flat'):bn(p.feePercent||0)+'%'} (৳${fmt(p.feeAmount)})${p.feeBearer==='merchant'?t(' — মার্চেন্ট বহন করবেন',' — borne by merchant'):''}</div>`:''}${Number(p.uniqueSuffix||0)>0?`<div class="ref"><b>${t('ঠিক এই পরিমাণটাই পাঠান (অটো যাচাইয়ের জন্য)','Send exactly this amount (for auto verification)')}: ৳${fmt(p.payAmount)}</b></div>`:''}<div class="ref">Ref: ${esc(p.ref)}</div>${p.note ? `<div class="ref">${esc(p.note)}</div>` : ''}${p.status === 'created' && p.expiresAt ? `<div class="ref" id="expiry"></div>` : ''}</div>`;
 function expiryTick(p) { const el = $('#expiry'); if (!el || !p.expiresAt) return; const left = Math.max(0, Math.floor((p.expiresAt - Date.now()) / 1000)); el.textContent = t('মেয়াদ বাকি: ', 'Expires in: ') + bn(Math.floor(left / 60)) + ':' + bn(String(left % 60).padStart(2, '0')); if (left > 0) timer = setTimeout(() => expiryTick(p), 1000); else checkout(p.ref); }
 const secure = () => `<div class="secure">${ic('lock', 14)}${t('SSL সুরক্ষিত চেকআউট', 'SSL secured checkout')}</div>`;
 const badge = s => { const m = { created: ['clock', t('অপেক্ষায়', 'Waiting'), 'gray'], verifying: ['loader', t('যাচাই চলছে', 'Verifying'), 'amber'], paid: ['check', t('সফল', 'Successful'), 'green'], failed: ['x', t('ব্যর্থ', 'Failed'), 'red'], expired: ['clock', t('মেয়াদ শেষ', 'Expired'), 'gray'], cancelled: ['x', t('বাতিল', 'Cancelled'), 'gray'] }[s] || ['clock', s, 'gray']; return `<span class="badge ${m[2]}">${ic(m[0], 14, s === 'verifying' ? 'spin' : '')}${m[1]}</span>`; };
@@ -184,11 +230,12 @@ async function dashboard(section) {
 <div class="stat" style="--i:2"><div class="i a">${ic('clock', 20)}</div><b>${d.stats.pending}</b><span>${t('যাচাইয়ের অপেক্ষায়', 'Awaiting verification')}</span></div>
 <div class="stat" style="--i:3"><div class="i b">${ic('list', 20)}</div><b>${d.stats.total}</b><span>${t('মোট পেমেন্ট', 'Total payments')}</span></div></div>
 ${(LANG === 'en' ? d.announcementEn : d.announcement) || d.announcement ? `<div class="card sec sec-overview" style="border:1.5px solid #c7d2fe;background:#eef2ff"><b>${ic('bell', 16)} ${esc((LANG === 'en' ? d.announcementEn : d.announcement) || d.announcement)}</b></div>` : ''}
+${d.onboarding ? `<div class="card sec sec-overview" style="border:1.5px solid ${d.onboarding.supportComplete?'#bbf7d0':'#fde68a'};background:${d.onboarding.supportComplete?'#f0fdf4':'#fffbeb'}"><b>${ic('shield',16)} ${t('অ্যাকাউন্ট শক্তি','Account strength')}: ${bn(d.onboarding.percent)}%</b><div class="meter" style="margin:8px 0"><i style="width:${d.onboarding.percent}%"></i></div>${d.onboarding.supportComplete?t('সাপোর্ট যোগাযোগ সেট আছে — গ্রাহক চেকআউটে দেখতে পাবেন।','Support contacts are set — customers see them at checkout.'):t('বাধ্যতামূলক: সেটিংসে সাপোর্ট WhatsApp ও সাপোর্ট যোগাযোগ বসান — গ্রাহক চেকআউটে দেখতে পাবেন।','Required: set support WhatsApp and support contact in Settings — customers see them at checkout.')} <a href="#/dashboard/settings">${t('সেটিংসে যান','Go to Settings')}</a></div>` : ''}
 ${(d.alerts || []).length ? `<div class="card sec sec-overview" style="border:1.5px solid #fde68a;background:#fffbeb">${d.alerts.map(a => `<div>${ic('clock', 15)} ${esc(LANG === 'en' ? a.title : a.titleBn)}</div>`).join('')}</div>` : ''}
 <div class="card sec sec-overview"><h2>${ic('chart', 18)}${t('গত ১৪ দিনের সফল পেমেন্ট', 'Successful payments, last 14 days')}</h2>${chartSvg((d.chart || {}).days)}
 ${Object.keys((d.chart || {}).byMethod || {}).length ? `<p class="muted">${t('মাধ্যম অনুযায়ী মোট:', 'By method:')} ${Object.entries(d.chart.byMethod).map(([k, v]) => esc(d.methods[k] || k) + ' ৳' + fmt(v)).join(' · ')}</p>` : ''}</div>
 ${(() => { const pl = d.plan || {}; const days = Math.max(0, Math.ceil(((pl.expires || 0) - Date.now()) / 864e5)); return pl.active ? `<div class="card sec sec-overview sec-billing" style="border:1.5px solid #bbf7d0"><b>${esc(pl.label)}</b> — ${pl.trial ? t('ফ্রি ট্রায়াল, আর ', 'Free trial, ') + bn(days) + t(' দিন বাকি। ট্রায়াল শেষে প্ল্যান না নিলে নতুন পেমেন্ট লিংক তৈরি বন্ধ হবে।', ' day(s) left. After the trial, new payment links stop unless you choose a plan.') : t('আর ', '') + bn(days) + t(' দিন বাকি', ' day(s) left')}</div>` : `<div class="card sec sec-overview sec-billing" style="border:1.5px solid #fecaca"><b>${t('ট্রায়াল/প্ল্যান শেষ', 'Trial/plan ended')}</b> — ${t('নতুন পেমেন্ট লিংক তৈরি করতে নিচের Billing থেকে প্ল্যান বাছুন।', 'Choose a plan in Billing below to create new payment links.')}</div>`; })()}
-<div class="card sec sec-overview sec-new"><h2>${ic('plus', 18)}${t('নতুন পেমেন্ট', 'New payment')}</h2><form id="np">${field('wallet', `name="amount" type="number" step="0.01" min="1" max="500000" placeholder="${t('পরিমাণ (৳) — ১ থেকে ৫,০০,০০০', 'Amount (৳) — 1 to 500,000')}" required`)}<div id="np-err"></div>${field('list', `name="note" placeholder="${t('নোট (ঐচ্ছিক)', 'Note (optional)')}"`)}<button type="submit">${t('চেকআউটে যান', 'Go to checkout')} ${ic('arrow', 18)}</button></form></div>
+<div class="card sec sec-overview sec-new"><h2>${ic('plus', 18)}${t('নতুন পেমেন্ট', 'New payment')}</h2><form id="np">${field('wallet', `name="amount" type="number" step="0.01" min="1" max="500000" placeholder="${t('পরিমাণ (৳) — ১ থেকে ৫,০০,০০০', 'Amount (৳) — 1 to 500,000')}" required`)}<div id="np-err"></div>${field('list', `name="note" placeholder="${t('নোট (ঐচ্ছিক)', 'Note (optional)')}"`)}<button type="submit">${t('চেকআউটে যান', 'Go to checkout')} ${ic('arrow', 18)}</button></form><div id="quick-link" style="margin-top:10px"></div></div>
 <div class="card sec sec-design" id="dz"><h2>${ic('settings', 18)}${t('কনফার্ম পেজের ডিজাইন', 'Confirmation page design')}</h2><p class="muted">${t('আপনার গ্রাহকরা পেমেন্ট সফল হলে কোন ডিজাইন দেখবে তা বেছে নিন। একটি বাছলে সবসময় সেটিই আসবে। একাধিক বাছলে প্রতিটি পেমেন্টে একটার পর একটা ঘুরে ঘুরে আসবে। বাছাই সঙ্গে সঙ্গে সেভ হয়।', 'Choose which design your customers see after a successful payment. Pick one and it is always used. Pick several and they rotate, one per payment, in order. Your choice saves instantly.')}</p>
 <div class="dtools"><span class="badge blue" id="dcount"></span><button type="button" class="small ghost" id="dall">${ic('check', 15)}${t('সব বাছুন', 'Select all')}</button><button type="button" class="small ghost" id="done1">${t('শুধু একটি রাখুন', 'Keep only one')}</button></div><p class="muted" id="dmode" style="margin:8px 0 0"></p>
 <div class="dgal" id="gal">${gallery(d.user.designs, d.user.nextDesign)}</div></div>
@@ -217,10 +264,19 @@ ${(d.webhookLog || []).length ? `<div class="tw" style="margin-top:12px"><table>
 <p class="muted">${t('গ্রাহক টাকা পাঠাবে আপনার এই নম্বরগুলোতে। যে মাধ্যমের নম্বর দেবেন না, গ্রাহক সেটি বাছতে পারবে না।', 'Customers will send money to these numbers. A method without a number cannot be chosen at checkout.')}</p></div></div>
 <form id="setform" novalidate>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('user', 17)}${t('প্রোফাইল', 'Profile')}</h3><p>${t('ব্যবসার নাম গ্রাহকের চেকআউট পেজে দেখা যাবে।', 'Your business name appears on the customer checkout page.')}</p></div>
-<div class="set-grid2"><div><label class="lb">${t('ব্যবসার নাম', 'Business name')}</label>${field('user', `name="businessName" placeholder="${t('ব্যবসার নাম (চেকআউটে দেখাবে)', 'Business name (shown at checkout)')}" value="${esc(d.settings.businessName || '')}"`)}</div>
+<div class="set-grid2"><div><label class="lb">${t('ব্যবসার নাম', 'Business name')}</label>${field('user', `name="businessName" placeholder="${t('ব্যবসার নাম (চেকআউটে দেখাবে)', 'Business name (shown at checkout)')}" value="${esc(d.settings.businessName || d.user.businessName || d.user.name || '')}"`)}</div>
 <div><label class="lb">${t('আপনার মোবাইল নম্বর', 'Your mobile number')}</label>${field('phone', `name="phone" placeholder="01XXXXXXXXX" value="${esc(d.settings.phone || '')}" inputmode="numeric" autocomplete="tel"`)}</div></div></div>
-<div class="set-sec"><div class="set-sec-head"><h3>${ic('wallet', 17)}${t('ওয়ালেট নম্বর', 'Wallet numbers')}</h3><p>${t('প্রতিটি মাধ্যমের ধরন বাছুন: Personal = Send Money, Merchant = Payment, Agent = Cash In, Bangla QR = একটাই QR সব MFS-এ (নম্বর লাগবে না)। নম্বর ১১ সংখ্যার (01 দিয়ে শুরু); ফাঁকা রাখলে সেই মাধ্যম চেকআউটে আসবে না।', 'Choose each method type: Personal = Send Money, Merchant = Payment, Agent = Cash In, Bangla QR = one QR for all MFS (no number needed). Numbers are 11 digits starting with 01; leave blank to hide that method.')}</p></div>
-${['bkash', 'nagad', 'rocket', 'upay', 'tap', 'okwallet'].map(k => { const w = (d.settings.wallets || {})[k] || {}; const nm = { bkash: 'bKash', nagad: 'Nagad', rocket: 'Rocket', upay: 'Upay', tap: 'Tap', okwallet: 'OK Wallet' }[k]; return `<div class="wallet-row"><span class="wallet-chip"><img src="assets/logos/${k}.png" alt="${nm}" onerror="this.remove()"><b>${nm}</b></span><div class="field wallet-num">${ic('phone', 18)}<input name="w_${k}" data-wallet="${nm}" placeholder="01XXXXXXXXX" value="${esc(w.number || '')}" inputmode="numeric" autocomplete="off" maxlength="14"></div><select name="t_${k}" class="wallet-type" aria-label="${nm} ${t('ধরন', 'type')}">${MTYPES.map(x => `<option value="${x}" ${(w.type || 'Personal') === x ? 'selected' : ''}>${typeLabel(x)}</option>`).join('')}</select></div>`; }).join('')}
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('message', 17)}${t('সাপোর্ট যোগাযোগ (বাধ্যতামূলক)', 'Support contacts (required)')}</h3><p>${t('গ্রাহক চেকআউট পেজে এই WhatsApp ও যোগাযোগ দেখতে পাবেন। অ্যাকাউন্ট শক্তি: ','Customers see this WhatsApp and contact at checkout. Account strength: ')}${bn((d.onboarding||{}).percent||0)}%</p></div>
+<div class="set-grid2"><div><label class="lb">${t('সাপোর্ট WhatsApp নম্বর *', 'Support WhatsApp number *')}</label>${field('phone', `name="supportWhatsapp" placeholder="8801XXXXXXXXX" value="${esc(d.settings.supportWhatsapp || '')}" inputmode="numeric" required`)}</div>
+<div><label class="lb">${t('সাপোর্ট যোগাযোগ (ইমেইল/ফোন/Telegram) *', 'Support contact (email/phone/Telegram) *')}</label>${field('mail', `name="supportContact" placeholder="support@your-shop.com" value="${esc(d.settings.supportContact || '')}" required`)}</div>
+<div><label class="lb">${t('সাপোর্ট ইমেইল', 'Support email')}</label>${field('mail', `name="supportEmail" type="email" placeholder="support@your-shop.com" value="${esc(d.settings.supportEmail || '')}"`)}</div></div></div>
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('wallet', 17)}${t('ওয়ালেট নম্বর', 'Wallet numbers')}</h3><p>${t('প্রতিটি মাধ্যমের ধরন বাছুন: Personal = Send Money, Merchant = Payment, Agent = Cash In, Bangla QR = একটাই QR সব MFS-এ (নম্বর লাগবে না)। নম্বর ১১ সংখ্যার (01 দিয়ে শুরু); ফাঁকা রাখলে সেই মাধ্যম চেকআউটে আসবে না। Binance Pay / Bybit-এর জন্য নম্বরের বদলে UID / ওয়ালেট ঠিকানা ও নেটওয়ার্ক দিন।', 'Choose each method type: Personal = Send Money, Merchant = Payment, Agent = Cash In, Bangla QR = one QR for all MFS (no number needed). Numbers are 11 digits starting with 01; leave blank to hide that method. For Binance Pay / Bybit, enter a UID / wallet address and network instead of a number.')}</p></div>
+${WALLET_DEFS.map(def => { const k = def.key, w0 = (d.settings.wallets || {})[k], w = typeof w0 === 'string' ? { number: w0 } : (w0 || {}), nm = def.name;
+  if (def.kind === 'crypto') return `<div class="wallet-row crypto-row"><span class="wallet-chip"><img src="${def.logo}" alt="${nm}" onerror="this.remove()"><b>${nm}</b><span class="badge amber">Crypto</span></span><div class="field wallet-num">${ic('key', 18)}<input name="w_${k}" data-wallet="${nm}" placeholder="${t('UID / ওয়ালেট ঠিকানা', 'UID / wallet address')}" value="${esc(w.address || w.number || '')}" autocomplete="off" maxlength="160" aria-label="${nm} UID / ${t('ঠিকানা', 'address')}"></div><div class="field wallet-net">${ic('globe', 18)}<input name="n_${k}" placeholder="${t('নেটওয়ার্ক (যেমন Binance Pay / TRC20)', 'Network (e.g. Binance Pay / TRC20)')}" value="${esc(w.network || '')}" autocomplete="off" maxlength="60" aria-label="${nm} ${t('নেটওয়ার্ক', 'network')}"></div>${['payeer','nowpayments','oxapay','cryptomus','coinpayments'].includes(k) ? `<div class="field wallet-net">${ic('lock', 18)}<input name="ak_${k}" type="password" placeholder="${t('Merchant API key (ঐচ্ছিক, ফাঁকা = আগেরটা)', 'Merchant API key (optional, blank = keep)')}${w.apiKeyLast4 ? ' ••••' + esc(w.apiKeyLast4) : ''}" autocomplete="off" maxlength="200" aria-label="${nm} API key"></div><p class="muted" style="font-size:12px;margin:4px 0 0">${t('বাইরের প্রসেসর: টাকা সরাসরি আপনার অ্যাকাউন্টে যাবে, TxID/hash দিয়ে হাতে যাচাই হবে — অটো যাচাই নেই।', 'External processor: money goes directly to your account, verified manually by TxID/hash — no automatic verification.')}</p>` : ''}</div>`;
+  if (def.kind === 'qr') return `<div class="wallet-row"><span class="wallet-chip"><img src="${def.logo}" alt="${nm}" onerror="this.remove()"><b>${nm}</b></span><p class="muted" style="margin:0">${t('আপনার/অ্যাডমিনের Bangla QR ছবিটাই এখানে দেখাবে — আলাদা নম্বর লাগবে না। নিচে QR আপলোড করুন।', 'Your/admin Bangla QR image is shown here — no separate number needed. Upload the QR below.')}</p><label class="sw" style="margin:0"><input type="checkbox" name="en_${k}" ${w.enabled === false ? '' : 'checked'}><s></s>${t('চালু', 'On')}</label></div>`;
+  if (def.kind === 'bank') return `<div class="wallet-row"><span class="wallet-chip"><img src="${def.logo}" alt="${nm}" onerror="this.remove()"><b>${nm}</b><span class="badge blue">Bank</span></span><div class="field wallet-num">${ic('card', 18)}<input name="w_${k}" data-wallet="${nm}" placeholder="${t('অ্যাকাউন্ট নম্বর', 'Account number')}" value="${esc(w.number || w.accountNumber || '')}" inputmode="numeric" autocomplete="off" maxlength="24" aria-label="${nm} ${t('অ্যাকাউন্ট নম্বর', 'account number')}"></div><div class="field wallet-net">${ic('pin', 18)}<input name="br_${k}" placeholder="${t('শাখা', 'Branch')}" value="${esc(w.branch || '')}" autocomplete="off" maxlength="80" aria-label="${nm} ${t('শাখা', 'branch')}"></div><div class="field wallet-net">${ic('user', 18)}<input name="an_${k}" placeholder="${t('অ্যাকাউন্টের নাম', 'Account name')}" value="${esc(w.accountName || '')}" autocomplete="off" maxlength="80" aria-label="${nm} ${t('অ্যাকাউন্টের নাম', 'account name')}"></div></div>`;
+  return `<div class="wallet-row"><span class="wallet-chip"><img src="${def.logo}" alt="${nm}" onerror="this.remove()"><b>${nm}</b></span><div class="field wallet-num">${ic('phone', 18)}<input name="w_${k}" data-wallet="${nm}" placeholder="${k==='upi'?'yourname@upi':k==='grm'?t('GRM নম্বর/ID','GRM number/ID'):'01XXXXXXXXX'}" value="${esc(w.number || '')}" ${k==='upi'||k==='grm'?'':'inputmode="numeric"'} autocomplete="off" maxlength="80"></div><select name="t_${k}" class="wallet-type" aria-label="${nm} ${t('ধরন', 'type')}">${MTYPES.map(x => `<option value="${x}" ${(w.type || 'Personal') === x ? 'selected' : ''}>${typeLabel(x)}</option>`).join('')}</select></div>`; }).join('')}
+<p class="set-hint risk-hint">${ic('alert', 14)}${t('ক্রিপ্টো (Binance Pay / Bybit): UID / ঠিকানা ও নেটওয়ার্ক ঠিকমতো বসান। গ্রাহক ভুল নেটওয়ার্কে পাঠালে টাকা ফেরত পাওয়া নাও যেতে পারে — চেকআউটে এই সতর্কতা ও TxID জমা দেওয়ার নির্দেশনা দেখানো হবে।', 'Crypto (Binance Pay / Bybit): enter the UID / address and network exactly. If a customer sends on the wrong network the money may not be recoverable — checkout shows this warning and asks for the TxID.')}</p>
 <p class="set-hint" id="wallet-hint">${ic('shield', 14)}${t('নম্বর যাচাই করে বসান — ভুল নম্বরে গ্রাহকের টাকা অন্যের কাছে চলে যেতে পারে।', 'Double-check each number — a wrong number can send customer money to someone else.')}</p>
 </div>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('bank', 17)}${t('ব্যাংক অ্যাকাউন্ট', 'Bank account')}</h3><p>${t('ব্যাংক মাধ্যমে পেমেন্ট নিলে এই তথ্য গ্রাহকের চেকআউটে দেখাবে। ফাঁকা রাখলে দেখাবে না।', 'Shown at checkout for bank payments. Leave blank to hide.')}</p></div>
@@ -233,7 +289,7 @@ ${['bkash', 'nagad', 'rocket', 'upay', 'tap', 'okwallet'].map(k => { const w = (
 <label class="lb">${t('আপনার পেমেন্ট লিংক (ঐচ্ছিক)', 'Your payment link (optional)')}</label>${field('list', `name="paymentLink" placeholder="https://..." value="${esc(d.settings.paymentLink || '')}" inputmode="url"`)}</div>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('mail', 17)}${t('SMS প্রেরক — নাম ও নম্বর', 'SMS senders — name & number')}</h3>
 <p>${t('মোবাইল ব্যাংকিং মাধ্যমগুলো masking নামে SMS পাঠায় (যেমন bKash, Nagad)। কিছু ব্যাংক আবার নম্বর থেকে SMS পাঠায়। তাই প্রেরকের নাম এবং/অথবা নম্বর বসান — যেকোনো একটি মিললেই SMS গ্রহণ করা হবে। কিছু না বসালে সব SMS গ্রহণ করা হবে।', 'Mobile banking services send SMS from a masking name (such as bKash or Nagad). Some banks send from a number instead. Add the sender name and/or number — a match on either one accepts the SMS. Leave empty to accept all SMS.')}</p></div>
-<div class="sender-chips"><span>${t('এক চাপে যোগ করুন:', 'Quick add:')}</span>${['bKash', 'Nagad', 'Rocket', 'Upay', 'Tap', 'OK Wallet'].map(n => `<button type="button" class="chip" data-chip="${n}">${ic('plus', 13)}${n}</button>`).join('')}</div>
+<div class="sender-chips"><span>${t('এক চাপে যোগ করুন:', 'Quick add:')}</span>${['bKash', 'Nagad', 'Rocket', 'Upay', 'Tap', 'OK Wallet', 'iPay', 'SureCash', 'mCash', 'myCash'].map(n => `<button type="button" class="chip" data-chip="${n}">${ic('plus', 13)}${n}</button>`).join('')}</div>
 <div class="sender-head"><span>${t('প্রেরকের নাম (masking)', 'Sender name (masking)')}</span><span>${t('প্রেরকের নম্বর (ঐচ্ছিক)', 'Sender number (optional)')}</span><span></span></div>
 <div id="sender-list"></div>
 <p class="set-empty" id="sender-empty">${t('এখনো কোনো প্রেরক যোগ করা হয়নি — সব SMS গ্রহণ করা হবে।', 'No sender added yet — all SMS will be accepted.')}</p>
@@ -242,7 +298,7 @@ ${['bkash', 'nagad', 'rocket', 'upay', 'tap', 'okwallet'].map(k => { const w = (
 </div>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('qr', 17)}${t('আমার Bangla QR ও ব্র্যান্ডিং', 'My Bangla QR & branding')}</h3>
 <p>${t('নিজের Bangla QR ছবি আপলোড করলে Bangla QR ধরনের সব মাধ্যমে এই একটাই QR দেখাবে। না দিলে অ্যাডমিনের গ্লোবাল Bangla QR ব্যবহার হবে। লোগো ও রঙ চেকআউট পেজে দেখাবে।', 'Upload your own Bangla QR image and this single QR is used for every Bangla QR method. If empty, the admin global Bangla QR is used. Logo and colour appear on checkout.')}</p></div>
-<label class="lb">Bangla QR ${t('ছবি (PNG/JPG/WEBP, সর্বোচ্চ ১.৮ MB)', 'image (PNG/JPG/WEBP, max 1.8 MB)')}</label>
+<label class="sw" style="margin:0 0 10px"><input type="checkbox" name="banglaQrEnabled" ${((d.settings.wallets || {}).banglaqr || {}).enabled === false ? '' : 'checked'}><s></s>${t('চেকআউটে Bangla QR মাধ্যম দেখান', 'Show Bangla QR method at checkout')}</label><label class="lb">Bangla QR ${t('ছবি (PNG/JPG/WEBP, সর্বোচ্চ ১.৮ MB)', 'image (PNG/JPG/WEBP, max 1.8 MB)')}</label>
 ${d.settings.banglaQr ? `<div class="qrprev"><img src="${esc(asset(d.settings.banglaQr))}" alt="Bangla QR"><label class="sw" style="margin:0"><input type="checkbox" name="delBanglaQr"><s></s>${t('মুছুন', 'Remove')}</label></div>` : `<p class="muted">${t('নিজের QR দেওয়া নেই — গ্লোবাল QR চলবে (অ্যাডমিন আপলোড করে থাকলে)।', 'No own QR — the global QR will be used (if the admin uploaded one).')}</p>`}
 <input type="file" name="banglaQr" accept="image/png,image/jpeg,image/webp">
 <div class="set-grid2" style="margin-top:12px"><div><label class="lb">${t('ব্যবসার লোগো', 'Business logo')}</label>
@@ -250,10 +306,71 @@ ${d.settings.logo ? `<div class="qrprev"><img src="${esc(asset(d.settings.logo))
 <input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></div>
 <div><label class="lb">${t('চেকআউটের রঙ', 'Checkout colour')}</label><input type="color" name="brandColor" value="${esc(d.settings.brandColor || '#4f46e5')}" style="width:100%;height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;padding:4px"></div></div></div>
 <div class="save-bar"><span class="muted">${t('সব ঠিক থাকলে সেভ করুন', 'Save when everything looks right')}</span><button type="submit" id="set-save">${ic('check', 18)}${t('সেটিংস সেভ করুন', 'Save settings')}</button></div></form></div>
+
+<div class="card sec sec-settings" id="adv-settings"><h2>${ic('shield', 18)}${t('যাচাই, ফি, থিম ও Telegram', 'Verification, fees, theme & Telegram')}</h2>
+<p class="muted">${t('যাচাইয়ের ধরন: TrxID = গ্রাহক Transaction ID দেবে; Sender Number Auto = প্রেরকের নম্বর মিললেই অটো; Unique Amount Auto = পরিমাণের সাথে অনন্য পয়সা (যেমন ৳100.37) যোগ হবে, SMS-এর পরিমাণ মিললেই অটো নিশ্চিত।', 'Verification: TrxID = customer enters Transaction ID; Sender Number Auto = matches sender number; Unique Amount Auto = adds unique paisa (e.g. ৳100.37) and auto-confirms when the SMS amount matches.')}</p>
+<form id="advform">
+<div class="set-grid2"><div><label class="lb">${t('ডিফল্ট যাচাইয়ের ধরন', 'Default verification mode')}</label><select name="verifyMode" class="wallet-type" style="width:100%">
+${[['trx','TrxID'],['sender','Sender Number Auto'],['unique','Unique Amount Auto']].map(x=>`<option value="${x[0]}" ${d.settings.verifyMode===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+<div><label class="lb">${t('যাচাইয়ের সময় (মিনিট)', 'Verification window (minutes)')}</label>${field('clock', `name="verifyWindowMin" type="number" min="1" max="180" value="${esc(d.settings.verifyWindowMin || 15)}"`)}</div></div>
+<div class="set-grid2"><div><label class="lb">Telegram Bot Token ${d.settings.hasTelegramBot ? '('+esc(d.settings.telegramBotMasked)+')' : ''}</label>${field('key', `name="telegramBotToken" placeholder="${t('নতুন token বসালে বদলে যাবে, ফাঁকা = আগেরটাই', 'Enter to replace, blank = keep current')}" autocomplete="off"`)}</div>
+<div><label class="lb">Telegram Chat ID</label>${field('send', `name="telegramChatId" value="${esc(d.settings.telegramChatId || '')}" placeholder="-1001234567890" autocomplete="off"`)}</div></div>
+<label class="sw"><input type="checkbox" name="telegramNotify" ${d.settings.telegramNotify !== false ? 'checked' : ''}><s></s>${t('Telegram নোটিফিকেশন চালু (পেমেন্ট পেন্ডিং/সফল হলে)', 'Telegram notifications on (payment pending/success)')}</label>
+<h3 style="margin-top:16px">${t('প্রতি মাধ্যম: ফি (শতকরা % অথবা নির্দিষ্ট ৳), ফি কে দেবে, যাচাই, চেকআউট থিম', 'Per method: fee (percent % or flat ৳), fee bearer, verification, checkout theme')}</h3>
+<div class="tw"><table><thead><tr><th>${t('মাধ্যম','Method')}</th><th>${t('ফি ধরন','Fee type')}</th><th>${t('ফি %','Fee %')}</th><th>${t('নির্দিষ্ট ফি ৳','Flat fee ৳')}</th><th>${t('ফি কে দেবে','Fee bearer')}</th><th>${t('যাচাই','Verification')}</th><th>${t('থিম','Theme')}</th></tr></thead><tbody>
+${[...WALLET_DEFS, {key:'cellfin2',name:''}].filter(x=>x.name).concat([{key:'bank',name:'Bank Transfer'},{key:'banglaqr',name:'Bangla QR'}]).filter((x,i,a)=>a.findIndex(y=>y.key===x.key)===i).map(def=>{ const w=(d.settings.wallets||{})[def.key]||{}; return `<tr><td><b>${esc(def.name)}</b></td>
+<td><select name="feetype_${def.key}"><option value="percent" ${w.feeType!=='flat'?'selected':''}>${t('শতকরা %','Percent %')}</option><option value="flat" ${w.feeType==='flat'?'selected':''}>${t('নির্দিষ্ট ৳','Flat ৳')}</option></select></td>
+<td><input name="fee_${def.key}" type="number" min="0" max="50" step="0.01" value="${esc(w.feePercent||0)}" style="width:80px"></td>
+<td><input name="feeflat_${def.key}" type="number" min="0" step="0.01" value="${esc(w.feeFlat||0)}" style="width:90px"></td>
+<td><select name="bearer_${def.key}"><option value="customer" ${w.feeBearer!=='merchant'?'selected':''}>${t('গ্রাহক','Customer')}</option><option value="merchant" ${w.feeBearer==='merchant'?'selected':''}>${t('মার্চেন্ট','Merchant')}</option></select></td>
+<td><select name="mode_${def.key}"><option value="">${t('ডিফল্ট','Default')}</option>${[['trx','TrxID'],['sender','Sender Auto'],['unique','Unique Amount']].map(x=>`<option value="${x[0]}" ${w.verifyMode===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></td>
+<td><select name="design_${def.key}"><option value="">${t('ডিফল্ট','Default')}</option>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="d${i}" ${w.design==='d'+i?'selected':''}>Design ${i}</option>`).join('')}</select></td></tr>`; }).join('')}
+</tbody></table></div>
+<h3 style="margin-top:18px">${t('ক্রিপ্টো ও প্রসেসর — টাকা সরাসরি আপনার ওয়ালেট/অ্যাকাউন্টে', 'Crypto & processors — money goes directly to your wallet/account')}</h3>
+<p class="muted">${t('USDT থেকে BDT করা আপনার নিজের কাজ — এখানে কোনো exchanger/custody নেই। Read-only API key/secret দিলেও তা hashed আকারে থাকে, কখনো দেখানো হয় না; না দিলে ম্যানুয়াল যাচাই হবে।', 'Converting USDT to BDT is your own job — no exchanger/custody here. Read-only API key/secret, if given, is stored hashed and never shown; without it, verification is manual.')}</p>
+<div class="set-grid2"><div><label class="lb">${t('ডলার রেট (1$ = কত টাকা)', 'Dollar rate (1$ = BDT)')}</label>${field('percent', `name="cryptoRate" type="number" min="1" max="1000" step="0.01" value="${esc(d.settings.cryptoRate || 120)}"`)}</div></div>
+${CRYPTO_KEYS_FE.map(k=>{ const w=(d.settings.wallets||{})[k]||{}; const nm=(WALLET_DEFS.find(x=>x.key===k)||{}).name||k; const ca=(d.settings.cryptoApi||{})[k]||{};
+ return `<div class="set-sec" style="margin-top:12px"><h3>${nm}</h3><div class="set-grid2">
+ <div><label class="lb">UID</label>${field('key', `name="c_uid_${k}" value="${esc(w.uid || w.number || '')}" autocomplete="off"`)}</div>
+ <div><label class="lb">${t('এই মাধ্যমের রেট (ফাঁকা = উপরের রেট)', 'Rate for this method (blank = rate above)')}</label>${field('percent', `name="c_rate_${k}" type="number" min="0" max="1000" step="0.01" value="${esc(w.rate || '')}"`)}</div>
+ <div><label class="lb">USDT TRC20 ${t('ঠিকানা', 'address')}</label>${field('key', `name="c_trc20_${k}" placeholder="T..." value="${esc(w.trc20 || '')}" autocomplete="off"`)}</div>
+ <div><label class="lb">USDT BEP20 ${t('ঠিকানা', 'address')}</label>${field('key', `name="c_bep20_${k}" placeholder="0x..." value="${esc(w.bep20 || '')}" autocomplete="off"`)}</div>
+ <div><label class="lb">UID QR ${t('ছবি (ঐচ্ছিক, না দিলে অটো QR)', 'image (optional, auto QR if empty)')}</label><input type="file" name="c_qr_uid_${k}" accept="image/png,image/jpeg,image/webp"></div>
+ <div><label class="lb">TRC20 QR ${t('ছবি (ঐচ্ছিক)', 'image (optional)')}</label><input type="file" name="c_qr_trc20_${k}" accept="image/png,image/jpeg,image/webp"></div>
+ <div><label class="lb">BEP20 QR ${t('ছবি (ঐচ্ছিক)', 'image (optional)')}</label><input type="file" name="c_qr_bep20_${k}" accept="image/png,image/jpeg,image/webp"></div>
+ <div><label class="lb">Read-only API Key ${ca.hasApiKey ? '('+esc(ca.apiKeyMasked)+')' : ''}</label>${field('key', `name="c_apikey_${k}" placeholder="${t('নতুন দিলে বদলে যাবে, ফাঁকা = আগেরটা','Enter to replace, blank = keep')}" autocomplete="off"`)}</div>
+ <div><label class="lb">Read-only API Secret ${ca.hasApiSecret ? '('+t('সেট আছে','set')+')' : ''}</label>${field('lock', `name="c_apisecret_${k}" type="password" placeholder="${t('নতুন দিলে বদলে যাবে, ফাঁকা = আগেরটা','Enter to replace, blank = keep')}" autocomplete="off"`)}</div>
+ </div></div>`; }).join('')}
+<h3 style="margin-top:18px">${t('মাল্টি-কয়েন ক্রিপ্টো — প্রতি কয়েনে ঠিকানা, নেটওয়ার্ক ও রেট', 'Multi-coin crypto — address, network & rate per coin')}</h3>
+<p class="muted">${t('গ্রাহক কয়েন বাছলে ঠিক পরিমাণ দেখানো হবে (টাকা ÷ রেট)। রেট ফাঁকা থাকলে অ্যাডমিনের রেট চলবে। TXID হাতে যাচাই হবে — অটো on-chain যাচাই নেই।', 'Customers choosing a coin see the exact amount (BDT ÷ rate). Blank rate uses the admin rate. TXID is verified manually — no automatic on-chain verification.')}</p>
+<div class="tw"><table><thead><tr><th>${t('কয়েন','Coin')}</th><th>${t('ঠিকানা','Address')}</th><th>${t('নেটওয়ার্ক','Network')}</th><th>${t('রেট (১ কয়েন = ৳)','Rate (1 coin = ৳)')}</th></tr></thead><tbody>
+${COINS_FE.map(c=>{ const x=(d.settings.cryptoCoins||{})[c[0]]||{}; return `<tr><td><b>${c[0]}</b><div class="muted" style="font-size:11px">${c[1]}</div></td><td><input name="coin_addr_${c[0]}" value="${esc(x.address||'')}" autocomplete="off" style="min-width:220px"></td><td><select name="coin_net_${c[0]}">${c[2].map(n=>`<option value="${esc(n)}" ${x.network===n?'selected':''}>${esc(n)}</option>`).join('')}</select></td><td><input name="coin_rate_${c[0]}" type="number" min="0" step="any" value="${esc(x.rate||'')}" style="width:130px"></td></tr>`; }).join('')}
+</tbody></table></div>
+<h3 style="margin-top:18px">${t('Webhook এনক্রিপশন (ঐচ্ছিক)', 'Webhook encryption (optional)')}</h3>
+<p class="muted">${t('চালু করলে webhook payload AES-256-GCM দিয়ে এনক্রিপ্ট হয়ে যাবে। আপনার secret দিয়ে ডিক্রিপ্ট করতে হবে — ডকসে PHP/Python/Node উদাহরণ আছে।', 'When on, webhook payloads are AES-256-GCM encrypted. Decrypt with your secret — PHP/Python/Node samples are in the docs.')}</p>
+<div class="set-grid2"><div><label class="lb">Webhook secret ${d.settings.hasWebhookSecret ? '('+esc(d.settings.webhookSecretMasked)+')' : ''}</label>${field('key', `name="webhookSecret" type="password" placeholder="${t('নতুন দিলে বদলে যাবে, ফাঁকা = আগেরটা','Enter to replace, blank = keep')}" autocomplete="off"`)}</div></div>
+<label class="sw"><input type="checkbox" name="webhookEncryption" ${d.settings.webhookEncryption ? 'checked' : ''}><s></s>${t('AES-256-GCM এনক্রিপ্টেড webhook চালু', 'AES-256-GCM encrypted webhook on')}</label>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="submit" class="small">${t('সেভ করুন', 'Save')}</button>
+<button type="button" class="small ghost" id="tg-test">${t('Telegram টেস্ট পাঠান', 'Send Telegram test')}</button></div>
+<div id="adv-msg"></div></form></div>
+<div class="card sec sec-billing" id="wallet-card"><h2>${ic('wallet', 18)}${t('ওয়ালেট ব্যালেন্স', 'Wallet balance')}</h2>
+<p style="font-size:26px;font-weight:800;margin:6px 0">৳ ${fmt(d.balance || 0)} <span class="muted" style="font-size:16px">≈ $ ${fmt(d.balanceUsd || 0)} (1$ = ৳${fmt(d.usdRate || 120)})</span></p>
+<p class="muted">${t('Add Funds করে ব্যালেন্স থেকে সরাসরি প্ল্যান কিনুন/নবায়ন করুন।', 'Add funds and buy/renew your plan directly from balance.')}</p>
+${d.addFundTutorialUrl ? `<p style="margin:8px 0"><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(d.addFundTutorialUrl)}">${ic('play', 15)}${t('Add Funds টিউটোরিয়াল ভিডিও দেখুন', 'Watch the Add Funds tutorial video')}</a></p>` : ''}
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">${[100,500,1000,5000].map(a=>`<button type="button" class="chip" data-amt-chip="${a}" data-amt-form="topup-form">৳${bn(a)}</button>`).join('')}</div>
+<form id="topup-form" style="display:flex;gap:8px;flex-wrap:wrap"><select name="currency" class="wallet-type"><option value="BDT">BDT ৳</option><option value="USD">USD $</option></select>${field('wallet', `name="amount" type="number" min="1" step="0.01" placeholder="${t('টপ-আপ পরিমাণ', 'Top-up amount')}" required`)}
+<button type="submit" class="small">${t('Add Funds', 'Add Funds')}</button></form><div id="topup-msg"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">${['starter','pro','business'].map(pl=>`<button type="button" class="small ghost" data-plan-balance="${pl}">${t('ব্যালেন্স থেকে কিনুন', 'Buy from balance')}: ${pl}</button>`).join('')}</div></div>
 <div class="card sec sec-billing" id="billing"><h2>${ic('trend', 18)}${t('Billing — প্ল্যান', 'Billing — plans')}</h2>
 <p class="muted">${t('বর্তমান:', 'Current:')} <b>${esc((d.plan || {}).label || '')}</b>${(d.plan || {}).planRequest ? ' · ' + t('অনুরোধ পাঠানো হয়েছে:', 'Requested:') + ' ' + esc(String(d.plan.planRequest).split('|')[0]) : ''}</p>
-<div style="display:grid;gap:10px">${[['starter', 'Starter', (d.plan.plans.starter || {}).price || 499, t('মাসে ১০০টি লিংক, ১টি SMS ডিভাইস, API', '100 links/month, 1 SMS device, API')], ['pro', 'Pro', (d.plan.plans.pro || {}).price || 999, t('আনলিমিটেড লিংক, ৫টি SMS ডিভাইস, অগ্রাধিকার সাপোর্ট', 'Unlimited links, 5 SMS devices, priority support')], ['business', 'Business', (d.plan.plans.business || {}).price || 1499, t('আনলিমিটেড, ১০টি ডিভাইস, ডেডিকেটেড সাপোর্ট', 'Unlimited, 10 devices, dedicated support')]].map(x => `<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid #e2e8f0;border-radius:14px;padding:14px"><div><b>${x[1]}</b> — ৳${fmt(x[2])}/${t('মাস', 'month')}<div class="muted">${x[3]}</div></div><button type="button" class="small" data-plan="${x[0]}">${t('এই প্ল্যান নিন', 'Choose')}</button></div>`).join('')}</div>
-${(() => { const u = d.plan.usage || {}; const pct = u.linksLimit ? Math.min(100, Math.round(u.linksThisMonth / u.linksLimit * 100)) : 0; return `<div class="usage"><div class="muted">${t('এই মাসে লিংক:', 'Links this month:')} <b>${bn(u.linksThisMonth || 0)}${u.linksLimit ? ' / ' + bn(u.linksLimit) : ' (' + t('আনলিমিটেড', 'unlimited') + ')'}</b> · ${t('ডিভাইস:', 'Devices:')} <b>${bn(u.devices || 0)} / ${bn(u.devicesLimit || 0)}</b></div>${u.linksLimit ? `<div class="meter"><i style="width:${pct}%"></i></div>` : ''}</div>`; })()}
+${(() => { const plans = (d.plan && d.plan.plans) || {}; const lim = v => v === undefined || v === null ? '—' : (Number(v) === 0 ? t('আনলিমিটেড', 'Unlimited') : bn(v));
+  const cards = [['trial', 'Trial', 0, t('ফ্রি ট্রায়াল চলাকালে', 'During the free trial')], ['starter', 'Starter', 499, t('ছোট ব্যবসার জন্য, API সহ', 'For small businesses, with API')], ['pro', 'Pro', 999, t('বাড়তে থাকা ব্যবসার জন্য, অগ্রাধিকার সাপোর্ট', 'For growing businesses, priority support')], ['business', 'Business', 1499, t('বড় ব্যবসার জন্য, ডেডিকেটেড সাপোর্ট', 'For larger businesses, dedicated support')]].filter(x => x[0] !== 'trial' || plans.trial);
+  return `<div class="plan-grid">${cards.map(x => { const pl = plans[x[0]] || {}; return `<div class="plan-card"><div><b>${x[1]}</b>${x[0] === 'trial' ? ` <span class="badge green">${t('ফ্রি', 'Free')}</span>` : ` — ৳${fmt(pl.price || x[2])}/${t('মাস', 'month')}`}<div class="muted">${x[3]}</div><div class="plan-limits"><span>${ic('store', 14)}${t('দোকান', 'Stores')}: <b>${lim(pl.stores)}</b></span><span>${ic('phone', 14)}${t('ডিভাইস', 'Devices')}: <b>${lim(pl.devices)}</b></span><span>${ic('list', 14)}${t('লেনদেন/মাস', 'Transactions/month')}: <b>${lim(pl.tx)}</b></span></div></div>${x[0] === 'trial' ? '' : `<button type="button" class="small" data-plan="${x[0]}">${t('এই প্ল্যান নিন', 'Choose')}</button>`}</div>`; }).join('')}</div>`; })()}
+${(() => { const u = (d.plan && d.plan.usage) || {};
+  const rows = [[t('দোকান', 'Stores'), u.stores, u.storesLimit], [t('SMS ডিভাইস', 'SMS devices'), u.devices, u.devicesLimit], [t('এই মাসে লেনদেন', 'Transactions this month'), u.txThisMonth, u.txLimit], [t('এই মাসে লিংক', 'Links this month'), u.linksThisMonth, u.linksLimit]].filter(r => r[1] !== undefined || r[2] !== undefined);
+  if (!rows.length) return '';
+  return `<div class="usage-box"><h3>${ic('chart', 16)}${t('ব্যবহার', 'Usage')}</h3>${rows.map(r => { const used = Number(r[1] || 0), limit = r[2] === undefined || r[2] === null ? null : Number(r[2]); const unlim = limit === 0; const pct = limit ? Math.min(100, Math.round(used / limit * 100)) : 100;
+    return `<div class="usage"><div class="usage-head"><span>${r[0]}</span><b>${bn(used)}${unlim ? ' · ' + t('আনলিমিটেড', 'Unlimited') : limit ? ' / ' + bn(limit) : ''}</b></div><div class="meter${unlim ? ' unlim' : ''}${limit && used > limit ? ' over' : ''}"><i style="width:${pct}%"></i></div></div>`; }).join('')}</div>`; })()}
 <p class="muted" style="margin-top:10px">${t('প্ল্যান বাছলে নির্দেশনা আসবে: bKash-এ টাকা পাঠিয়ে অ্যাডমিনকে জানালে অ্যাডমিন প্ল্যান চালু করে দেবেন।', 'Choose a plan for instructions: pay by bKash and tell the admin; the admin activates your plan.')}</p><div id="plan-msg"></div>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('gift', 17)}${t('রেফারেল', 'Referral')}</h3><p>${t('আপনার রেফারেল কোড শেয়ার করুন — কেউ যোগ দিলে ফ্রি দিন পাবেন।', 'Share your referral code — earn free days when someone joins.')}</p></div><div id="referral-box"><p class="muted">${t('লোড হচ্ছে…', 'Loading…')}</p></div></div>
 <div class="set-sec"><div class="set-sec-head"><h3>${ic('ticket', 17)}${t('কুপন কোড ব্যবহার করুন', 'Redeem a coupon')}</h3><p>${t('অ্যাডমিনের দেওয়া কুপন কোড থাকলে এখানে বসান।', 'Enter an admin coupon code if you have one.')}</p></div>
@@ -274,7 +391,7 @@ ${(d.notifications || []).map(n => `<div class="notif${n.read ? '' : ' unread'}"
 <button type="button" class="small ghost" id="pay-export">${ic('download', 15)}CSV</button></div>
 <div class="tw"><table><thead><tr><th>Ref</th><th>৳</th><th>${t('মাধ্যম', 'Method')}</th><th>${t('স্ট্যাটাস', 'Status')}</th><th></th></tr></thead><tbody id="pay-rows">${rows}</tbody></table></div>
 <div id="pay-detail"></div></div>
-${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', 'reports', 'stores'].map(x => `<div class="card sec sec-${x}" id="sec-${x}"><p class="muted center" style="padding:18px 0">${t('লোড হচ্ছে…', 'Loading…')}</p></div>`).join('')}
+${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', 'reports', 'stores', 'wallet', 'smsdata', 'tickets', 'tutorials'].map(x => `<div class="card sec sec-${x}" id="sec-${x}"><p class="muted center" style="padding:18px 0">${t('লোড হচ্ছে…', 'Loading…')}</p></div>`).join('')}
 </main>`, { user: 1, menu: 'user', active: section });
   let SEL = d.user.designs.slice(), NEXT = d.user.nextDesign;
   const paint = () => {
@@ -315,21 +432,51 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
     if (exists) { toast(t('এই প্রেরক আগেই যোগ করা আছে', 'This sender is already added')); return; }
     addSender(c.dataset.chip, '');
   });
-  $('#setform').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); const wallets = {};
-    for (const k of ['bkash', 'nagad', 'rocket', 'upay', 'tap', 'okwallet']) {
+  $('#setform').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); const wallets = Object.assign({}, d.settings.wallets || {});
+    for (const def of WALLET_DEFS) { const k = def.key; const prev = (typeof wallets[k] === 'object' && wallets[k]) ? wallets[k] : {};
+      if (k === 'cryptocoin') { wallets[k] = Object.assign({}, prev, { number: '', type: 'Crypto', enabled: true }); continue; }
+      if (k === 'upi' || k === 'grm') { const idv = String(f['w_' + k] || '').trim(); if (idv && !/^[A-Za-z0-9._@-]{3,80}$/.test(idv)) { toast(def.name + t(' ID সঠিক নয়', ' ID is not valid')); return; } wallets[k] = Object.assign({}, prev, { number: idv, type: f['t_' + k] || 'Personal', enabled: true }); continue; }
+      if (def.kind === 'crypto') { const addr = String(f['w_' + k] || '').trim(); wallets[k] = Object.assign({}, prev, { number: addr, uid: addr, address: addr, type: 'Crypto', enabled: true, network: String(f['n_' + k] || '').trim() }); if (f['ak_' + k]) wallets[k].apiKey = String(f['ak_' + k]).trim(); continue; }
+      if (def.kind === 'qr') { wallets[k] = Object.assign({}, prev, { number: '', type: 'Bangla QR', enabled: !!ev.target.querySelector('[name="en_' + k + '"]')?.checked }); continue; }
       const input = ev.target.querySelector('[name="w_' + k + '"]'); const digits = String(f['w_' + k] || '').replace(/\D/g, '').replace(/^880(?=1)/, '');
-      if (f['t_' + k] !== 'Bangla QR' && digits && !/^01[3-9]\d{8}$/.test(digits)) { toast(input.dataset.wallet + t(' নম্বরটি ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)', ' number must be 11 digits starting with 01')); input.focus(); return; }
-      wallets[k] = { number: digits, type: f['t_' + k] || 'Personal', enabled: true };
+      if (def.kind === 'bank') { if (digits && digits.length < 6) { toast(def.name + t(' অ্যাকাউন্ট নম্বর খুব ছোট', ' account number is too short')); input.focus(); return; }
+        wallets[k] = Object.assign({}, prev, { number: digits, accountNumber: digits, bankName: def.name === 'NPSB' ? 'NPSB' : def.name, branch: String(f['br_' + k] || '').trim(), accountName: String(f['an_' + k] || '').trim(), type: 'Bank', enabled: true, network: '' }); continue; }
+      if (f['t_' + k] !== 'Bangla QR' && digits && k !== 'tallypay' && !/^01[3-9]\d{8}$/.test(digits)) { toast(input.dataset.wallet + t(' নম্বরটি ১১ সংখ্যার হতে হবে (01 দিয়ে শুরু)', ' number must be 11 digits starting with 01')); input.focus(); return; }
+      if (k === 'tallypay' && digits && digits.length < 6) { toast('TallyPay' + t(' নম্বর খুব ছোট', ' number is too short')); input.focus(); return; }
+      wallets[k] = Object.assign({}, prev, { number: digits, type: f['t_' + k] || 'Personal', enabled: true, network: '' });
     }
-    const smsSenders = $$('.sender-row').map(r => ({ name: r.querySelector('.s-name').value.trim(), number: r.querySelector('.s-num').value.trim() })).filter(x => x.name || x.number);
+    wallets.banglaqr = Object.assign({}, (typeof wallets.banglaqr === 'object' ? wallets.banglaqr : {}), { number: '', type: 'Bangla QR', enabled: !!ev.target.querySelector('[name="banglaQrEnabled"]').checked }); const smsSenders = $$('.sender-row').map(r => ({ name: r.querySelector('.s-name').value.trim(), number: r.querySelector('.s-num').value.trim() })).filter(x => x.name || x.number);
     try { const fd2 = new FormData(ev.target);
       const bank = { bankName: f.bankName || '', accountNumber: f.bankAccountNumber || '', branch: f.bankBranch || '', accountName: f.bankAccountName || '' };
-      const body = { businessName: f.businessName, phone: f.phone, paymentLink: f.paymentLink, smsSenders, wallets, bank, bankWallet: bank, bankName: bank.bankName, bankAccountNumber: bank.accountNumber, bankBranch: bank.branch, bankAccountName: bank.accountName, brandColor: f.brandColor || '', delBanglaQr: fd2.get('delBanglaQr') === 'on', delLogo: fd2.get('delLogo') === 'on' };
+      const body = { businessName: f.businessName, phone: f.phone, supportWhatsapp: f.supportWhatsapp, supportContact: f.supportContact, supportEmail: f.supportEmail, paymentLink: f.paymentLink, smsSenders, wallets, bank, bankWallet: bank, bankName: bank.bankName, bankAccountNumber: bank.accountNumber, bankBranch: bank.branch, bankAccountName: bank.accountName, brandColor: f.brandColor || '', delBanglaQr: fd2.get('delBanglaQr') === 'on', delLogo: fd2.get('delLogo') === 'on' };
       const bq = fd2.get('banglaQr'), lg = fd2.get('logo');
       if (bq && bq.size) body.banglaQr = await fileData(bq);
       if (lg && lg.size) body.logo = await fileData(lg);
       await busy($('#set-save'), () => api('/api/settings', { body })); toast(t('সেটিংস সেভ হয়েছে', 'Settings saved')); dashboard('settings'); } catch (x) { toast(x.message); } };
+  const ql = $('#quick-link'); if (ql) { ql.innerHTML = `<button type="button" class="small ghost" id="quick-btn">${t('Quick payment link বানান (পরিমাণ উপরে দিন, অথবা ফাঁকা = পেমেন্ট পেজ লিংক)','Create quick payment link (amount above, or blank = payment page link)')}</button> <span id="quick-out"></span>`;
+    $('#quick-btn').onclick = async () => { const amt = document.querySelector('#np [name=amount]')?.value;
+      try { const r = await api('/api/links/quick', { body: amt ? { amount: Number(amt) } : {} });
+        $('#quick-out').innerHTML = `<a href="${esc(r.link)}" target="_blank">${esc(r.link)}</a> <button type="button" class="small ghost" onclick="navigator.clipboard&&navigator.clipboard.writeText('${esc(r.link)}')">${t('কপি','Copy')}</button>`;
+      } catch (x) { toast(x.message); } }; }
   $$('[data-plan]').forEach(b => b.onclick = async () => { try { const r = await api('/api/plan/request', { body: { plan: b.dataset.plan } }); $('#plan-msg').innerHTML = `<div class="ok-msg">${ic('check', 18)}<span>${esc(r.message)}</span></div>`; } catch (x) { toast(x.message); } });
+
+  const advf = $('#advform'); if (advf) advf.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+    const wallets = Object.assign({}, d.settings.wallets || {});
+    for (const k of Object.keys(f)) { const m = /^(feetype|feeflat|fee|bearer|mode|design)_(.+)$/.exec(k); if (!m) continue;
+      wallets[m[2]] = Object.assign({}, wallets[m[2]] || {}, m[1] === 'feetype' ? { feeType: f[k] === 'flat' ? 'flat' : 'percent' } : m[1] === 'feeflat' ? { feeFlat: Number(f[k]) || 0 } : m[1] === 'fee' ? { feePercent: Number(f[k]) || 0 } : m[1] === 'bearer' ? { feeBearer: f[k] } : m[1] === 'mode' ? { verifyMode: f[k] } : { design: f[k] }); }
+    for (const k of CRYPTO_KEYS_FE) wallets[k] = Object.assign({}, wallets[k] || {}, { uid: f['c_uid_'+k] || '', number: f['c_uid_'+k] || '', trc20: f['c_trc20_'+k] || '', bep20: f['c_bep20_'+k] || '', rate: Number(f['c_rate_'+k]) || 0 });
+    const cryptoQrImages = {}; for (const k of CRYPTO_KEYS_FE) for (const n of ['uid','trc20','bep20']) { const el = ev.target.querySelector(`[name="c_qr_${n}_${k}"]`); if (el && el.files[0]) cryptoQrImages[k+'_'+n] = await fileData(el.files[0]); }
+    const cryptoApi = {}; for (const k of CRYPTO_KEYS_FE) cryptoApi[k] = { apiKey: f['c_apikey_'+k] || '', apiSecret: f['c_apisecret_'+k] || '' };
+    const cryptoCoins = {}; for (const c of COINS_FE) cryptoCoins[c[0]] = { address: f['coin_addr_'+c[0]] || '', network: f['coin_net_'+c[0]] || c[2][0], rate: Number(f['coin_rate_'+c[0]]) || 0 };
+    try { await busy(ev.target.querySelector('button[type=submit]'), () => api('/api/settings', { body: { cryptoCoins, webhookEncryption: !!ev.target.querySelector('[name=webhookEncryption]')?.checked, webhookSecret: f.webhookSecret || '', cryptoRate: Number(f.cryptoRate) || 120, cryptoQrImages, cryptoApi, verifyMode: f.verifyMode, verifyWindowMin: Number(f.verifyWindowMin) || 15, telegramBotToken: f.telegramBotToken || '', telegramChatId: f.telegramChatId || '', telegramNotify: !!ev.target.querySelector('[name=telegramNotify]').checked, wallets } }));
+      toast(t('সেভ হয়েছে', 'Saved')); dashboard('settings'); } catch (x) { $('#adv-msg').innerHTML = err(x.message); } };
+  const tgt = $('#tg-test'); if (tgt) tgt.onclick = async () => { try { await api('/api/telegram/test', { body: {} }); toast(t('Telegram টেস্ট পাঠানো হয়েছে', 'Telegram test sent')); } catch (x) { toast(x.message); } };
+  $$('[data-amt-chip]').forEach(c => c.onclick = () => { const inp = document.querySelector('#' + c.dataset.amtForm + ' [name=amount]'); if (inp) { inp.value = c.dataset.amtChip; inp.focus(); } });
+  const tpf = $('#topup-form'); if (tpf) tpf.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+    try { const r = await busy(ev.target.querySelector('button'), () => api('/api/wallet/topup', { body: { amount: Number(f.amount), currency: f.currency || 'BDT', amountUsd: f.currency === 'USD' ? Number(f.amount) : undefined } }));
+      $('#topup-msg').innerHTML = `<div class="ok-msg" style="margin-top:10px"><span>${esc(r.message || '')} ${r.checkoutUrl ? `<a href="${esc(r.checkoutUrl)}">${t('চেকআউটে পেমেন্ট করুন', 'Pay at checkout')}</a>` : ''}</span></div>`; } catch (x) { $('#topup-msg').innerHTML = err(x.message); } };
+  $$('[data-plan-balance]').forEach(b => b.onclick = async () => { try { const r = await api('/api/plan/buy-balance', { body: { plan: b.dataset.planBalance } });
+    toast(t('প্ল্যান চালু হয়েছে', 'Plan activated') + ' · ৳' + fmt(r.balance)); dashboard('billing'); } catch (x) { toast(x.message); } });
   $('#pwform').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     if (f.pass !== f.pass2) return toast(t('দুটি পাসওয়ার্ড মিলছে না', 'Passwords do not match'));
     try { await busy(ev.target.querySelector('button'), () => api('/api/password', { body: f })); toast(t('পাসওয়ার্ড বদল হয়েছে', 'Password changed')); ev.target.reset(); } catch (x) { toast(x.message); } };
@@ -365,7 +512,7 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
     $('#pay-detail').scrollIntoView({ behavior: 'smooth' }); } catch (x) { toast(x.message); } }); }
   bindDetail();
   loadStoreSwitcher();
-  if (['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', 'reports', 'stores'].includes(section)) loadUserSection(section);
+  if (['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', 'reports', 'stores', 'wallet', 'smsdata', 'tickets', 'tutorials'].includes(section)) loadUserSection(section);
   if (section === 'billing' || section === 'account') loadReferral();
   const crf = $('#coupon-redeem'); if (crf) crf.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     try { const r = await busy(ev.target.querySelector('button'), () => api('/api/coupon/redeem', { body: { code: f.code.trim() } }));
@@ -374,75 +521,117 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
 }
 
 // ---------- গ্রাহকের চেকআউট ----------
-const logoOf = m => asset(m.logo);
+const logoOf = m => asset(m && m.logo) || walletDef(m && m.key).logo || '';
 async function checkout(ref, step) {
   let p, ms;
   try { p = await api('/api/payment?ref=' + encodeURIComponent(ref)); ms = p.methods ? { methods: p.methods } : await api('/api/methods?ref=' + encodeURIComponent(ref)); } catch (x) { page(`<main class="wrap"><div class="card">${err(x.message)}</div></main>`); return; }
-  const M = ms.methods, savedSel = sessionStorage.getItem('selMethod:' + ref), cur = M.find(x => x.key === (p.method || savedSel)); if (!p.method && savedSel) p.method = savedSel;
+  const M = (ms.methods || []).map(m => { const def = walletDef(m.key); return Object.assign({}, def, m, { name: m.name || def.name || m.key, logo: m.logo || def.logo || '', kind: m.kind || def.kind || 'mfs' }); }), savedSel = sessionStorage.getItem('selMethod:' + ref), cur = M.find(x => x.key === (p.method || savedSel)); if (!p.method && savedSel) p.method = savedSel;
   if (p.status !== 'created') return statusView(p, M);
   if (step === 'pay' && cur) return payPage(p, cur);
   if (step === 'confirm' && cur) return confirmPage(p, cur);
-  page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['active', '', '', ''])}<h2>${ic('wallet', 18)}${t('পেমেন্ট মাধ্যম বাছাই করুন', 'Choose a payment method')}</h2><div class="grid">
-${M.map((m, i) => `<div class="m${p.method === m.key ? ' sel' : ''}" style="--i:${i};${m.configured === false ? 'opacity:.45' : ''}" data-k="${esc(m.key)}" data-conf="${m.configured === false ? '0' : '1'}"><span class="tick">${ic('check', 14)}</span><div class="lg"><img src="${esc(logoOf(m))}" alt="${esc(m.name)}"></div>${esc(m.name)}${m.configured === false ? `<div class="muted" style="font-size:11px">${t('সেট করা হয়নি', 'Not set up')}</div>` : ''}</div>`).join('')}</div>
+  page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['active', '', '', ''])}<h2>${ic('wallet', 18)}${t('পেমেন্ট মাধ্যম বাছাই করুন', 'Choose a payment method')}</h2>
+<div style="display:flex;gap:8px;margin:10px 0"><button type="button" class="small" data-mtab="mfs">MFS / Bank / QR</button><button type="button" class="small ghost" data-mtab="crypto">Crypto (USDT)</button></div>
+<div class="grid">
+${M.map((m, i) => `<div class="m${p.method === m.key ? ' sel' : ''}" style="--i:${i};${m.configured === false ? 'opacity:.45' : ''}" data-k="${esc(m.key)}" data-kind="${isCryptoMethod(m) ? 'crypto' : 'mfs'}" data-conf="${m.configured === false ? '0' : '1'}"><span class="tick">${ic('check', 14)}</span><div class="lg"><img src="${esc(logoOf(m))}" alt="${esc(m.name)}" onerror="this.remove()"></div>${esc(m.name)}${isCryptoMethod(m) ? `<div class="muted" style="font-size:11px">Crypto${m.network ? ' · ' + esc(m.network) : ''}</div>` : ''}${m.configured === false ? `<div class="muted" style="font-size:11px">${t('সেট করা হয়নি', 'Not set up')}</div>` : ''}</div>`).join('')}</div>
+<div id="coin-box" style="display:none;margin:10px 0"><label class="lb">${t('কয়েন বাছুন','Choose coin')}</label><select id="coin-sel" class="wallet-type" style="width:100%"></select><label class="lb">${t('নেটওয়ার্ক','Network')}</label><select id="coin-net" class="wallet-type" style="width:100%"></select><p class="muted" id="coin-info"></p></div>
+${(p.supportWhatsapp||p.supportContact) ? `<div class="box" style="margin:10px 0"><b>${t('মার্চেন্ট সাপোর্ট','Merchant support')}</b>${p.supportWhatsapp?`<div class="kv"><span>WhatsApp</span><a target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.supportWhatsapp).replace(/\D/g,''))}">${esc(p.supportWhatsapp)}</a></div>`:''}${p.supportContact?`<div class="kv"><span>${t('যোগাযোগ','Contact')}</span><b>${esc(p.supportContact)}</b></div>`:''}</div>` : ''}
 <div id="e"></div><button id="nx" ${p.method ? '' : 'disabled'}>${t('পরবর্তী ধাপ', 'Next step')} ${ic('arrow', 18)}</button><button type="button" class="ghost" id="cancel-pay" style="margin-top:10px">${t('পেমেন্ট বাতিল করুন', 'Cancel payment')}</button>${secure()}</div></main>`); expiryTick(p);
   let sel = p.method;
+  const setTab = tab => { $$('[data-mtab]').forEach(b => b.className = 'small' + (b.dataset.mtab === tab ? '' : ' ghost'));
+    $$('.m').forEach(el => el.style.display = el.dataset.kind === tab ? '' : 'none'); };
+  $$('[data-mtab]').forEach(b => b.onclick = () => setTab(b.dataset.mtab));
+  setTab(M.some(m => !isCryptoMethod(m)) ? 'mfs' : 'crypto');
+  const paintCoin = () => { const mm = M.find(x => x.key === sel); const box = $('#coin-box'); if (!box) return;
+    if (!mm || mm.key !== 'cryptocoin') { box.style.display = 'none'; return; }
+    const coins = (mm.coins || []).filter(c => c.configured); box.style.display = coins.length ? 'block' : 'none';
+    const cs = $('#coin-sel'); cs.innerHTML = coins.map(c => `<option value="${esc(c.symbol)}">${esc(c.symbol)} — ${esc(c.name)}${c.rate ? ' · 1 ' + esc(c.symbol) + ' = ৳' + fmt(c.rate) : ''}</option>`).join('');
+    const paintNet = () => { const c = coins.find(x => x.symbol === cs.value) || coins[0]; if (!c) return;
+      $('#coin-net').innerHTML = (c.networks || [c.network]).map(n => `<option value="${esc(n)}" ${n === c.network ? 'selected' : ''}>${esc(n)}</option>`).join('');
+      $('#coin-info').textContent = c.rate ? t('ঠিক পরিমাণ: ','Exact amount: ') + (Number(p.payAmount || p.amount) / c.rate).toFixed(c.decimals || 8).replace(/0+$/,'').replace(/\.$/,'') + ' ' + c.symbol + ' · ' + c.address : t('এই কয়েনের রেট সেট নেই','Rate not set for this coin'); };
+    cs.onchange = paintNet; paintNet(); };
   $$('.m').forEach(el => el.onclick = () => {
     if (el.dataset.conf === '0') { $('#e').innerHTML = err(t('এই মার্চেন্ট এই মাধ্যমটি এখনো সেট করেননি। অন্য মাধ্যম বাছুন।', 'This merchant has not set up this method yet. Choose another method.')); return; }
-    $$('.m').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); sel = el.dataset.k; sessionStorage.setItem('selMethod:' + ref, sel); $('#nx').disabled = false; $('#e').innerHTML = ''; });
+    $$('.m').forEach(x => x.classList.remove('sel')); el.classList.add('sel'); sel = el.dataset.k; sessionStorage.setItem('selMethod:' + ref, sel); $('#nx').disabled = false; $('#e').innerHTML = ''; paintCoin(); });
+  paintCoin();
   const cp = $('#cancel-pay'); if (cp) cp.onclick = async () => { if (!confirm(t('পেমেন্ট বাতিল করবেন?', 'Cancel this payment?'))) return; try { await api('/api/payment/cancel', { body: { ref } }); checkout(ref); } catch (x) { $('#e').innerHTML = err(x.message); } };
-  $('#nx').onclick = async ev => { try { await busy(ev.currentTarget, () => api('/api/payment/method', { body: { ref, method: sel } })); location.hash = `#/c/${ref}/pay`; } catch (x) { $('#e').innerHTML = err(x.message); } };
+  $('#nx').onclick = async ev => { try { await busy(ev.currentTarget, () => api('/api/payment/method', { body: { ref, method: sel, coin: sel === 'cryptocoin' ? ($('#coin-sel') || {}).value : undefined, network: sel === 'cryptocoin' ? ($('#coin-net') || {}).value : undefined } })); location.hash = `#/c/${ref}/pay`; } catch (x) { $('#e').innerHTML = err(x.message); } };
 }
 function payPage(p, m) {
-  const amt = fmt(p.amount); const src = LANG === 'en' && (m.stepsEn || '').trim() ? m.stepsEn : m.steps; const hasNum = (m.number || '').trim() !== '';
-  let showNum = false; const lines = [];
-  String(src).replace(/\{name\}/g, m.name).replace(/\{amount\}/g, amt).split('\n').map(s => s.trim()).filter(Boolean).forEach(ln => {
+  const amt = fmt(p.payAmount || p.amount); const crypto = isCryptoMethod(m), network = m.network || '';
+  const src = LANG === 'en' && (m.stepsEn || '').trim() ? m.stepsEn : m.steps; const hasNum = (m.number || '').trim() !== '';
+  let showNum = false; let lines = [];
+  if (crypto && (!String(src || '').trim() || /send money|cash in|\bPIN\b/i.test(String(src || '')))) {
+    lines = LANG === 'en'
+      ? [`Open your ${m.name} app or website.`, network ? `Choose the ${network} network — sending on a wrong network can lose your money.` : 'Choose exactly the network the merchant gave — sending on a wrong network can lose your money.', `Send crypto worth ৳${amt} to the UID / address below.`, 'Copy the TxID (transaction hash) after sending.', 'Submit the TxID in the next step — the merchant verifies and confirms.']
+      : [`আপনার ${m.name} অ্যাপ বা ওয়েবসাইট খুলুন।`, network ? `নেটওয়ার্ক হিসেবে ${network} বাছুন — ভুল নেটওয়ার্কে পাঠালে টাকা হারাতে পারেন।` : 'মার্চেন্টের দেওয়া নেটওয়ার্কই বাছুন — ভুল নেটওয়ার্কে পাঠালে টাকা হারাতে পারেন।', `নিচের UID / ঠিকানায় ৳${amt} সমমূল্যের ক্রিপ্টো পাঠান।`, 'পাঠানোর পর TxID (transaction hash) কপি করে রাখুন।', 'পরের ধাপে TxID জমা দিন — মার্চেন্ট যাচাই করে নিশ্চিত করবেন।'];
+    if (hasNum) showNum = true;
+  } else String(src || '').replace(/\{name\}/g, m.name).replace(/\{amount\}/g, amt).replace(/\{network\}/g, network).split('\n').map(s => s.trim()).filter(Boolean).forEach(ln => {
     if (ln.includes('{number}')) { if (hasNum) showNum = true; ln = ln.replace('{number}', hasNum ? m.number : ''); } ln = ln.replace('{qr}', '').trim(); if (ln) lines.push(ln); });
   if (!lines.length) lines.push(LANG === 'en' ? `Send ৳${amt} using ${m.name}.` : `${m.name} দিয়ে ৳${amt} পাঠান।`);
-  const isQr = m.mtype === 'Bangla QR'; if (hasNum && !isQr) showNum = true; const qrImg = m.qr ? asset(m.qr) : (isQr ? '' : (p.qrSvg || ''));
+  const isQr = !crypto && m.mtype === 'Bangla QR'; if (hasNum && !isQr) showNum = true; const qrImg = crypto ? (m.qr ? asset(m.qr) : '') : (m.qr ? asset(m.qr) : (isQr ? '' : (p.qrSvg || '')));
+  const rate = Number(p.cryptoRate || m.cryptoRate || 120); const coinSym = p.cryptoCoin || 'USDT'; const usdt = crypto ? String(p.cryptoAmount || (Number(p.payAmount || p.amount) / rate).toFixed(8).replace(/0+$/,'').replace(/\.$/,'')) : '';
+  const cryptoBox = crypto ? `<div class="box" style="text-align:center"><div class="muted">${t('ঠিক এই পরিমাণ পাঠান','Send exactly this amount')} ${esc(coinSym)}${p.cryptoNetwork ? ' · ' + esc(p.cryptoNetwork) : ''}</div>
+  <div style="font-size:30px;font-weight:800">${esc(usdt)} ${esc(coinSym)}</div>
+  <div class="muted">1 ${esc(coinSym)} = ৳${fmt(rate)} · ৳${fmt(p.payAmount || p.amount)} ÷ ${fmt(rate)}</div>
+  <button type="button" class="copy" data-copy="${esc(usdt)}" style="margin-top:8px">${ic('copy',16)}${t('পরিমাণ কপি','Copy amount')}</button>
+  <p class="muted" style="margin-top:10px">${esc(LANG==='en' ? (m.externalNote||m.directNote||'') : (m.externalNoteBn||m.directNoteBn||m.directNote||''))}</p></div>
+  ${(m.addresses||[]).map(a=>`<div class="box" style="text-align:center"><div class="muted"><b>${esc(a.network)}</b> ${a.network==='UID'?'':t('নেটওয়ার্ক — ভুল নেটওয়ার্কে পাঠালে টাকা হারাতে পারেন','network — wrong network can lose your money')}</div>
+  ${a.qr?`<img src="${esc(asset(a.qr))}" alt="QR" style="width:190px;height:190px;object-fit:contain;background:#fff;border-radius:14px;padding:8px;margin:8px auto">`:''}
+  <div class="row"><div class="num" style="font-size:15px;letter-spacing:0;overflow-wrap:anywhere">${esc(a.address)}</div><button type="button" class="copy" data-copy="${esc(a.address)}">${ic('copy',16)}${t('কপি','Copy')}</button></div></div>`).join('')}` : '';
+  const riskBox = crypto ? `<div class="risk-box">${ic('alert', 18)}<div><b>${t('ক্রিপ্টো ঝুঁকি', 'Crypto risk')}</b><p>${esc(cryptoRiskText(m))}</p>${network ? `<p>${t('নেটওয়ার্ক:', 'Network:')} <b>${esc(network)}</b></p>` : ''}</div></div>` : '';
   const bk = m.bank || {}; const bankName = m.bankName || bk.bankName, branch = m.branch || bk.branch, accountName = m.accountName || bk.accountName, accountNumber = m.accountNumber || bk.accountNumber;
   const bankBox = (bankName || branch || accountName || accountNumber) ? `<div class="box"><div class="muted">${ic('bank', 15)} ${t('ব্যাংক তথ্য', 'Bank details')}</div>
   ${bankName ? `<div class="kv"><span>${t('ব্যাংক', 'Bank')}</span><b>${esc(bankName)}</b></div>` : ''}
   ${branch ? `<div class="kv"><span>${t('শাখা', 'Branch')}</span><b>${esc(branch)}</b></div>` : ''}
   ${accountName ? `<div class="kv"><span>${t('অ্যাকাউন্টের নাম', 'Account name')}</span><b>${esc(accountName)}</b></div>` : ''}
   ${accountNumber ? `<div class="row" style="margin-top:8px"><div class="num" style="font-size:19px">${esc(accountNumber)}</div><button type="button" class="copy" data-copy="${esc(String(accountNumber).replace(/[^0-9]/g, ''))}">${ic('copy', 16)}${t('কপি', 'Copy')}</button></div>` : ''}</div>` : '';
-  page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['done', 'active', '', ''])}
+  page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['done', 'active', '', ''])}${cryptoBox}
 <div class="mhead"><div class="lg"><img src="${esc(logoOf(m))}" alt=""></div><div><h2>${esc(m.name)}${t(' দিয়ে পেমেন্ট', ' payment')}</h2><div class="muted">${t('নিচের নির্দেশনা অনুসরণ করুন', 'Follow the instructions below')}</div></div><a class="chg" href="#/c/${esc(p.ref)}">${ic('back', 14)}${t('বদলান', 'Change')}</a></div>
-<ol class="howto">${lines.map((l, i) => `<li style="--i:${i}"><span class="n">${bn(i + 1)}</span><span class="t">${esc(l)}</span></li>`).join('')}</ol>
+<ol class="howto">${lines.map((l, i) => `<li style="--i:${i}"><span class="n">${bn(i + 1)}</span><span class="t">${esc(l)}</span></li>`).join('')}</ol>${riskBox}
 ${qrImg ? `<div class="qrbox"><div class="bq"><img src="assets/logos/banglaqr.png" alt="Bangla QR"></div><div class="qr"><i></i><i></i><i></i><i></i><img src="${esc(qrImg)}" alt="QR"></div><div class="amt">৳ ${amt}</div><div class="muted">${t('স্ক্যান করুন অথবা ছবিটি ডাউনলোড করুন', 'Scan it or download the image')}</div><button type="button" class="ghost" id="dq">${ic('download', 18)}${t('QR ডাউনলোড করুন', 'Download QR')}</button></div>` : ''}
 ${isQr && !qrImg ? `<div class="err">${ic('x', 18)}${t('Bangla QR এখনো আপলোড করা হয়নি। অন্য মাধ্যম বাছুন অথবা মার্চেন্টের সাথে যোগাযোগ করুন।', 'Bangla QR has not been uploaded yet. Choose another method or contact the merchant.')}</div>` : ''}
 ${bankBox}
-${showNum ? `<div class="box"><div class="muted">${qrImg ? t('অথবা সরাসরি ', 'Or send directly to ') : ''}${esc(m.name)} · ${esc(m.mlabel || typeLabel(m.mtype))}</div><div class="row"><div class="num">${esc(m.number)}</div><button type="button" class="copy" data-copy="${esc(String(m.number).replace(/[^0-9]/g, ''))}">${ic('copy', 16)}${t('কপি', 'Copy')}</button></div></div>` : ''}
+${showNum ? `<div class="box"><div class="muted">${crypto ? t('UID / ওয়ালেট ঠিকানা', 'UID / wallet address') + (network ? ' · ' + esc(network) : '') : (qrImg ? t('অথবা সরাসরি ', 'Or send directly to ') : '') + esc(m.name) + ' · ' + esc(m.mlabel || typeLabel(m.mtype))}</div><div class="row"><div class="num" style="${crypto ? 'font-size:16px;letter-spacing:0;overflow-wrap:anywhere' : ''}">${esc(m.number)}</div><button type="button" class="copy" data-copy="${esc(crypto ? String(m.number).trim() : String(m.number).replace(/[^0-9]/g, ''))}">${ic('copy', 16)}${t('কপি', 'Copy')}</button></div>${crypto && network ? `<div class="kv"><span>${t('নেটওয়ার্ক', 'Network')}</span><b>${esc(network)}</b></div>` : ''}</div>` : ''}
+${p.cryptoAddress ? `<div class="box"><div class="muted">${esc(coinSym)} ${t('ঠিকানা','address')}${p.cryptoNetwork ? ' · ' + esc(p.cryptoNetwork) : ''}</div><div class="row"><div class="num" style="font-size:15px;letter-spacing:0;overflow-wrap:anywhere">${esc(p.cryptoAddress)}</div><button type="button" class="copy" data-copy="${esc(p.cryptoAddress)}">${ic('copy',16)}${t('কপি','Copy')}</button></div><p class="muted">${t('TXID হাতে যাচাই হবে — অটো on-chain যাচাই নেই।','TXID is verified manually — no automatic on-chain verification.')}</p></div>` : ''}
+${(p.supportWhatsapp||p.supportContact) ? `<div class="box" style="margin-top:10px"><b>${t('মার্চেন্ট সাপোর্ট','Merchant support')}</b>${p.supportWhatsapp?`<div class="kv"><span>WhatsApp</span><a target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.supportWhatsapp).replace(/\D/g,''))}">${esc(p.supportWhatsapp)}</a></div>`:''}${p.supportContact?`<div class="kv"><span>${t('যোগাযোগ','Contact')}</span><b>${esc(p.supportContact)}</b></div>`:''}</div>` : ''}
 <a class="btn green" href="#/c/${esc(p.ref)}/confirm" style="margin-top:16px">${ic('check', 20)}${t('আমি পেমেন্ট করেছি', 'I have paid')}</a><a class="back" href="#/c/${esc(p.ref)}" style="margin:14px 0 0">${ic('back', 14)}${t('মাধ্যম বদলান', 'Change method')}</a>${secure()}</div></main>`); expiryTick(p);
   const dq = $('#dq'); if (dq) dq.onclick = async () => { try { const b = await (await fetch(qrImg)).blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${SITE}-${m.key}-QR` + (m.qr ? '.png' : '.svg'); a.click(); } catch (e) { window.open(qrImg, '_blank'); } };
 }
 function confirmPage(p, m, e) {
+  const crypto = isCryptoMethod(m);
   page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['done', 'done', 'active', ''], false, false)}
 <div class="state" style="padding-top:0"><div class="sic" style="margin-top:0">${ic('shield', 32)}</div><h2 style="margin-top:6px">${t('পেমেন্ট যাচাই করুন', 'Verify your payment')}</h2>
-<p class="muted">${t('আমরা দেখব ', 'We will check whether your money has arrived in ')}${esc(m.name)}${t('-এ আপনার টাকা এসেছে কিনা। না মিললে পেমেন্ট পেন্ডিং থাকবে, নিশ্চিত দেখাবে না।', '. If it does not match, the payment stays pending and will not show as confirmed.')}</p></div>${e ? err(e) : ''}
-<form id="cf"><label class="lb">${t('যে নম্বর থেকে টাকা পাঠিয়েছেন', 'The number you sent the money from')}</label>${field('phone', 'name="sender" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="off" required')}
-<label class="lb">Transaction ID <span style="font-weight:400">${t('(ঐচ্ছিক, দিলে আরও দ্রুত মেলে)', '(optional, matches faster if given)')}</span></label>${field('key', `name="trx" placeholder="${t('যেমন 8N7A6D5EX', 'e.g. 8N7A6D5EX')}" autocapitalize="characters" autocomplete="off"`)}
+<p class="muted">${crypto ? t('TxID (transaction hash) দিন — মার্চেন্ট যাচাই করে নিশ্চিত করবেন। না মিললে পেমেন্ট পেন্ডিং থাকবে, নিশ্চিত দেখাবে না।', 'Enter the TxID (transaction hash) — the merchant verifies and confirms. If it does not match, the payment stays pending and will not show as confirmed.') : t('আমরা দেখব ', 'We will check whether your money has arrived in ') + esc(m.name) + t('-এ আপনার টাকা এসেছে কিনা। না মিললে পেমেন্ট পেন্ডিং থাকবে, নিশ্চিত দেখাবে না।', '. If it does not match, the payment stays pending and will not show as confirmed.')}</p></div>${e ? err(e) : ''}
+<form id="cf">${crypto ? `<label class="lb">${t('কোনভাবে পাঠিয়েছেন','How did you send')}</label><select name="network" class="wallet-type" style="width:100%">
+  ${m.key==='cryptocoin' ? `<option value="${esc(p.cryptoNetwork||'')}">${esc(p.cryptoCoin||'')} · ${esc(p.cryptoNetwork||'')} (TXID)</option>` : `<option value="UID">${m.key==='binance'?'Binance UID / Order ID':'Bybit UID (manual verification)'}</option><option value="TRC20">USDT TRC20 (TxHash)</option><option value="BEP20">USDT BEP20 (TxHash)</option>`}</select>
+  ${m.key==='bybit'?`<p class="muted">${t('Bybit UID পেমেন্ট মার্চেন্ট হাতে যাচাই করবেন।','Bybit UID payments are verified manually by the merchant.')}</p>`:''}
+  <input type="hidden" name="sender" value="">` : `<label class="lb">${t('যে নম্বর থেকে টাকা পাঠিয়েছেন', 'The number you sent the money from')}</label>${field('phone', 'name="sender" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="off"' + (p.verifyMode === 'sender' ? ' required' : ''))}`}
+<label class="lb">${crypto ? (m.key==='binance' ? 'TxHash / Binance Order ID' : 'TxHash / Order ID') + ' <span style="font-weight:400">' + t('(অবশ্যই দিতে হবে)', '(required)') + '</span>' : 'Transaction ID <span style="font-weight:400">' + t('(ঐচ্ছিক, দিলে আরও দ্রুত মেলে)', '(optional, matches faster if given)') + '</span>'}</label>${field('key', `name="trx" placeholder="${crypto ? t('যেমন 0x… / TxID', 'e.g. 0x… / TxID') : t('যেমন 8N7A6D5EX', 'e.g. 8N7A6D5EX')}" autocapitalize="characters" autocomplete="off"${crypto || p.verifyMode === 'trx' ? ' required' : ''}`)}
+${crypto ? `<p class="muted">${ic('alert', 14)} ${esc(cryptoRiskText(m))}</p>` : ''}
 <button type="submit">${t('যাচাই করুন', 'Verify')} ${ic('arrow', 18)}</button></form><a class="back" href="#/c/${esc(p.ref)}/pay" style="margin:14px 0 0">${ic('back', 14)}${t('নির্দেশনায় ফিরুন', 'Back to instructions')}</a>${secure()}</div></main>`);
-  $('#cf').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); f.ref = p.ref;
-    try { await busy(ev.target.querySelector('button'), () => api('/api/payment/submit', { body: f })); location.hash = '#/c/' + p.ref; checkout(p.ref); } catch (x) { confirmPage(p, m, x.message); } };
+  $('#cf').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); f.ref = p.ref; if (crypto) f.trx = String(f.trx || '').trim();
+    try { await busy(ev.target.querySelector('button'), () => crypto ? api('/api/crypto/verify', { body: { payment_id: p.ref, tx_hash: f.trx, network: f.network } }) : api('/api/payment/submit', { body: f })); location.hash = '#/c/' + p.ref; checkout(p.ref); } catch (x) { confirmPage(p, m, x.message); } };
 }
 function statusView(p, M) {
   const m = M.find(x => x.key === p.method);
   if (p.status === 'paid') { CZ.show(Object.assign({}, p, { method: m ? { name: m.name, logo: m.logo } : null, createdAt: p.created }), p.design);
     const rl = document.createElement('div'); rl.className = 'receipt-link no-print';
-    rl.innerHTML = `<a class="btn ghost" href="#/receipt/${esc(p.ref)}">${ic('receipt', 18)}${t('রিসিট দেখুন / প্রিন্ট করুন', 'View / print receipt')}</a>`;
+    rl.innerHTML = returnBtn(p.successUrl || p.returnUrl, t('মার্চেন্টের সাইটে ফিরুন', 'Return to merchant')) + `<a class="btn ghost" href="#/receipt/${esc(p.ref)}">${ic('receipt', 18)}${t('রিসিট দেখুন / প্রিন্ট করুন', 'View / print receipt')}</a>`;
     $('#root').appendChild(rl); return; }
   const c = { verifying: ['done', 'done', 'active', ''], paid: ['done', 'done', 'done', 'done'], failed: ['done', 'done', 'done', 'fail'], expired: ['done', '', '', 'fail'], cancelled: ['done', '', '', 'fail'] }[p.status] || ['done', '', '', ''];
   let body = '';
-  const trxBox = `<div class="set-sec" style="text-align:left;margin-top:16px"><h3>${ic('key', 17)}${t('Transaction ID দিয়ে যাচাই করুন', 'Verify with Transaction ID')}</h3>
-  <p class="muted" style="margin:0 0 6px">${t('টাকা পাঠিয়ে থাকলে SMS-এর Transaction ID ও আপনার নম্বর দিন — দ্রুত মিলিয়ে নেওয়া হবে।', 'If you have sent the money, enter the Transaction ID from the SMS and your number for a faster match.')}</p>
-  <form id="trx-form">${field('key', `name="trx" placeholder="Transaction ID (${t('যেমন', 'e.g.')} 8N7A6D5EX)" autocapitalize="characters" autocomplete="off" required`)}
-  ${field('phone', `name="sender" placeholder="${t('যে নম্বর থেকে পাঠিয়েছেন', 'Number you sent from')}" inputmode="numeric" autocomplete="off"`)}
+  const crypto = isCryptoMethod(m) || isCryptoKey(p.method);
+  const cancelBtn = returnBtn(p.cancelUrl || p.returnUrl, t('মার্চেন্টের সাইটে ফিরুন', 'Return to merchant'));
+  const trxBox = `<div class="set-sec" style="text-align:left;margin-top:16px"><h3>${ic('key', 17)}${crypto ? 'TxID (transaction hash)' : t('Transaction ID দিয়ে যাচাই করুন', 'Verify with Transaction ID')}</h3>
+  <p class="muted" style="margin:0 0 6px">${crypto ? t('ক্রিপ্টো পাঠিয়ে থাকলে TxID (transaction hash) দিন — মার্চেন্ট যাচাই করে নিশ্চিত করবেন।', 'If you have sent crypto, enter the TxID (transaction hash) — the merchant verifies and confirms.') : t('টাকা পাঠিয়ে থাকলে SMS-এর Transaction ID ও আপনার নম্বর দিন — দ্রুত মিলিয়ে নেওয়া হবে।', 'If you have sent the money, enter the Transaction ID from the SMS and your number for a faster match.')}</p>
+  <form id="trx-form">${field('key', `name="trx" placeholder="${crypto ? 'TxID' : 'Transaction ID (' + t('যেমন', 'e.g.') + ' 8N7A6D5EX)'}" autocapitalize="characters" autocomplete="off" required`)}
+  ${crypto ? '' : field('phone', `name="sender" placeholder="${t('যে নম্বর থেকে পাঠিয়েছেন', 'Number you sent from')}" inputmode="numeric" autocomplete="off"`)}
   <div id="trx-err"></div><button type="submit" class="small" style="padding:12px 20px">${t('TrxID জমা দিন', 'Submit TrxID')}</button></form></div>`;
   if (p.status === 'verifying') body = `<div class="state"><div class="verify-ring">${ic('shield', 34)}</div><h2>${t('পেমেন্ট যাচাই করা হচ্ছে', 'Verifying your payment')}</h2><p class="muted">${t('অনুগ্রহ করে পেজ বন্ধ করবেন না', 'Please do not close this page')} <span class="dots"><span></span><span></span><span></span></span></p><p class="muted" id="slow" style="display:none;margin-top:10px">${t('টাকা মিলিয়ে নিতে একটু বেশি সময় লাগছে। আপনার পাঠানো সফল হয়ে থাকলে চিন্তা নেই, মিললেই এখানে নিশ্চিত দেখাবে।', 'Matching your payment is taking a little longer. If your transfer was successful, do not worry; it will show as confirmed here as soon as it matches.')}</p></div>` + trxBox;
   else if (p.status === 'paid') body = `<div class="state">${okIcon()}<h2>${t('পেমেন্ট নিশ্চিত হয়েছে', 'Payment confirmed')}</h2><p class="muted">${esc(m ? m.name : '')} · ৳ ${fmt(p.amount)}</p></div>`;
-  else if (p.status === 'expired') body = `<div class="state">${failIcon()}<h2>${t('লিংকের মেয়াদ শেষ', 'Link expired')}</h2><p class="muted">${t('এই পেমেন্ট লিংক ১৫ মিনিটের জন্য ছিল। মার্চেন্টের কাছে নতুন লিংক চান। টাকা পাঠিয়ে থাকলে মার্চেন্টকে Ref নম্বরটি জানান।', 'This payment link was valid for 15 minutes. Ask the merchant for a new link. If you already sent money, tell the merchant the Ref number.')}</p></div>`;
-  else if (p.status === 'cancelled') body = `<div class="state">${failIcon()}<h2>${t('পেমেন্ট বাতিল হয়েছে', 'Payment cancelled')}</h2><p class="muted">${t('এই পেমেন্টটি বাতিল করা হয়েছে।', 'This payment was cancelled.')}</p></div>`;
-  else body = `<div class="state">${failIcon()}<h2>${t('পেমেন্ট যাচাই হয়নি', 'Payment not verified')}</h2><p class="muted">${t('পরিমাণ বা প্রেরকের নম্বর মেলেনি। আবার চেষ্টা করুন।', 'The amount or sender number did not match. Please try again.')}</p><button class="ghost" id="rt">${ic('refresh', 18)}${t('আবার চেষ্টা করুন', 'Try again')}</button></div>` + trxBox;
+  else if (p.status === 'expired') body = `<div class="state">${failIcon()}<h2>${t('লিংকের মেয়াদ শেষ', 'Link expired')}</h2><p class="muted">${t('এই পেমেন্ট লিংক ১৫ মিনিটের জন্য ছিল। মার্চেন্টের কাছে নতুন লিংক চান। টাকা পাঠিয়ে থাকলে মার্চেন্টকে Ref নম্বরটি জানান।', 'This payment link was valid for 15 minutes. Ask the merchant for a new link. If you already sent money, tell the merchant the Ref number.')}</p></div>` + cancelBtn;
+  else if (p.status === 'cancelled') body = `<div class="state">${failIcon()}<h2>${t('পেমেন্ট বাতিল হয়েছে', 'Payment cancelled')}</h2><p class="muted">${t('এই পেমেন্টটি বাতিল করা হয়েছে।', 'This payment was cancelled.')}</p></div>` + cancelBtn;
+  else body = `<div class="state">${failIcon()}<h2>${t('পেমেন্ট যাচাই হয়নি', 'Payment not verified')}</h2><p class="muted">${t('পরিমাণ বা প্রেরকের নম্বর মেলেনি। আবার চেষ্টা করুন।', 'The amount or sender number did not match. Please try again.')}</p><button class="ghost" id="rt">${ic('refresh', 18)}${t('আবার চেষ্টা করুন', 'Try again')}</button></div>` + cancelBtn + trxBox;
   page(`<main class="wrap"><div class="card">${hero(p)}${stepper(c, p.status === 'failed')}${body}${secure()}</div></main>`);
   const tf = $('#trx-form'); if (tf) tf.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     try { await busy(ev.target.querySelector('button'), () => api('/api/payment/trx', { body: { ref: p.ref, trx: String(f.trx || '').trim(), sender: f.sender } }));
@@ -493,6 +682,12 @@ ${d.methods.map((m, i) => `<details class="mc" style="--i:${i}" data-key="${esc(
 <form class="body mf"><div style="display:flex;align-items:center"><label class="sw"><input type="checkbox" name="enabled" ${m.enabled ? 'checked' : ''}><s></s>${t('চেকআউটে দেখান', 'Show at checkout')}</label></div>
 <div class="row2"><div><label class="l">${t('নাম', 'Name')}</label><input name="name" value="${esc(m.name)}"></div><div><label class="l">${t('ধরন', 'Type')}</label><select name="mtype" class="wallet-type mtype-sel">${MTYPES.map(x => `<option value="${x}" ${m.mtype === x ? 'selected' : ''}>${typeLabel(x)}</option>`).join('')}</select></div></div>
 <label class="l">${t('দেখানোর লেবেল (ঐচ্ছিক, যেমন Personal Send Money)', 'Display label (optional, e.g. Personal Send Money)')}</label><input name="mlabel" value="${esc(m.mlabel || '')}" placeholder="${esc(typeLabel(m.mtype))}">
+<div class="row2"><div><label class="l">${t('ফি ধরন', 'Fee type')}</label><select name="feeType"><option value="percent" ${m.feeType!=='flat'?'selected':''}>${t('শতকরা %','Percent %')}</option><option value="flat" ${m.feeType==='flat'?'selected':''}>${t('নির্দিষ্ট ৳','Flat ৳')}</option></select></div>
+<div><label class="l">${t('ফি %', 'Fee %')}</label><input name="feePercent" type="number" min="0" max="50" step="0.01" value="${esc(m.feePercent || 0)}"></div>
+<div><label class="l">${t('নির্দিষ্ট ফি ৳', 'Flat fee ৳')}</label><input name="feeFlat" type="number" min="0" step="0.01" value="${esc(m.feeFlat || 0)}"></div>
+<div><label class="l">${t('ফি কে দেবে', 'Fee bearer')}</label><select name="feeBearer"><option value="customer" ${m.feeBearer !== 'merchant' ? 'selected' : ''}>${t('গ্রাহক','Customer')}</option><option value="merchant" ${m.feeBearer === 'merchant' ? 'selected' : ''}>${t('মার্চেন্ট','Merchant')}</option></select></div></div>
+<div class="row2"><div><label class="l">${t('যাচাইয়ের ধরন', 'Verification mode')}</label><select name="verifyMode">${[['trx','TrxID'],['sender','Sender Number Auto'],['unique','Unique Amount Auto']].map(x=>`<option value="${x[0]}" ${m.verifyMode===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select></div>
+<div><label class="l">${t('চেকআউট থিম', 'Checkout theme')}</label><select name="design"><option value="">${t('ডিফল্ট','Default')}</option>${[1,2,3,4,5,6,7,8,9,10].map(i=>`<option value="d${i}" ${m.design==='d'+i?'selected':''}>Design ${i}</option>`).join('')}</select></div></div>
 <label class="l">${t('আপনার নম্বর / অ্যাকাউন্ট (ফাঁকা রাখলে দেখাবে না)', 'Your number / account (leave blank to hide)')}</label><input name="number" value="${esc(m.number)}">
 <label class="l">${t('ধাপসমূহ, বাংলা (প্রতি লাইনে একটি)', 'Steps, Bangla (one per line)')}</label><textarea name="steps">${esc(m.steps)}</textarea>
 <label class="l">${t('ধাপসমূহ, English (one per line)', 'Steps, English (one per line)')}</label><textarea name="stepsEn">${esc(m.stepsEn)}</textarea>
@@ -508,7 +703,7 @@ ${d.methods.map((m, i) => `<details class="mc" style="--i:${i}" data-key="${esc(
 <button type="button" id="bk-restore" class="red" style="margin-top:12px">${ic('upload', 18)}${t('রিস্টোর করুন', 'Restore')}</button><div id="bk-restore-msg"></div></div></div></main>`, { admin: true, menu: 'admin', active: tab });
       const msg = (m, bad) => { $('#msg').innerHTML = `<div class="${bad ? 'err' : 'ok-msg'}" style="margin-top:14px">${ic(bad ? 'x' : 'check', 18)}${esc(m)}</div>`; };
       $$('.mf').forEach(f => f.onsubmit = async ev => { ev.preventDefault(); const k = f.closest('details').dataset.key, fd = new FormData(f);
-        const body = { key: k, name: fd.get('name'), mtype: fd.get('mtype'), mlabel: fd.get('mlabel'), number: fd.get('number'), steps: fd.get('steps'), stepsEn: fd.get('stepsEn'), stepsCustom: f.dataset.custom === '1', enabled: fd.get('enabled') === 'on', delQr: fd.get('delQr') === 'on' };
+        const body = { key: k, name: fd.get('name'), mtype: fd.get('mtype'), mlabel: fd.get('mlabel'), number: fd.get('number'), steps: fd.get('steps'), stepsEn: fd.get('stepsEn'), stepsCustom: f.dataset.custom === '1', enabled: fd.get('enabled') === 'on', delQr: fd.get('delQr') === 'on', feePercent: Number(fd.get('feePercent')) || 0, feeFlat: Number(fd.get('feeFlat')) || 0, feeType: fd.get('feeType') || 'percent', feeBearer: fd.get('feeBearer'), verifyMode: fd.get('verifyMode'), design: fd.get('design') };
         try { body.qr = await fileData(fd.get('qr').size ? fd.get('qr') : null); body.logo = await fileData(fd.get('logo').size ? fd.get('logo') : null); await busy(f.querySelector('button'), () => api('/api/admin/method-save', { body, admin: true })); await admin(tab); $('#msg').innerHTML = `<div class="ok-msg" style="margin-top:14px">${ic('check', 18)}${t('সেভ হয়েছে', 'Saved')}</div>`; }
         catch (x) { msg(x.message, true); } });
       $$('.mf').forEach(f => { const sel = f.querySelector('.mtype-sel'), st = f.querySelector('[name=steps]'), se = f.querySelector('[name=stepsEn]');
@@ -563,6 +758,19 @@ ${t('ট্রায়াল ইউজার:', 'Trial users:')} <b>${bn((d.sta
 <div><label class="lb">Starter ${t('দাম (৳/মাস)', 'price (৳/month)')}</label>${field('card', `name="priceStarter" type="number" min="0" value="${esc(((d.global || {}).prices || {}).starter || 499)}"`)}</div>
 <div><label class="lb">Pro ${t('দাম (৳/মাস)', 'price (৳/month)')}</label>${field('card', `name="pricePro" type="number" min="0" value="${esc(((d.global || {}).prices || {}).pro || 999)}"`)}</div>
 <div><label class="lb">Business ${t('দাম (৳/মাস)', 'price (৳/month)')}</label>${field('card', `name="priceBusiness" type="number" min="0" value="${esc(((d.global || {}).prices || {}).business || 1499)}"`)}</div></div>
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('card', 17)}${t('প্ল্যানের সীমা', 'Plan limits')}</h3><p>${t('প্রতিটি প্ল্যানে দোকান, ডিভাইস ও মাসিক লেনদেনের সীমা। 0 দিলে আনলিমিটেড; ফাঁকা রাখলে আগের / ডিফল্ট মান থাকবে।', 'Stores, devices and monthly transaction limits per plan. Enter 0 for unlimited; leave blank to keep the previous / default value.')}</p></div>
+${[['Trial', 'limitTrial'], ['Starter', 'limitStarter'], ['Pro', 'limitPro'], ['Business', 'limitBusiness']].map(([label, prefix]) => `<div class="limit-plan"><b>${label}</b><div class="set-grid3">${[['Stores', 'দোকান', 'Stores'], ['Devices', 'ডিভাইস', 'Devices'], ['Tx', 'লেনদেন/মাস', 'Transactions/month']].map(([suffix, bnL, enL]) => { const name = prefix + suffix, val = (d.global || {})[name]; return `<div><label class="lb">${t(bnL, enL)}</label>${field('list', `name="${name}" type="number" min="0" step="1" placeholder="0 = ${t('আনলিমিটেড', 'unlimited')}" value="${esc(val === undefined || val === null ? '' : val)}"`)}</div>`; }).join('')}</div></div>`).join('')}</div>
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('chart', 17)}${t('হোমপেজের সংখ্যা', 'Homepage stats')}</h3><p>${t('হোমপেজে দেখানোর সংখ্যা (যেমন 500+)। ফাঁকা রাখলে সেই সংখ্যাটি হোমপেজে দেখাবে না।', 'Numbers shown on the homepage (e.g. 500+). Leave empty to hide that stat on the homepage.')}</p></div>
+<div class="set-grid2"><div><label class="lb">${t('মার্চেন্ট সংখ্যা', 'Merchants')}</label>${field('users', `name="statsMerchants" placeholder="${t('যেমন 500+ (ফাঁকা = লুকানো)', 'e.g. 500+ (empty = hide)')}" value="${esc((d.global || {}).statsMerchants || '')}"`)}</div>
+<div><label class="lb">${t('ডলার রেট ডিফল্ট (1$ = ৳)', 'Default dollar rate (1$ = BDT)')}</label>${field('percent', `name="cryptoRate" type="number" min="1" max="1000" step="0.01" value="${esc((d.global || {}).cryptoRate || 120)}"`)}<label class="lb">${t('প্রসেস করা পেমেন্ট', 'Payments processed')}</label>${field('trend', `name="statsProcessed" placeholder="${t('যেমন 1,00,000+ (ফাঁকা = লুকানো)', 'e.g. 100,000+ (empty = hide)')}" value="${esc((d.global || {}).statsProcessed || '')}"`)}</div></div></div>
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('wallet', 17)}${t('Add Funds টিউটোরিয়াল ও রেফারেল কমিশন','Add Funds tutorial & referral commission')}</h3><p>${t('টিউটোরিয়াল ভিডিওর লিংক Add Funds অংশে দেখাবে। রেফারেল কমিশন: প্ল্যান কেনার টাকার শতকরা হার, লেভেল ১-৪।','The tutorial video link shows in Add Funds. Referral commission: percent of plan purchase, levels 1-4.')}</p></div>
+<div class="set-grid2"><div><label class="lb">${t('Add Funds টিউটোরিয়াল ভিডিও URL','Add Funds tutorial video URL')}</label>${field('play', `name="addFundTutorialUrl" placeholder="https://youtube.com/..." value="${esc((d.global || {}).addFundTutorialUrl || '')}"`)}</div></div>
+<div class="set-grid2" style="margin-top:10px">${[1,2,3,4].map(i=>`<div><label class="lb">${t('রেফারেল কমিশন লেভেল','Referral commission level')} ${bn(i)} (%)</label>${field('percent', `name="referralCommissionL${i}" type="number" min="0" max="100" step="0.1" value="${esc((d.global || {})['referralCommissionL'+i] ?? [10,5,3,2][i-1])}"`)}</div>`).join('')}</div></div>
+<div class="set-sec"><div class="set-sec-head"><h3>${ic('percent',17)}${t('USD রেট, কয়েন রেট ও টিউটোরিয়াল','USD rate, coin rates & tutorials')}</h3><p>${t('USD ব্যালেন্স দেখানো ও Add Balance USD-এর জন্য BDT/USD রেট। কয়েন রেট JSON: {"BTC": 12000000} — মার্চেন্ট নিজের রেট না দিলে এটাই ব্যবহার হবে।','BDT/USD rate for USD balance display and Add Balance USD. Coin rates JSON: {"BTC": 12000000} — used when the merchant has no own rate.')}</p></div>
+<div class="set-grid2"><div><label class="lb">${t('USD রেট (1$ = ৳)','USD rate (1$ = BDT)')}</label>${field('percent', `name="usdRate" type="number" min="1" max="1000" step="0.01" value="${esc((d.global || {}).usdRate || 120)}"`)}</div>
+<div><label class="lb">${t('কয়েন রেট JSON','Coin rates JSON')}</label>${field('list', `name="coinRates" placeholder='{"BTC":12000000,"ETH":400000}' value="${esc((d.global || {}).coinRates || '{}')}"`)}</div></div>
+<label class="lb">${t('টিউটোরিয়াল ভিডিও (প্রতি লাইনে: শিরোনাম | URL | ক্যাটাগরি)','Tutorial videos (one per line: Title | URL | category)')}</label>
+<textarea name="tutorialVideos" rows="4" placeholder="Setup guide | https://youtube.com/watch?v=... | Setup">${esc((() => { try { return JSON.parse((d.global||{}).tutorialVideos || '[]').map(v => [v.title, v.url, v.category || ''].join(' | ')).join('\n'); } catch (e) { return ''; } })())}</textarea></div>
 <label class="lb">Bangla QR (${t('একটাই QR সব MFS-এ', 'one QR for all MFS')})</label>
 ${(d.global || {}).banglaQr ? `<div class="qrprev"><img src="${esc(asset(d.global.banglaQr))}" alt="Bangla QR"><label class="sw" style="margin:0"><input type="checkbox" name="delBanglaQr"><s></s>${t('মুছুন', 'Remove')}</label></div>` : `<p class="muted">${t('গ্লোবাল Bangla QR সেট নেই', 'Global Bangla QR not set')}</p>`}
 <input type="file" name="banglaQr" accept="image/png,image/jpeg,image/webp">
@@ -604,6 +812,10 @@ ${(d.audit || []).map(x => `<tr data-arow="${esc((x.action + ' ' + (x.detail || 
           announcement: fd.get('announcement'), announcementEn: fd.get('announcementEn'), trialDays: Number(fd.get('trialDays')),
           priceStarter: Number(fd.get('priceStarter')), pricePro: Number(fd.get('pricePro')), priceBusiness: Number(fd.get('priceBusiness')),
           registrationOpen: fd.get('registrationOpen') === 'on', maintenance: fd.get('maintenance') === 'on', delBanglaQr: fd.get('delBanglaQr') === 'on' };
+        ['limitTrialStores', 'limitTrialDevices', 'limitTrialTx', 'limitStarterStores', 'limitStarterDevices', 'limitStarterTx', 'limitProStores', 'limitProDevices', 'limitProTx', 'limitBusinessStores', 'limitBusinessDevices', 'limitBusinessTx'].forEach(k => { const v = fd.get(k); body[k] = v === '' || v === null ? '' : Number(v); });
+        body.addFundTutorialUrl = String(fd.get('addFundTutorialUrl') || '').trim(); [1,2,3,4].forEach(i => { const v = fd.get('referralCommissionL' + i); if (v !== null && v !== '') body['referralCommissionL' + i] = Number(v); });
+        body.statsMerchants = String(fd.get('statsMerchants') || '').trim(); body.statsProcessed = String(fd.get('statsProcessed') || '').trim();
+        body.usdRate = fd.get('usdRate'); body.coinRates = String(fd.get('coinRates') || '{}').trim(); body.tutorialVideos = String(fd.get('tutorialVideos') || '');
         const file = fd.get('banglaQr'); if (file && file.size) body.banglaQr = await fileData(file);
         try { await busy(ev.target.querySelector('button'), () => api('/api/admin/settings', { body, admin: true })); amsg(t('সাইট সেটিংস সেভ হয়েছে', 'Site settings saved')); } catch (x) { amsg(x.message, true); } };
       const auFilter = () => { const qv = ($('#au-q').value || '').toLowerCase(), pl = $('#au-plan').value;
@@ -633,7 +845,7 @@ ${(d.audit || []).map(x => `<tr data-arow="${esc((x.action + ' ' + (x.detail || 
 const listOf = (x, ...keys) => { if (Array.isArray(x)) return x; for (const k of keys.concat(['items'])) if (x && Array.isArray(x[k])) return x[k]; return []; };
 const dt = v => v ? esc(new Date(v).toLocaleString()) : '—';
 const pubUrl = h => location.origin + location.pathname + h;
-const stBadge = s => { const m = { pending: ['clock', t('অপেক্ষায়', 'Pending'), 'amber'], approved: ['check', t('অনুমোদিত', 'Approved'), 'green'], rejected: ['x', t('প্রত্যাখ্যাত', 'Rejected'), 'red'], done: ['check', t('সম্পন্ন', 'Done'), 'green'], active: ['check', t('চালু', 'Active'), 'green'], paid: ['check', t('পরিশোধিত', 'Paid'), 'green'], unpaid: ['clock', t('বাকি', 'Unpaid'), 'amber'], partial: ['clock', t('আংশিক', 'Partial'), 'amber'], sent: ['check', t('পাঠানো হয়েছে', 'Sent'), 'green'] }[s]; return m ? `<span class="badge ${m[2]}">${ic(m[0], 13)}${m[1]}</span>` : badge(s || '—'); };
+const stBadge = s => { const m = { pending: ['clock', t('অপেক্ষায়', 'Pending'), 'amber'], approved: ['check', t('অনুমোদিত', 'Approved'), 'green'], rejected: ['x', t('প্রত্যাখ্যাত', 'Rejected'), 'red'], done: ['check', t('সম্পন্ন', 'Done'), 'green'], active: ['check', t('চালু', 'Active'), 'green'], paid: ['check', t('পরিশোধিত', 'Paid'), 'green'], unpaid: ['clock', t('বাকি', 'Unpaid'), 'amber'], partial: ['clock', t('আংশিক', 'Partial'), 'amber'], sent: ['check', t('পাঠানো হয়েছে', 'Sent'), 'green'], overdue: ['alert', t('মেয়াদ পেরিয়েছে', 'Overdue'), 'red'], open: ['clock', t('খোলা', 'Open'), 'amber'], replied: ['check', t('উত্তর দেওয়া হয়েছে', 'Replied'), 'green'], closed: ['x', t('বন্ধ', 'Closed'), 'red'] }[s]; return m ? `<span class="badge ${m[2]}">${ic(m[0], 13)}${m[1]}</span>` : badge(s || '—'); };
 function goCheckout(r) { const u = r && (r.checkoutUrl || r.url); if (u && u.includes('#/')) { location.hash = u.slice(u.indexOf('#')); return; } if (u && /^https?:/.test(u)) { location.href = u; return; } if (r && r.ref) location.hash = '#/c/' + r.ref; }
 const emptyMsg = m => `<p class="muted center" style="padding:18px 0 6px">${esc(m)}</p>`;
 const secHead = (icon, bnT, enT, bnS, enS) => `<h2 style="font-size:19px">${ic(icon, 20)}${t(bnT, enT)}</h2>${bnS ? `<p class="muted">${t(bnS, enS)}</p>` : ''}`;
@@ -651,8 +863,29 @@ async function loadReferral() {
     el.innerHTML = `<div class="kv"><span>${t('আপনার কোড', 'Your code')}</span><b>${esc(code || '—')}</b></div>
     <div class="kv"><span>${t('রেফারেল সংখ্যা', 'Referrals')}</span><b>${bn(r.referrals ?? r.count ?? 0)}</b></div>
     <div class="kv"><span>${t('অর্জিত ফ্রি দিন', 'Free days earned')}</span><b>${bn(r.daysEarned ?? 0)}</b></div>
+    <div class="kv"><span>${t('মোট কমিশন আয়', 'Total commission earned')}</span><b>৳ ${fmt(r.earnings || 0)}</b></div>
+    ${(r.levels || []).length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>${t('লেভেল','Level')}</th><th>${t('সদস্য','Members')}</th><th>${t('কমিশন হার','Commission rate')}</th><th>${t('আয়','Earnings')}</th></tr></thead><tbody>${r.levels.map((x,i)=>`<tr><td>${t('লেভেল','Level')} ${bn(x.level)}</td><td>${bn(x.count||0)}</td><td>${bn((r.commissionRates||[])[i] ?? 0)}%</td><td>৳ ${fmt(x.earnings||0)}</td></tr>`).join('')}</tbody></table></div>` : ''}
+    ${(r.tree || []).length ? `<h3 style="margin-top:14px">${t('আপনার রেফারেল ট্রি (৪ লেভেল পর্যন্ত)','Your referral tree (up to 4 levels)')}</h3><div class="ref-tree">${(function render(nodes){ return '<ul style="margin:4px 0 4px 18px;padding:0">' + nodes.map(n=>`<li style="margin:4px 0"><b>${esc(n.name||n.email||'')}</b> <span class="muted">${esc(n.email||'')} · ${t('লেভেল','Level')} ${bn(n.level)} · ${t('রেফারেল','Referrals')} ${bn(n.referrals||0)} · ${t('আয়','Earnings')} ৳${fmt(n.earnings||0)}</span>${(n.children||[]).length?render(n.children):''}</li>`).join('') + '</ul>'; })(r.tree)}</div>` : `<p class="muted" style="margin-top:10px">${t('এখনো কেউ আপনার কোডে যোগ দেয়নি।','No one has joined with your code yet.')}</p>`}
+    ${(LANG==='en'?(r.affiliateTerms||r.terms):(r.affiliateTermsBn||r.termsBn||r.affiliateTerms||r.terms)) ? `<div class="set-sec" style="margin-top:12px"><h3>${t('অ্যাফিলিয়েট শর্ত ও কমিশন নোট','Affiliate terms & commission note')}</h3><p class="muted" style="white-space:pre-wrap">${esc(LANG==='en'?(r.affiliateTerms||r.terms):(r.affiliateTermsBn||r.termsBn||r.affiliateTerms||r.terms))}</p></div>` : ''}
+    <div class="set-sec" style="margin-top:14px"><h3>${t('অ্যাফিলিয়েট উইথড্র','Affiliate withdraw')}</h3>
+    <p class="muted">${t('ব্যালেন্স','Balance')}: ৳ ${fmt(r.balance||0)} ≈ $ ${fmt(r.balanceUsd||0)} (1$ = ৳${fmt(r.usdRate||120)})</p>
+    <form id="wd-form" style="display:flex;gap:8px;flex-wrap:wrap"><select name="method" class="wallet-type"><option value="bkash">bKash</option><option value="nagad">Nagad</option><option value="rocket">Rocket</option><option value="upay">Upay</option><option value="binance">Binance</option><option value="crypto">Crypto</option></select>
+    ${field('wallet', `name="amount" type="number" min="10" step="0.01" placeholder="${t('পরিমাণ (৳)','Amount (BDT)')}" required`)}
+    ${field('key', `name="account" placeholder="${t('নম্বর / UID / ঠিকানা','Number / UID / address')}" required`)}
+    ${field('list', `name="network" placeholder="${t('নেটওয়ার্ক (ক্রিপ্টো হলে)','Network (crypto)')}"`)}
+    <button type="submit" class="small">${t('উইথড্র অনুরোধ','Request withdraw')}</button></form><div id="wd-msg"></div>
+    ${(r.withdrawals||[]).length ? `<div class="tw" style="margin-top:10px"><table><thead><tr><th>#</th><th>৳</th><th>${t('মাধ্যম','Method')}</th><th>${t('অ্যাকাউন্ট','Account')}</th><th>${t('অবস্থা','Status')}</th></tr></thead><tbody>${r.withdrawals.map(w=>`<tr><td>${esc(w.id)}</td><td>৳${fmt(w.amount)}</td><td>${esc(w.method)}</td><td>${esc(w.account)}</td><td>${esc(w.status)}</td></tr>`).join('')}</tbody></table></div>` : ''}</div>
     ${code ? `<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="button" class="small ghost" data-copy="${esc(code)}">${ic('copy', 15)}${t('কোড কপি করুন', 'Copy code')}</button><a class="small ghost" style="text-decoration:none" target="_blank" href="https://wa.me/?text=${encodeURIComponent(t('আমার রেফারেল কোড: ', 'My referral code: ') + code)}">WhatsApp</a></div>` : ''}`;
+    const wf = $('#wd-form'); if (wf) wf.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+      try { await api('/api/affiliate/withdraw', { body: { amount: Number(f.amount), method: f.method, account: f.account, network: f.network } }); toast(t('উইথড্র অনুরোধ পাঠানো হয়েছে','Withdraw request sent')); loadReferral(); }
+      catch (x) { $('#wd-msg').innerHTML = err(x.message); } };
   } catch (x) { el.innerHTML = `<p class="muted">${esc(x.message)}</p>`; }
+}
+async function secTutorials(el) {
+  const d = await api('/api/tutorials'); const list = d.tutorialVideos || [];
+  el.innerHTML = secHead('play', 'টিউটোরিয়াল ভিডিও', 'Tutorial videos', 'সেটআপ ও ব্যবহারের ভিডিও গাইড।', 'Video guides for setup and usage.') +
+    (d.addFundTutorialUrl ? `<p><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(d.addFundTutorialUrl)}">${ic('play',15)}${t('Add Funds টিউটোরিয়াল','Add Funds tutorial')}</a></p>` : '') +
+    (list.length ? list.map(v => `<div class="set-sec" style="margin-top:10px"><h3>${ic('play',17)} ${esc(LANG==='en'?v.title:(v.titleBn||v.title))}</h3><p class="muted">${esc(v.category||'')}</p><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(v.url)}">${t('ভিডিও দেখুন','Watch video')}</a></div>`).join('') : emptyMsg(t('এখনো কোনো টিউটোরিয়াল ভিডিও যোগ করা হয়নি','No tutorial videos added yet')));
 }
 async function loadUserSection(section) {
   const el = $('#sec-' + section); if (!el) return;
@@ -666,6 +899,10 @@ async function loadUserSection(section) {
     else if (section === 'reminders') await secReminders(el);
     else if (section === 'reports') await secReports(el, 7);
     else if (section === 'stores') await secStores(el);
+    else if (section === 'wallet') await secWallet(el);
+    else if (section === 'smsdata') await secSmsData(el);
+    else if (section === 'tickets') await secTickets(el);
+    else if (section === 'tutorials') await secTutorials(el);
   } catch (x) { el.innerHTML = secHead('alert', 'লোড হয়নি', 'Could not load') + err(x.message) + `<button type="button" class="small ghost" id="sec-retry">${ic('refresh', 15)}${t('আবার চেষ্টা করুন', 'Try again')}</button>`;
     const rb = $('#sec-retry'); if (rb) rb.onclick = () => loadUserSection(section); }
 }
@@ -677,24 +914,51 @@ async function secInvoices(el) {
   `<form id="inv-form"><div class="set-grid2"><div>${field('user', `name="customer" placeholder="${t('গ্রাহকের নাম', 'Customer name')}" required`)}</div>
   <div>${field('phone', `name="phone" placeholder="${t('মোবাইল নম্বর', 'Mobile number')}" inputmode="numeric"`)}</div>
   <div>${field('mail', `name="email" type="email" placeholder="${t('ইমেইল (ঐচ্ছিক)', 'Email (optional)')}"`)}</div>
-  <div><label class="lb" style="margin-top:0">${t('শেষ তারিখ (ঐচ্ছিক)', 'Due date (optional)')}</label><input name="dueDate" type="date"></div></div>
+  <div><label class="lb" style="margin-top:0">${t('শেষ তারিখ (ঐচ্ছিক)', 'Due date (optional)')}</label><input name="dueDate" type="date"></div>
+  <div>${field('home', `name="address" placeholder="${t('গ্রাহকের ঠিকানা (ঐচ্ছিক)', 'Customer address (optional)')}"`)}</div></div>
   <div id="inv-items">${itemRow()}</div><button type="button" class="small ghost" id="inv-add">${ic('plus', 15)}${t('আরেকটি আইটেম', 'Add item')}</button>
   ${field('list', `name="note" placeholder="${t('নোট (ঐচ্ছিক)', 'Note (optional)')}"`)}
   <button type="submit">${ic('plus', 18)}${t('ইনভয়েস তৈরি করুন', 'Create invoice')}</button></form>
   <h3 style="margin:22px 0 6px">${t('আপনার ইনভয়েস', 'Your invoices')}</h3>
   ${list.length ? `<div class="tw"><table><thead><tr><th>Ref</th><th>${t('গ্রাহক', 'Customer')}</th><th>${t('মোট', 'Total')}</th><th>${t('দেওয়া হয়েছে', 'Paid')}</th><th>${t('বাকি', 'Due')}</th><th>${t('অবস্থা', 'Status')}</th><th></th></tr></thead><tbody>
   ${list.map(v => { const tot = invTotal(v), paid = Number(v.paid ?? v.paidAmount ?? 0), due = v.due != null ? Number(v.due) : Math.max(0, tot - paid); const link = pubUrl('#/invoice/' + v.ref);
-    return `<tr><td><a href="#/invoice/${esc(v.ref)}">${esc(v.ref)}</a><div class="muted" style="font-size:12px">${dt(v.createdAt || v.created)}</div></td><td>${esc(v.customer || '—')}<div class="muted" style="font-size:12px">${esc(v.phone || '')}</div></td><td>৳ ${fmt(tot)}</td><td>৳ ${fmt(paid)}</td><td>৳ ${fmt(due)}</td><td>${stBadge(v.status || (due <= 0 ? 'paid' : paid > 0 ? 'partial' : 'unpaid'))}</td>
+    return `<tr><td><a href="#/invoice/${esc(v.ref)}">${esc(v.ref)}</a><div class="muted" style="font-size:12px">${dt(v.createdAt || v.created)}</div></td><td>${esc(v.customer || '—')}<div class="muted" style="font-size:12px">${esc(v.phone || '')}${v.address ? ' · ' + esc(v.address) : ''}${v.dueDate ? ' · ' + t('শেষ তারিখ','Due') + ': ' + esc(v.dueDate) : ''}</div></td><td>৳ ${fmt(tot)}</td><td>৳ ${fmt(paid)}</td><td>৳ ${fmt(due)}</td><td>${stBadge(v.status || (due <= 0 ? 'paid' : paid > 0 ? 'partial' : 'unpaid'))}</td>
     <td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(link)}">${ic('copy', 14)}${t('লিংক', 'Link')}</button><a class="small ghost" style="text-decoration:none" target="_blank" href="https://wa.me/${esc(String(v.phone || '').replace(/\D/g, '').replace(/^0/, '880'))}?text=${encodeURIComponent(link)}">WhatsApp</a><button type="button" class="small red" data-inv-del="${esc(v.ref)}">${ic('trash', 14)}</button></div></td></tr>`; }).join('')}</tbody></table></div>` : emptyMsg(t('এখনো কোনো ইনভয়েস নেই', 'No invoices yet'))}`;
   const bindDel = () => $$('.ii-del').forEach(b => b.onclick = () => { if ($$('.inv-item').length > 1) b.closest('.inv-item').remove(); });
   bindDel(); $('#inv-add').onclick = () => { $('#inv-items').insertAdjacentHTML('beforeend', itemRow()); bindDel(); };
   $('#inv-form').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     const items = $$('.inv-item').map(r => ({ name: r.querySelector('.ii-name').value.trim(), qty: Number(r.querySelector('.ii-qty').value || 1), price: Number(r.querySelector('.ii-price').value || 0) })).filter(i => i.name);
-    const body = { customer: f.customer, phone: f.phone, email: f.email, items, note: f.note, dueDate: f.dueDate || undefined, storeId: localStorage.getItem('storeId') || undefined };
+    const body = { customer: f.customer, phone: f.phone, email: f.email, address: f.address || undefined, items, note: f.note, dueDate: f.dueDate || undefined, storeId: localStorage.getItem('storeId') || undefined };
     try { const r = await busy(ev.target.querySelector('button[type=submit]'), () => api('/api/invoices', { body })); toast(t('ইনভয়েস তৈরি হয়েছে', 'Invoice created'));
       const ref = (r.invoice || r).ref; if (ref) copyText(pubUrl('#/invoice/' + ref)); secInvoices(el); } catch (x) { toast(x.message); } };
   $$('[data-inv-del]').forEach(b => b.onclick = async () => { if (!confirm(t('এই ইনভয়েস মুছে ফেলবেন?', 'Delete this invoice?'))) return;
     try { await api('/api/invoices/delete', { body: { ref: b.dataset.invDel } }); secInvoices(el); } catch (x) { toast(x.message); } });
+}
+
+const ticketThread = tk => (tk.messages || []).map(m => `<div class="notif${m.from === 'admin' ? ' unread' : ''}"><b>${m.from === 'admin' ? t('সাপোর্ট', 'Support') : esc(m.name || t('আপনি', 'You'))}</b> <span class="muted" style="font-size:12px">${dt(m.at)}</span><div style="white-space:pre-wrap;margin-top:4px">${esc(m.text || '')}</div></div>`).join('');
+async function secTickets(el) {
+  const list = listOf(await api('/api/tickets'), 'tickets');
+  el.innerHTML = secHead('message', 'সাপোর্ট টিকিট', 'Support tickets', 'সমস্যা হলে টিকিট খুলুন — অ্যাডমিন উত্তর দিলে এখানেই দেখতে পাবেন।', 'Open a ticket if you need help — admin replies appear here.') +
+  `<form id="ticket-form"><div class="set-grid2"><div>${field('list', `name="subject" placeholder="${t('বিষয়', 'Subject')}" required`)}</div>
+  <div><label class="lb" style="margin-top:0">${t('বিভাগ', 'Category')}</label><select name="category" class="wallet-type" style="width:100%">
+  ${[['general',t('সাধারণ','General')],['payment',t('পেমেন্ট','Payment')],['technical',t('কারিগরি','Technical')],['billing',t('বিলিং/প্ল্যান','Billing/plan')],['account',t('অ্যাকাউন্ট','Account')],['other',t('অন্যান্য','Other')]].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select></div>
+  <div><label class="lb" style="margin-top:0">${t('অগ্রাধিকার', 'Priority')}</label><select name="priority" class="wallet-type" style="width:100%">
+  ${[['low',t('কম','Low')],['normal',t('সাধারণ','Normal')],['high',t('বেশি','High')],['urgent',t('জরুরি','Urgent')]].map(x=>`<option value="${x[0]}" ${x[0]==='normal'?'selected':''}>${x[1]}</option>`).join('')}</select></div></div>
+  <label class="lb">${t('বার্তা', 'Message')}</label><textarea name="message" required placeholder="${t('সমস্যাটি বিস্তারিত লিখুন', 'Describe the problem in detail')}"></textarea>
+  <button type="submit">${ic('send', 18)}${t('টিকিট পাঠান', 'Send ticket')}</button></form>
+  <h3 style="margin:22px 0 6px">${t('আপনার টিকিট', 'Your tickets')}</h3>` +
+  (list.length ? list.map(tk => `<div class="set-sec" style="margin-top:12px"><h3>${esc(tk.subject)} ${stBadge(tk.status)}</h3>
+    <p class="muted">${esc(tk.id)} · ${esc(tk.category)} · ${esc(tk.priority)} · ${dt(tk.created)}</p>${ticketThread(tk)}
+    ${tk.status !== 'closed' ? `<form class="ticket-reply" data-id="${esc(tk.id)}" style="margin-top:10px"><textarea name="message" required placeholder="${t('উত্তর লিখুন', 'Write a reply')}"></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="submit" class="small">${t('উত্তর পাঠান', 'Send reply')}</button>
+    <button type="button" class="small ghost" data-ticket-close="${esc(tk.id)}">${t('টিকিট বন্ধ করুন', 'Close ticket')}</button></div></form>` : ''}</div>`).join('')
+    : emptyMsg(t('এখনো কোনো টিকিট নেই', 'No tickets yet')));
+  $('#ticket-form').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+    try { await busy(ev.target.querySelector('button[type=submit]'), () => api('/api/tickets', { body: f })); toast(t('টিকিট পাঠানো হয়েছে', 'Ticket sent')); secTickets(el); } catch (x) { toast(x.message); } };
+  $$('.ticket-reply').forEach(fm => fm.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+    try { await api('/api/tickets/reply', { body: { id: fm.dataset.id, message: f.message } }); secTickets(el); } catch (x) { toast(x.message); } });
+  $$('[data-ticket-close]').forEach(b => b.onclick = async () => { if (!confirm(t('এই টিকিট বন্ধ করবেন?', 'Close this ticket?'))) return;
+    try { await api('/api/tickets/close', { body: { id: b.dataset.ticketClose } }); secTickets(el); } catch (x) { toast(x.message); } });
 }
 async function secShop(el) {
   let shop = {}; try { const r = await api('/api/shop'); shop = r.shop || r || {}; } catch (e) { shop = {}; }
@@ -712,6 +976,29 @@ async function secShop(el) {
   $('#shop-form').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     const body = { slug: String(f.slug || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-'), name: f.name, desc: f.desc, enabled: !!f.enabled };
     try { await busy(ev.target.querySelector('button'), () => api('/api/shop', { body })); toast(t('পেমেন্ট পেজ সেভ হয়েছে', 'Payment page saved')); secShop(el); } catch (x) { toast(x.message); } };
+  // ই-স্টোর লাইট: পণ্য + অর্ডার
+  try {
+    const pr = await api('/api/estore/products'); const products = pr.products || [];
+    const ordr = await api('/api/estore/orders').catch(() => ({ orders: [] }));
+    el.insertAdjacentHTML('beforeend', `<div class="set-sec" style="margin-top:18px"><h3>${ic('shop',17)}${t('ই-স্টোর — পণ্য','E-store — products')}</h3>
+    <p class="muted">${t('পণ্য যোগ করলে স্টোরফ্রন্ট পেজে দেখাবে, গ্রাহক অর্ডার করে চেকআউটে পেমেন্ট করবে। পণ্য/অর্ডারের তথ্য ৩০ দিন রাখা হয়।','Products show on your storefront page; customers order and pay at checkout. Product/order data is kept for 30 days.')}</p>
+    <form id="prod-form"><div class="set-grid2"><div><label class="lb">${t('পণ্যের নাম','Product name')}</label>${field('store', `name="name" required`)}</div>
+    <div><label class="lb">${t('দাম (৳)','Price (BDT)')}</label>${field('wallet', `name="price" type="number" min="1" step="0.01" required`)}</div>
+    <div><label class="lb">${t('স্টক (ফাঁকা = সীমাহীন)','Stock (blank = unlimited)')}</label>${field('list', `name="stock" type="number" min="0" step="1"`)}</div>
+    <div><label class="lb">${t('ছবি (ঐচ্ছিক)','Image (optional)')}</label><input type="file" name="image" accept="image/png,image/jpeg,image/webp"></div></div>
+    <label class="lb">${t('বিবরণ','Description')}</label><textarea name="desc"></textarea>
+    <button type="submit" class="small" style="margin-top:10px">${ic('plus',16)}${t('পণ্য যোগ করুন','Add product')}</button></form>
+    ${products.length ? `<div class="tw" style="margin-top:12px"><table><thead><tr><th>${t('পণ্য','Product')}</th><th>৳</th><th>${t('স্টক','Stock')}</th><th></th></tr></thead><tbody>${products.map(x=>`<tr><td>${x.image?`<img src="${esc(asset(x.image))}" alt="" style="width:36px;height:36px;object-fit:cover;border-radius:8px;vertical-align:middle;margin-right:8px">`:''}<b>${esc(x.name)}</b><div class="muted" style="font-size:12px">${esc(x.desc||'')}</div></td><td>৳${fmt(x.price)}</td><td>${x.stock===null?t('সীমাহীন','Unlimited'):bn(x.stock)}</td><td><button type="button" class="small red" data-prod-del="${esc(x.id)}">${t('মুছুন','Delete')}</button></td></tr>`).join('')}</tbody></table></div>` : `<p class="muted" style="margin-top:10px">${t('এখনো কোনো পণ্য নেই','No products yet')}</p>`}
+    <h3 style="margin-top:16px">${t('অর্ডার','Orders')}</h3>
+    ${(ordr.orders||[]).length ? `<div class="tw"><table><thead><tr><th>#</th><th>${t('পণ্য','Product')}</th><th>৳</th><th>${t('গ্রাহক','Customer')}</th><th>${t('অবস্থা','Status')}</th><th>Ref</th></tr></thead><tbody>${ordr.orders.map(o=>`<tr><td>${esc(o.id)}</td><td>${esc(o.productName)} × ${bn(o.qty)}</td><td>৳${fmt(o.amount)}</td><td>${esc(o.customerName||'')} ${esc(o.customerPhone||'')}</td><td>${esc(o.status)}</td><td>${esc(o.paymentRef||'')}</td></tr>`).join('')}</tbody></table></div>` : `<p class="muted">${t('এখনো কোনো অর্ডার নেই','No orders yet')}</p>`}
+    </div>`);
+    $('#prod-form').onsubmit = async ev => { ev.preventDefault(); const fd = new FormData(ev.target); const f = Object.fromEntries(fd);
+      const body = { name: f.name, price: Number(f.price), stock: f.stock === '' ? '' : Number(f.stock), desc: f.desc };
+      const img = fd.get('image'); if (img && img.size) body.image = await fileData(img);
+      try { await api('/api/estore/products', { body }); toast(t('পণ্য যোগ হয়েছে','Product added')); secShop(el); } catch (x) { toast(x.message); } };
+    $$('[data-prod-del]').forEach(b => b.onclick = async () => { if (!confirm(t('পণ্যটি মুছে ফেলবেন?','Delete this product?'))) return;
+      await api('/api/estore/products/delete', { body: { id: b.dataset.prodDel } }); secShop(el); });
+  } catch (x) { /* e-store optional */ }
 }
 async function secCoupons(el, adminFlag) {
   const base = adminFlag ? '/api/admin/coupons' : '/api/coupons';
@@ -808,10 +1095,48 @@ async function secReports(el, days) {
   ${dayList.map(d => `<tr><td>${esc(d.date || dt(d.at))}</td><td>${bn(d.count ?? d.paidCount ?? 0)}</td><td>৳ ${fmt(d.amount ?? d.paid ?? 0)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('এই সময়ে কোনো ডাটা নেই', 'No data for this period'))}`;
   $('#rep-days').onchange = ev => secReports(el, Number(ev.target.value)).catch(x => toast(x.message));
 }
+
+async function secWallet(el) {
+  const d = await api('/api/wallet');
+  el.innerHTML = secHead('wallet', 'ওয়ালেট ব্যালেন্স', 'Wallet balance', 'Add Funds, ব্যালেন্স থেকে প্ল্যান কেনা এবং সব লেনদেনের হিসাব।', 'Add funds, buy plans from balance, and see every ledger entry.') +
+  `<p style="font-size:30px;font-weight:800;margin:8px 0">৳ ${fmt(d.balance || 0)} <span class="muted" style="font-size:16px">≈ $ ${fmt(d.balanceUsd || 0)} (1$ = ৳${fmt(d.usdRate || 120)})</span></p>
+  ${d.tutorialUrl ? `<p style="margin:8px 0"><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="${esc(d.tutorialUrl)}">${ic('play', 15)}${t('Add Funds টিউটোরিয়াল ভিডিও দেখুন','Watch the Add Funds tutorial video')}</a></p>` : ''}
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0">${(d.quickAmounts||[100,500,1000,5000]).map(a=>`<button type="button" class="chip" data-amt-chip2="${a}">৳${bn(a)}</button>`).join('')}</div>
+  <form id="topup2" style="display:flex;gap:8px;flex-wrap:wrap"><select name="currency" class="wallet-type"><option value="BDT">BDT ৳</option><option value="USD">USD $</option></select>${field('wallet', `name="amount" type="number" min="1" step="0.01" placeholder="${t('টপ-আপ পরিমাণ', 'Top-up amount')}" required`)}<button type="submit" class="small">${t('Add Funds / Add Balance', 'Add Funds / Add Balance')}</button></form><div id="topup2-msg"></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:12px 0">${['starter','pro','business'].map(pl=>`<button type="button" class="small ghost" data-buy-bal="${pl}">${t('ব্যালেন্স থেকে কিনুন','Buy from balance')}: ${pl}</button>`).join('')}</div>
+  <h3>${t('টপ-আপ অনুরোধ', 'Top-up requests')}</h3>${(d.topups||[]).length ? `<div class="tw"><table><thead><tr><th>#</th><th>${t('পরিমাণ','Amount')}</th><th>${t('অবস্থা','Status')}</th><th>${t('সময়','Time')}</th></tr></thead><tbody>${d.topups.map(x=>`<tr><td>${esc(x.id)}</td><td>৳${fmt(x.amount)}</td><td>${esc(x.status)}</td><td>${dt(x.created)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('কোনো টপ-আপ নেই','No top-ups yet'))}
+  <h3>${t('হিসাব (Ledger)', 'Ledger')}</h3>${(d.ledger||[]).length ? `<div class="tw"><table><thead><tr><th>${t('ধরন','Type')}</th><th>${t('পরিমাণ','Amount')}</th><th>${t('ব্যালেন্স','Balance')}</th><th>${t('নোট','Note')}</th><th>${t('সময়','Time')}</th></tr></thead><tbody>${d.ledger.map(x=>`<tr><td>${esc(x.type)}</td><td>${Number(x.amount)>=0?'+':'−'}৳${fmt(Math.abs(x.amount))}</td><td>৳${fmt(x.balanceAfter)}</td><td>${esc(x.note||'')}</td><td>${dt(x.at)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('কোনো হিসাব নেই','No ledger entries yet'))}`;
+  $$('[data-amt-chip2]').forEach(c => c.onclick = () => { const inp = document.querySelector('#topup2 [name=amount]'); if (inp) { inp.value = c.dataset.amtChip2; inp.focus(); } });
+  $('#topup2').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+    try { const r = await api('/api/wallet/topup', { body: { amount: Number(f.amount), currency: f.currency || 'BDT', amountUsd: f.currency === 'USD' ? Number(f.amount) : undefined } });
+      $('#topup2-msg').innerHTML = `<div class="ok-msg" style="margin-top:10px"><span>${esc(r.message||'')} ${r.checkoutUrl?`<a href="${esc(r.checkoutUrl)}">${t('চেকআউটে পেমেন্ট করুন','Pay at checkout')}</a>`:''}</span></div>`; } catch (x) { $('#topup2-msg').innerHTML = err(x.message); } };
+  $$('[data-buy-bal]').forEach(b => b.onclick = async () => { try { await api('/api/plan/buy-balance', { body: { plan: b.dataset.buyBal } }); toast(t('প্ল্যান চালু হয়েছে','Plan activated')); secWallet(el); } catch (x) { toast(x.message); } });
+}
+async function secSmsData(el) {
+  const draw = async (q, gw) => {
+    const d = await api('/api/sms/stored?' + new URLSearchParams({ q: q || '', gateway: gw || '' }));
+    el.innerHTML = secHead('message', 'SMS ডেটা (Stored Data)', 'SMS data (Stored Data)', 'ডিভাইস থেকে আসা SMS আর নিজে বসানো SMS — খুঁজুন, মিল দেখুন। SMS না এলে এখানে পেস্ট করলেই পেমেন্ট মিলিয়ে নেওয়া হবে।', 'SMS from your device and pasted SMS — search and check matches. If an SMS did not arrive, paste it here to match the payment.') +
+    `<form id="sms-paste"><label class="lb">${t('SMS পেস্ট করুন', 'Paste SMS')}</label><textarea name="text" rows="3" placeholder="${t('যেমন: You have received Tk 102.37 from 017XXXXXXXX. TrxID ABC123XYZ', 'e.g. You have received Tk 102.37 from 017XXXXXXXX. TrxID ABC123XYZ')}" required></textarea>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><select name="gateway"><option value="">${t('গেটওয়ে (ঐচ্ছিক)', 'Gateway (optional)')}</option>${WALLET_DEFS.map(x=>`<option value="${x.key}">${x.name}</option>`).join('')}<option value="bank">Bank</option><option value="banglaqr">Bangla QR</option></select>
+    <button type="submit" class="small">${t('মিলিয়ে দেখুন', 'Match now')}</button></div><div id="sms-paste-msg"></div></form>
+    <form id="sms-search" style="display:flex;gap:8px;flex-wrap:wrap;margin:14px 0">${field('search', `name="q" placeholder="${t('খুঁজুন: TrxID / নম্বর / লেখা', 'Search: TrxID / number / text')}" value="${esc(q||'')}"`)}
+    <select name="gateway"><option value="">${t('সব গেটওয়ে', 'All gateways')}</option>${WALLET_DEFS.map(x=>`<option value="${x.key}" ${gw===x.key?'selected':''}>${x.name}</option>`).join('')}</select>
+    <button type="submit" class="small ghost">${t('খুঁজুন', 'Search')}</button></form>
+    ${(d.items||[]).length ? `<div class="tw"><table><thead><tr><th>${t('পরিমাণ','Amount')}</th><th>${t('প্রেরক','Sender')}</th><th>TrxID</th><th>${t('গেটওয়ে','Gateway')}</th><th>${t('মিলেছে','Matched')}</th><th>${t('সময়','Time')}</th></tr></thead><tbody>
+    ${d.items.map(x=>`<tr><td>৳${fmt(x.amount)}</td><td>${esc(x.sender||'—')}</td><td>${esc(x.trx||'—')}</td><td>${esc(x.gateway||'—')} <span class="badge gray">${esc(x.source||'')}</span></td><td>${x.matched?`<span class="badge green">${esc(x.matched)}</span>`:'—'}</td><td>${dt(x.created)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('কোনো SMS ডেটা নেই','No SMS data yet'))}`;
+    $('#sms-paste').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+      try { const r = await api('/api/sms/manual', { body: f });
+        toast(r.matchedRef ? t('পেমেন্ট মিলেছে: ','Payment matched: ') + r.matchedRef : t('SMS সেভ হয়েছে, এখনো কোনো পেমেন্ট মেলেনি','SMS saved, no payment matched yet'));
+        draw(q, gw); } catch (x) { $('#sms-paste-msg').innerHTML = err(x.message); } };
+    $('#sms-search').onsubmit = ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); draw(f.q, f.gateway); };
+  };
+  await draw('', '');
+}
 async function secStores(el) {
   const stores = listOf(await api('/api/stores'), 'stores');
   const byId = {}; stores.forEach(s => { byId[s.id] = s; });
   const wnum = (s, k) => { const w = (s.wallets || {})[k]; return w ? (typeof w === 'string' ? w : (w.number || '')) : ''; };
+  const wnet = (s, k) => { const w = (s.wallets || {})[k]; return w && typeof w === 'object' ? (w.network || '') : ''; };
   const senders = s => (s.smsSenders || []).map(x => typeof x === 'string' ? x : (x.name || x.number || '')).filter(Boolean).join(', ');
   el.innerHTML = secHead('layers', 'দোকান', 'Stores', 'একাধিক দোকান/ব্রাঞ্চের আলাদা ওয়ালেট নম্বর রাখুন। উপরের দোকান বাছাই থেকে সক্রিয় দোকান বদলান।', 'Keep separate wallet numbers per shop/branch. Switch the active store from the selector above.') +
   `<form id="store-form" style="display:flex;gap:8px;flex-wrap:wrap"><div class="field" style="flex:1 1 240px;margin:0">${ic('store', 17)}<input name="name" placeholder="${t('নতুন দোকানের নাম', 'New store name')}" required></div>
@@ -820,9 +1145,16 @@ async function secStores(el) {
   <form data-store-form="${esc(s.id)}"><div class="set-grid2">
   <div><label class="lb" style="margin-top:0">${t('দোকানের নাম', 'Store name')}</label>${field('store', `name="name" value="${esc(s.name || '')}"`)}</div>
   <div><label class="lb" style="margin-top:0">${t('ব্যবসার নাম (চেকআউটে দেখাবে)', 'Business name (at checkout)')}</label>${field('user', `name="businessName" value="${esc(s.businessName || '')}"`)}</div>
-  <div><label class="lb" style="margin-top:0">bKash</label>${field('phone', `name="w_bkash" placeholder="01XXXXXXXXX" value="${esc(wnum(s, 'bkash'))}" inputmode="numeric"`)}</div>
-  <div><label class="lb" style="margin-top:0">Nagad</label>${field('phone', `name="w_nagad" placeholder="01XXXXXXXXX" value="${esc(wnum(s, 'nagad'))}" inputmode="numeric"`)}</div>
-  <div><label class="lb" style="margin-top:0">Rocket</label>${field('phone', `name="w_rocket" placeholder="01XXXXXXXXX" value="${esc(wnum(s, 'rocket'))}" inputmode="numeric"`)}</div>
+   <div><label class="lb" style="margin-top:0">${t('ডোমেইন', 'Domain')}</label>${field('globe', `name="domain" placeholder="shop.example.com" value="${esc(s.domain || '')}"`)}</div>
+   <div><label class="lb" style="margin-top:0">WhatsApp</label>${field('phone', `name="whatsapp" placeholder="8801XXXXXXXXX" value="${esc(s.whatsapp || '')}" inputmode="numeric"`)}</div>
+   <div><label class="lb" style="margin-top:0">${t('সাপোর্ট ইমেইল', 'Support email')}</label>${field('mail', `name="supportEmail" type="email" placeholder="help@example.com" value="${esc(s.supportEmail || '')}"`)}</div>
+   <div><label class="lb" style="margin-top:0">${t('লোগো', 'Logo')}</label>${s.logo ? `<div class="qrprev"><img src="${esc(asset(s.logo))}" alt=""><label class="sw" style="margin:0"><input type="checkbox" name="delLogo"><s></s>${t('মুছুন','Remove')}</label></div>` : ''}<input type="file" name="logo" accept="image/png,image/jpeg,image/webp"></div>
+   <div><label class="lb" style="margin-top:0">${t('স্টোর API key', 'Store API key')}</label><div class="keyrow"><code>${esc(s.apiKeyMasked || t('কোনো key নেই','No key'))}</code></div>
+   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="small ghost" data-store-key="${esc(s.id)}">${t('Key তৈরি/নতুন করুন','Generate / reset key')}</button>
+   <button type="button" class="small red" data-store-key-revoke="${esc(s.id)}">${t('Key বাতিল','Revoke key')}</button></div><div id="store-key-${esc(s.id)}"></div></div>
+  ${WALLET_DEFS.map(def => `<div><label class="lb" style="margin-top:0">${def.name}${def.kind === 'crypto' ? ' — UID / ' + t('ঠিকানা', 'address') : ''}</label>${field(def.kind === 'crypto' ? 'key' : 'phone', `name="w_${def.key}" placeholder="${def.kind === 'crypto' ? t('UID / ওয়ালেট ঠিকানা', 'UID / wallet address') : '01XXXXXXXXX'}" value="${esc(wnum(s, def.key))}"${def.kind === 'crypto' ? '' : ' inputmode="numeric"'} autocomplete="off"`)}</div>${def.kind === 'crypto' ? `<div><label class="lb" style="margin-top:0">${def.name} ${t('নেটওয়ার্ক', 'network')}</label>${field('globe', `name="n_${def.key}" placeholder="${t('যেমন Binance Pay / TRC20', 'e.g. Binance Pay / TRC20')}" value="${esc(wnet(s, def.key))}" autocomplete="off"`)}</div>` : ''}`).join('')}
+
+
   <div><label class="lb" style="margin-top:0">${t('SMS প্রেরক (কমা দিয়ে)', 'SMS senders (comma separated)')}</label>${field('mail', `name="smsSenders" placeholder="bKash, Nagad" value="${esc(senders(s))}"`)}</div></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button type="submit" class="small">${ic('check', 15)}${t('সেভ করুন', 'Save')}</button>
   <button type="button" class="small ghost" data-store-use="${esc(s.id)}">${t('এই দোকান ব্যবহার করুন', 'Use this store')}</button>
@@ -831,16 +1163,25 @@ async function secStores(el) {
     try { await busy(ev.target.querySelector('button'), () => api('/api/stores', { body: { name: f.name.trim() } })); toast(t('দোকান যোগ হয়েছে', 'Store added')); loadStoreSwitcher(); secStores(el); } catch (x) { toast(x.message); } };
   $$('[data-store-form]').forEach(form => form.onsubmit = async ev => { ev.preventDefault(); const id = form.dataset.storeForm, f = Object.fromEntries(new FormData(form));
     const wallets = Object.assign({}, (byId[id] || {}).wallets || {});
-    ['bkash', 'nagad', 'rocket'].forEach(k => { const prev = wallets[k]; wallets[k] = Object.assign({}, typeof prev === 'object' ? prev : {}, { number: String(f['w_' + k] || '').replace(/\D/g, ''), type: (prev && prev.type) || 'Personal', enabled: true }); });
+    WALLET_DEFS.forEach(def => { const k = def.key, prev = wallets[k]; wallets[k] = Object.assign({}, typeof prev === 'object' ? prev : {}, def.kind === 'crypto'
+      ? { number: String(f['w_' + k] || '').trim(), uid: String(f['w_' + k] || '').trim(), address: String(f['w_' + k] || '').trim(), type: 'Crypto', enabled: true, network: String(f['n_' + k] || '').trim() }
+      : def.kind === 'qr' ? { number: '', type: 'Bangla QR', enabled: true }
+      : def.kind === 'bank' ? { number: String(f['w_' + k] || '').replace(/\D/g, ''), accountNumber: String(f['w_' + k] || '').replace(/\D/g, ''), bankName: def.name, branch: (prev && prev.branch) || '', accountName: (prev && prev.accountName) || '', type: 'Bank', enabled: true, network: '' }
+      : { number: String(f['w_' + k] || '').replace(/\D/g, ''), type: (prev && prev.type) || 'Personal', enabled: true, network: '' }); });
     const smsSenders = String(f.smsSenders || '').split(',').map(x => x.trim()).filter(Boolean).map(name => ({ name, number: '' }));
-    try { await busy(form.querySelector('button[type=submit]'), () => api('/api/stores/save', { body: { id, name: f.name, businessName: f.businessName, wallets, smsSenders } })); toast(t('দোকান সেভ হয়েছে', 'Store saved')); loadStoreSwitcher(); secStores(el); } catch (x) { toast(x.message); } });
+    try { const logoFile = form.querySelector('[name=logo]'); const logo = logoFile && logoFile.files[0] ? await fileData(logoFile.files[0]) : '';
+    await busy(form.querySelector('button[type=submit]'), () => api('/api/stores/save', { body: { id, name: f.name, businessName: f.businessName, domain: f.domain, whatsapp: f.whatsapp, supportEmail: f.supportEmail, logo, delLogo: !!form.querySelector('[name=delLogo]')?.checked, wallets, smsSenders } })); toast(t('দোকান সেভ হয়েছে', 'Store saved')); loadStoreSwitcher(); secStores(el); } catch (x) { toast(x.message); } });
   $$('[data-store-use]').forEach(b => b.onclick = () => { localStorage.setItem('storeId', b.dataset.storeUse); loadStoreSwitcher(); toast(t('সক্রিয় দোকান বদল হয়েছে', 'Active store changed')); secStores(el); });
+  $$('[data-store-key]').forEach(b => b.onclick = async () => { try { const r = await api('/api/stores/apikey', { body: { id: b.dataset.storeKey } });
+    $('#store-key-' + b.dataset.storeKey).innerHTML = `<div class="ok-msg" style="margin-top:8px"><span>${t('এখনই সেভ করুন, একবারই দেখাবে:','Save now, shown once:')} <code>${esc(r.apiKey)}</code></span></div>`; } catch (x) { toast(x.message); } });
+  $$('[data-store-key-revoke]').forEach(b => b.onclick = async () => { if (!confirm(t('স্টোর API key বাতিল করবেন?','Revoke store API key?'))) return;
+    try { await api('/api/stores/apikey', { body: { id: b.dataset.storeKeyRevoke, action: 'revoke' } }); toast(t('Key বাতিল হয়েছে','Key revoked')); secStores(el); } catch (x) { toast(x.message); } });
   $$('[data-store-del]').forEach(b => b.onclick = async () => { if (!confirm(t('এই দোকান মুছে ফেলবেন?', 'Delete this store?'))) return;
     try { await api('/api/stores/delete', { body: { id: b.dataset.storeDel } }); if (localStorage.getItem('storeId') === b.dataset.storeDel) localStorage.removeItem('storeId'); loadStoreSwitcher(); secStores(el); } catch (x) { toast(x.message); } });
 }
 
 // ---------- নতুন সেকশন (অ্যাডমিন) ----------
-const NEW_ADMIN_TABS = ['arefunds', 'acoupons', 'suspicious', 'activity', 'expiring', 'admins', 'content', 'referrals'];
+const NEW_ADMIN_TABS = ['arefunds', 'acoupons', 'suspicious', 'activity', 'expiring', 'admins', 'content', 'referrals', 'atopups', 'atickets', 'awithdrawals'];
 function genericTable(items, emptyBn, emptyEn) {
   if (!items.length) return emptyMsg(t(emptyBn, emptyEn));
   const keys = []; items.forEach(x => Object.keys(x || {}).forEach(k => { if (!keys.includes(k) && keys.length < 7) keys.push(k); }));
@@ -854,11 +1195,52 @@ async function adminExtra(tab) {
   const meta = { arefunds: ['refresh', 'রিফান্ড অনুরোধ', 'Refund requests'], acoupons: ['ticket', 'কুপন কোড', 'Coupon codes'],
     suspicious: ['alert', 'সন্দেহজনক কার্যকলাপ', 'Suspicious activity'], activity: ['activity', 'লাইভ কার্যকলাপ', 'Live activity'],
     expiring: ['clock', 'মেয়াদ শেষ হচ্ছে', 'Expiring soon'], admins: ['shield', 'অ্যাডমিন অ্যাকাউন্ট', 'Admin accounts'],
-    content: ['file-text', 'ওয়েবসাইট লেখা', 'Website content'], referrals: ['gift', 'রেফারেল', 'Referrals'] }[tab];
+    content: ['file-text', 'ওয়েবসাইট লেখা', 'Website content'], referrals: ['gift', 'রেফারেল', 'Referrals'], atopups: ['wallet', 'টপ-আপ ও ব্যালেন্স', 'Top-ups & balance'], atickets: ['message', 'সাপোর্ট টিকিট', 'Support tickets'], awithdrawals: ['wallet', 'অ্যাফিলিয়েট উইথড্র', 'Affiliate withdrawals'] }[tab];
   page(`<main class="wrap wide" data-sec="${tab}"><div class="card sec sec-${tab}" id="asec" style="margin-top:14px"><p class="muted center" style="padding:18px 0">${t('লোড হচ্ছে…', 'Loading…')}</p></div></main>`, { admin: true, menu: 'admin', active: tab });
   const el = $('#asec');
   try {
     if (tab === 'acoupons') { await secCoupons(el, true); return; }
+    if (tab === 'atopups') {
+      const list = listOf(await api('/api/admin/topups', { admin: true }), 'topups');
+      el.innerHTML = secHead(meta[0], meta[1], meta[2]) +
+      `<form id="wadj" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">${field('mail', `name="email" type="email" placeholder="${t('ইউজারের ইমেইল','User email')}" required`)}
+      ${field('wallet', `name="amount" type="number" step="1" placeholder="${t('পরিমাণ (+/- ৳)','Amount (+/- ৳)')}" required`)}
+      ${field('list', `name="note" placeholder="${t('নোট','Note')}"`)}<button type="submit" class="small">${t('ব্যালেন্স বদলান','Adjust balance')}</button></form><div id="wadj-msg"></div>` +
+      (list.length ? `<div class="tw"><table><thead><tr><th>#</th><th>${t('ইউজার','User')}</th><th>৳</th><th>${t('অবস্থা','Status')}</th><th>${t('সময়','Time')}</th><th></th></tr></thead><tbody>
+      ${list.map(x=>`<tr><td>${esc(x.id)}</td><td>${esc(x.name||'')}<div class="muted" style="font-size:12px">${esc(x.email||'')}</div></td><td>৳${fmt(x.amount)}</td><td>${esc(x.status)}</td><td>${dt(x.created)}</td>
+      <td>${x.status==='pending'?`<div class="acts"><button type="button" class="small green" data-top-act="approve" data-id="${esc(x.id)}">${t('অনুমোদন','Approve')}</button><button type="button" class="small red" data-top-act="reject" data-id="${esc(x.id)}">${t('বাতিল','Reject')}</button></div>`:''}</td></tr>`).join('')}
+      </tbody></table></div>` : emptyMsg(t('কোনো টপ-আপ অনুরোধ নেই','No top-up requests')));
+      $('#wadj').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+        try { const r = await api('/api/admin/wallet-adjust', { body: { email: f.email, amount: Number(f.amount), note: f.note }, admin: true });
+          $('#wadj-msg').innerHTML = `<div class="ok-msg">${esc(r.email)} · ৳${fmt(r.balance)}</div>`; } catch (x) { $('#wadj-msg').innerHTML = err(x.message); } };
+      $$('[data-top-act]').forEach(b => b.onclick = async () => { try { await api('/api/admin/topups/act', { body: { id: b.dataset.id, act: b.dataset.topAct }, admin: true }); admin(tab); } catch (x) { toast(x.message); } });
+      return;
+    }
+    if (tab === 'awithdrawals') {
+      const list = listOf(await api('/api/admin/withdrawals', { admin: true }), 'withdrawals');
+      el.innerHTML = secHead(meta[0], meta[1], meta[2], 'অ্যাফিলিয়েট উইথড্র অনুরোধ অনুমোদন/বাতিল করুন। বাতিল হলে টাকা ব্যালেন্সে ফিরে যাবে।', 'Approve or reject affiliate withdraw requests. Rejection refunds the balance.') +
+      (list.length ? `<div class="tw"><table><thead><tr><th>#</th><th>${t('ইউজার','User')}</th><th>৳</th><th>${t('মাধ্যম','Method')}</th><th>${t('অ্যাকাউন্ট','Account')}</th><th>${t('অবস্থা','Status')}</th><th>${t('সময়','Time')}</th><th></th></tr></thead><tbody>
+      ${list.map(w=>`<tr><td>${esc(w.id)}</td><td>${esc(w.userName||'')}<div class="muted" style="font-size:12px">${esc(w.userEmail||'')}</div></td><td>৳${fmt(w.amount)}</td><td>${esc(w.method)}${w.network?' · '+esc(w.network):''}</td><td>${esc(w.account)}</td><td>${esc(w.status)}</td><td>${dt(w.created)}</td>
+      <td>${w.status==='pending'?`<div class="acts"><button type="button" class="small green" data-wd-act="approve" data-id="${esc(w.id)}">${t('অনুমোদন','Approve')}</button><button type="button" class="small red" data-wd-act="reject" data-id="${esc(w.id)}">${t('বাতিল','Reject')}</button></div>`:''}</td></tr>`).join('')}</tbody></table></div>`
+      : emptyMsg(t('কোনো উইথড্র অনুরোধ নেই','No withdraw requests')));
+      $$('[data-wd-act]').forEach(b => b.onclick = async () => { const note = prompt(t('নোট (ঐচ্ছিক):','Note (optional):'), '') || '';
+        try { await api('/api/admin/withdrawals/act', { body: { id: b.dataset.id, act: b.dataset.wdAct, note }, admin: true }); adminExtra(tab); } catch (x) { toast(x.message); } });
+      return;
+    }
+    if (tab === 'atickets') {
+      const list = listOf(await api('/api/admin/tickets', { admin: true }), 'tickets');
+      el.innerHTML = secHead(meta[0], meta[1], meta[2], 'ইউজারের টিকিটে উত্তর দিন, অবস্থা বদলান।', 'Reply to user tickets and change status.') +
+      (list.length ? list.map(tk => `<div class="set-sec" style="margin-top:12px"><h3>${esc(tk.subject)} ${stBadge(tk.status)}</h3>
+        <p class="muted">${esc(tk.id)} · ${esc(tk.userName || '')} ${esc(tk.userEmail || '')} · ${esc(tk.category)} · ${esc(tk.priority)} · ${dt(tk.created)}</p>${ticketThread(tk)}
+        <form class="aticket-reply" data-id="${esc(tk.id)}" style="margin-top:10px"><textarea name="message" placeholder="${t('উত্তর লিখুন', 'Write a reply')}"></textarea>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><select name="status" class="wallet-type">
+        ${[['replied',t('উত্তর দেওয়া হয়েছে','Replied')],['open',t('খোলা','Open')],['closed',t('বন্ধ','Closed')]].map(x=>`<option value="${x[0]}" ${tk.status===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select>
+        <button type="submit" class="small">${t('উত্তর/সেভ করুন', 'Reply / save')}</button></div></form></div>`).join('')
+        : emptyMsg(t('কোনো সাপোর্ট টিকিট নেই', 'No support tickets')));
+      $$('.aticket-reply').forEach(fm => fm.onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
+        try { await api('/api/admin/tickets', { body: { id: fm.dataset.id, message: f.message, status: f.status }, admin: true }); toast(t('সেভ হয়েছে', 'Saved')); adminExtra(tab); } catch (x) { toast(x.message); } });
+      return;
+    }
     if (tab === 'arefunds') {
       const list = listOf(await api('/api/admin/refunds', { admin: true }), 'refunds');
       el.innerHTML = secHead(meta[0], meta[1], meta[2]) + (list.length ? `<div class="tw"><table><thead><tr><th>Ref</th><th>${t('ইউজার', 'User')}</th><th>৳</th><th>${t('কারণ', 'Reason')}</th><th>${t('অবস্থা', 'Status')}</th><th>${t('সময়', 'Time')}</th><th></th></tr></thead><tbody>
@@ -888,7 +1270,7 @@ async function adminExtra(tab) {
       let g = {}; try { const ov = await api('/api/admin/overview', { admin: true }); g = ov.global || ov.content || {}; } catch (e) { /* ফাঁকা ফর্ম */ }
       const F = [['contentHomeTitle', t('হোম শিরোনাম (English)', 'Home title (English)'), 0], ['contentHomeTitleBn', t('হোম শিরোনাম (বাংলা)', 'Home title (Bangla)'), 0],
         ['contentHomeSub', t('হোম উপ-শিরোনাম (English)', 'Home subtitle (English)'), 1], ['contentHomeSubBn', t('হোম উপ-শিরোনাম (বাংলা)', 'Home subtitle (Bangla)'), 1],
-        ['contentFaq', 'FAQ', 1], ['contentPricingNote', t('দামের নোট (English)', 'Pricing note (English)'), 1], ['contentPricingNoteBn', t('দামের নোট (বাংলা)', 'Pricing note (Bangla)'), 1]];
+        ['contentFaq', 'FAQ', 1], ['contentPricingNote', t('দামের নোট (English)', 'Pricing note (English)'), 1], ['contentPricingNoteBn', t('দামের নোট (বাংলা)', 'Pricing note (Bangla)'), 1], ['affiliateTerms', t('অ্যাফিলিয়েট শর্ত/কমিশন নোট (English)', 'Affiliate terms/commission note (English)'), 1], ['affiliateTermsBn', t('অ্যাফিলিয়েট শর্ত/কমিশন নোট (বাংলা)', 'Affiliate terms/commission note (Bangla)'), 1]];
       el.innerHTML = secHead(meta[0], meta[1], meta[2], 'ওয়েবসাইটের লেখা এখান থেকে বদলান।', 'Edit the website copy here.') +
       `<form id="content-form">${F.map(([k, lab, area]) => `<label class="lb">${esc(lab)}</label>${area ? `<textarea name="${k}">${esc(g[k] || '')}</textarea>` : `<input name="${k}" value="${esc(g[k] || '')}">`}`).join('')}
       <button type="submit">${ic('check', 18)}${t('লেখা সেভ করুন', 'Save content')}</button></form><div id="content-msg"></div>`;
@@ -924,7 +1306,8 @@ async function invoicePage(ref) {
   <div style="margin-top:12px"><div class="kv"><span>${t('সর্বমোট', 'Total')}</span><b>৳ ${fmt(tot)}</b></div>
   <div class="kv"><span>${t('দেওয়া হয়েছে', 'Paid')}</span><b>৳ ${fmt(paid)}</b></div>
   <div class="kv"><span>${t('বাকি', 'Due')}</span><b>৳ ${fmt(due)}</b></div>
-  ${v.dueDate ? `<div class="kv"><span>${t('শেষ তারিখ', 'Due date')}</span><b>${dt(v.dueDate)}</b></div>` : ''}
+  ${v.dueDate ? `<div class="kv"><span>${t('শেষ তারিখ', 'Due date')}</span><b>${esc(v.dueDate)}${v.overdue || v.status==='overdue' ? ' · ' + stBadge('overdue') : ''}</b></div>` : ''}
+  ${(v.address || v.customerAddress) ? `<div class="kv"><span>${t('গ্রাহকের ঠিকানা', 'Customer address')}</span><b>${esc(v.address || v.customerAddress)}</b></div>` : ''}
   ${v.note ? `<p class="muted" style="margin-top:10px">${esc(v.note)}</p>` : ''}</div>
   ${due > 0 ? `<form id="inv-pay" style="margin-top:14px"><label class="lb">${t('কত টাকা দেবেন (আংশিকও দেওয়া যাবে)', 'Amount to pay (partial allowed)')}</label>
   ${field('wallet', `name="amount" type="number" min="1" step="0.01" max="${due}" value="${due}" required`)}
@@ -941,9 +1324,12 @@ async function shopPage(slug) {
   let r; try { r = await api('/api/shop/page?slug=' + encodeURIComponent(slug)); } catch (x) { page(`<main class="wrap"><div class="card">${err(x.message)}</div></main>`); return; }
   const s = r.shop || r;
   if (s.enabled === false) { page(`<main class="wrap"><div class="card"><div class="state">${failIcon()}<h2>${t('পেজটি এখন বন্ধ আছে', 'This page is currently closed')}</h2></div></div></main>`); return; }
+  const products = r.products || [];
   page(`<main class="wrap"><div class="card"><div class="hero"><span class="lbl">${ic('shop', 14)}${SITE} ${t('পেমেন্ট পেজ', 'Payment page')}</span>
   <div class="amount" style="font-size:30px">${esc(s.name || s.businessName || slug)}</div>
   ${s.desc || s.description ? `<div class="ref">${esc(s.desc || s.description)}</div>` : ''}</div>
+  ${(s.supportWhatsapp||s.supportContact) ? `<div class="box" style="margin:10px 0"><b>${t('সাপোর্ট','Support')}</b>${s.supportWhatsapp?`<div class="kv"><span>WhatsApp</span><a target="_blank" rel="noopener" href="https://wa.me/${esc(String(s.supportWhatsapp).replace(/\D/g,''))}">${esc(s.supportWhatsapp)}</a></div>`:''}${s.supportContact?`<div class="kv"><span>${t('যোগাযোগ','Contact')}</span><b>${esc(s.supportContact)}</b></div>`:''}</div>` : ''}
+  ${products.length ? `<h2>${ic('shop',18)}${t('পণ্য','Products')}</h2><p class="muted">${t('অর্ডারের তথ্য ৩০ দিন রাখা হয়।','Order data is kept for 30 days.')}</p><div class="grid">${products.map(x=>`<div class="m" style="cursor:default;text-align:left">${x.image?`<img src="${esc(asset(x.image))}" alt="" style="width:100%;height:120px;object-fit:cover;border-radius:12px">`:''}<b>${esc(x.name)}</b><div class="muted">${esc(x.desc||'')}</div><div style="font-size:20px;font-weight:800;margin:6px 0">৳ ${fmt(x.price)}</div>${x.stock!==null&&x.stock!==undefined?`<div class="muted">${t('স্টক','Stock')}: ${bn(x.stock)}</div>`:''}<form class="order-form" data-pid="${esc(x.id)}">${field('user', `name="customerName" placeholder="${t('আপনার নাম','Your name')}"`)}${field('phone', `name="customerPhone" placeholder="${t('মোবাইল নম্বর','Mobile number')}" inputmode="numeric"`)}<label class="lb">${t('পরিমাণ','Quantity')}</label><input name="qty" type="number" min="1" max="100" value="1" style="width:100%;padding:10px;border:1.5px solid var(--line);border-radius:12px"><button type="submit" class="small" style="margin-top:10px;width:100%">${t('অর্ডার করুন','Order now')}</button></form></div>`).join('')}</div><div id="order-err"></div><h2 style="margin-top:18px">${t('অথবা নিজে পরিমাণ দিয়ে পেমেন্ট করুন','Or pay a custom amount')}</h2>` : ''}
   <form id="shop-pay"><label class="lb">${t('পরিমাণ (৳)', 'Amount (৳)')}</label>
   ${field('wallet', `name="amount" type="number" min="1" step="0.01" placeholder="${t('পরিমাণ (৳)', 'Amount (৳)')}" required`)}
   ${field('user', `name="customerName" placeholder="${t('আপনার নাম', 'Your name')}"`)}
@@ -951,6 +1337,9 @@ async function shopPage(slug) {
   ${field('list', `name="note" placeholder="${t('নোট (ঐচ্ছিক)', 'Note (optional)')}"`)}
   ${field('ticket', `name="coupon" placeholder="${t('কুপন কোড (ঐচ্ছিক)', 'Coupon code (optional)')}"`)}
   <div id="shop-err"></div><button type="submit">${t('পেমেন্ট করুন', 'Pay now')} ${ic('arrow', 18)}</button></form>${secure()}</div></main>`);
+  $$('.order-form').forEach(fm => fm.onsubmit = async ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
+    try { const x = await busy(ev.target.querySelector('button'), () => api('/api/estore/order', { body: { slug, productId: fm.dataset.pid, qty: Number(d.qty || 1), customerName: d.customerName, customerPhone: d.customerPhone } })); goCheckout(x); }
+    catch (x) { $('#order-err').innerHTML = err(x.message); } });
   $('#shop-pay').onsubmit = async ev => { ev.preventDefault(); const d = Object.fromEntries(new FormData(ev.target));
     try { const x = await busy(ev.target.querySelector('button'), () => api('/api/shop/pay', { body: { slug, amount: Number(d.amount), note: d.note, customerName: d.customerName, customerPhone: d.customerPhone, coupon: d.coupon || undefined } })); goCheckout(x); }
     catch (x) { $('#shop-err').innerHTML = err(x.message); } };
@@ -992,17 +1381,81 @@ function teamAcceptPage(code, e) {
     catch (x) { teamAcceptPage(code, x.message); } };
 }
 
+// ---------- ডেমো চেকআউট (লগইন ছাড়া) ----------
+async function demoPage() {
+  document.title = t('ডেমো চেকআউট', 'Demo checkout') + ' — ' + SITE;
+  const fallback = ['bkash', 'nagad', 'rocket', 'upay', 'ipay', 'binance', 'bybit'].map(k => { const d = walletDef(k); return { key: k, name: d.name, logo: d.logo, kind: d.kind }; });
+  let methods = fallback, amount = 250, merchant = '', selected = '';
+  const paint = () => {
+    page(`<main class="wrap"><div class="card"><div class="demo-banner">${ic('alert', 18)}<span><b>DEMO</b> — ${t('এটি একটি ডেমো চেকআউট। আসল টাকা পাঠানো হবে না।', 'This is a demo checkout. No real money will be sent.')}</span></div>
+<div class="hero" style="margin-top:16px"><span class="lbl">${ic('lock', 14)}${SITE} Secure Checkout · DEMO</span>${merchant ? `<div class="ref" style="font-size:15px;opacity:.95">${esc(merchant)}</div>` : ''}<div class="amount" id="demo-amt-view">৳ ${fmt(amount)}</div><div class="ref">Ref: DEMO</div></div>
+<h2>${ic('wallet', 18)}${t('ডেমো পেমেন্ট করে দেখুন', 'Try a demo payment')}</h2>
+<p class="muted">${t('পরিমাণ ও মাধ্যম বেছে "ডেমো পেমেন্ট করুন" চাপুন — পুরো প্রক্রিয়াটি অনুকরণ করা হবে, কোনো আসল টাকা কাটা বা পাঠানো হবে না।', 'Pick an amount and a method, then press "Pay (demo)" — the whole flow is simulated; no real money is charged or sent.')}</p>
+<form id="demo-form"><label class="lb">${t('পরিমাণ (৳)', 'Amount (৳)')}</label>${field('wallet', `name="amount" type="number" step="0.01" min="1" max="500000" value="${esc(amount)}" required`)}
+<label class="lb">${t('পেমেন্ট মাধ্যম', 'Payment method')}</label>
+<div class="demo-method"><span class="lg"><img id="demo-logo" src="${esc(methods[0] ? logoOf(methods[0]) : '')}" alt="" onerror="this.remove()"></span><select name="method" id="demo-method" class="wallet-type">${methods.map(m => `<option value="${esc(m.key)}" ${m.key === selected ? 'selected' : ''}>${esc(m.name)}${isCryptoMethod(m) ? ' (Crypto)' : ''}</option>`).join('')}</select></div>
+<div id="demo-err"></div>
+<button type="submit" class="green">${ic('check', 18)}${t('ডেমো পেমেন্ট করুন', 'Pay (demo)')}</button></form>
+<p class="muted center" style="margin-top:14px"><a href="index.html">${ic('back', 14)} ${t('হোমপেজে ফিরুন', 'Back to home')}</a> · <a href="#/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')}</a></p>${secure()}</div></main>`);
+    const sel = $('#demo-method'), amtIn = document.querySelector('#demo-form [name=amount]');
+    const syncLogo = () => { const m = methods.find(x => x.key === sel.value) || {}; const img = $('#demo-logo'); if (img) { img.style.display = ''; img.src = logoOf(m); } };
+    sel.onchange = () => { selected = sel.value; syncLogo(); }; if (selected) sel.value = selected; syncLogo();
+    amtIn.oninput = () => { const v = Number(amtIn.value); $('#demo-amt-view').textContent = '৳ ' + fmt(isFinite(v) && v > 0 ? v : 0); };
+    $('#demo-form').onsubmit = ev => {
+      ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); const amt = Number(f.amount);
+      if (!isFinite(amt) || amt < 1 || amt > 500000) { $('#demo-err').innerHTML = err(t('পরিমাণ ৳১ থেকে ৳৫,০০,০০০-এর মধ্যে হতে হবে', 'Amount must be between ৳1 and ৳500,000')); return; }
+      const m = methods.find(x => x.key === f.method) || { name: f.method };
+      page(`<main class="wrap"><div class="card"><div class="demo-banner">${ic('alert', 18)}<span><b>DEMO</b> — ${t('আসল টাকা পাঠানো হচ্ছে না।', 'No real money is being sent.')}</span></div>
+<div class="state"><div class="verify-ring">${ic('shield', 34)}</div><h2>${t('ডেমো পেমেন্ট প্রক্রিয়া চলছে', 'Processing demo payment')}</h2>
+<p class="muted">${esc(m.name)} · ৳ ${fmt(amt)} <span class="dots"><span></span><span></span><span></span></span></p></div>${secure()}</div></main>`);
+      timer = setTimeout(() => {
+        if (!/^#\/(demo|sandbox)/.test(location.hash)) return;
+        const ref = 'DEMO-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+        page(`<main class="wrap"><div class="card"><div class="demo-banner">${ic('alert', 18)}<span><b>DEMO</b> — ${t('এটি অনুকরণ মাত্র, আসল টাকা পাঠানো হয়নি।', 'This was a simulation only; no real money was sent.')}</span></div>
+<div class="state">${okIcon()}<h2>${t('ডেমো পেমেন্ট সফল', 'Demo payment successful')}</h2>
+<p class="muted">${esc(m.name)} · ৳ ${fmt(amt)}<br>Ref: ${esc(ref)}</p>
+<p class="muted">${t('আসল চেকআউটে গ্রাহক ঠিক এভাবেই পেমেন্ট করে নিশ্চিতকরণ দেখতে পাবেন।', 'On a real checkout, your customer pays and sees confirmation just like this.')}</p></div>
+<button type="button" class="ghost" id="demo-again">${ic('refresh', 18)}${t('আবার ডেমো দেখুন', 'Try the demo again')}</button>
+<a class="btn" href="#/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')} ${ic('arrow', 18)}</a>
+<p class="muted center" style="margin-top:14px"><a href="index.html">${ic('back', 14)} ${t('হোমপেজে ফিরুন', 'Back to home')}</a></p>${secure()}</div></main>`);
+        confetti();
+        $('#demo-again').onclick = () => demoPage();
+      }, 1500);
+    };
+  };
+  paint();
+  try {
+    const r = await api('/api/demo');
+    const list = Array.isArray(r) ? r : (r.methods || r.demoMethods || r.items || []);
+    const norm = (list || []).map(x => typeof x === 'string' ? { key: x, name: walletDef(x).name || x, logo: walletDef(x).logo, kind: walletDef(x).kind }
+      : { key: x.key || x.id, name: x.name || walletDef(x.key || x.id).name || x.key || x.id, logo: x.logo || walletDef(x.key || x.id).logo, kind: x.kind || walletDef(x.key || x.id).kind }).filter(x => x.key);
+    let changed = false;
+    if (norm.length) { methods = norm; changed = true; }
+    const rAmt = Number(r && (r.amount ?? r.defaultAmount)); if (isFinite(rAmt) && rAmt > 0) { amount = rAmt; changed = true; }
+    const rMerch = r && (r.merchant || r.businessName || r.merchantName); if (rMerch) { merchant = String(rMerch); changed = true; }
+    if (changed && /^#\/(demo|sandbox)/.test(location.hash) && $('#demo-form')) { const cur = document.querySelector('#demo-form [name=amount]'); if (cur && Number(cur.value) > 0) amount = Number(cur.value); const curSel = $('#demo-method'); if (curSel) selected = curSel.value; paint(); }
+  } catch (e) { /* fallback list already shown */ }
+}
+
 // ---------- রাউটার ----------
+function setTitle(bn, en) { document.title = t(bn, en) + ' — ' + SITE; }
 async function route() {
   stopTimer(); window.scrollTo(0, 0);
   const rootEl = $('#root'); if (rootEl && !rootEl.innerHTML) rootEl.innerHTML = '<main class="wrap"><div class="card center"><p class="muted">' + t('লোড হচ্ছে…', 'Loading…') + '</p></div></main>';
   const h = location.hash.replace(/^#\/?/, ''), s = h.split('/'), tok = localStorage.getItem('tok');
+  const TITLES = { overview: ['ড্যাশবোর্ড', 'Dashboard'], new: ['নতুন পেমেন্ট', 'New payment'], links: ['পেমেন্ট লিংক', 'Payment links'], design: ['ডিজাইন', 'Design'], device: ['SMS ডিভাইস', 'SMS device'], api: ['API', 'API'], invoices: ['ইনভয়েস', 'Invoices'], shop: ['পেমেন্ট পেজ', 'Payment page'], coupons: ['কুপন', 'Coupons'], refunds: ['রিফান্ড', 'Refunds'], customers: ['গ্রাহক', 'Customers'], team: ['টিম', 'Team'], reminders: ['রিমাইন্ডার', 'Reminders'], reports: ['রিপোর্ট', 'Reports'], stores: ['দোকান', 'Stores'], wallet: ['ওয়ালেট ব্যালেন্স', 'Wallet balance'], smsdata: ['SMS ডেটা', 'SMS data'], tickets: ['সাপোর্ট টিকিট', 'Support tickets'], settings: ['সেটিংস', 'Settings'], billing: ['বিলিং ও প্ল্যান', 'Billing & plan'], notifications: ['নোটিফিকেশন', 'Notifications'], account: ['অ্যাকাউন্ট ও নিরাপত্তা', 'Account & security'] };
+  if (s[0] === 'dashboard') { const x = TITLES[s[1] || 'overview'] || TITLES.overview; setTitle(x[0], x[1]); }
+  else if (s[0] === 'admin') setTitle('অ্যাডমিন', 'Admin');
+  else if (s[0] === 'c') setTitle('চেকআউট', 'Checkout');
+  else if (s[0] === 'invoice') setTitle('ইনভয়েস', 'Invoice');
+  else if (s[0] === 'demo' || s[0] === 'sandbox') setTitle('ডেমো চেকআউট', 'Demo checkout');
   try {
     if (!h) { location.hash = tok ? '#/dashboard' : '#/login'; return; }
     if (s[0] === 'login') return authPage('login'); if (s[0] === 'register') return authPage('register');
     if (s[0] === 'verify') return verifyPage(); if (s[0] === 'forgot') return forgotPage();
     if (s[0] === 'reset') { const q = new URLSearchParams(h.split('?')[1] || ''); return resetPage(s[1] || '', q.get('email') || ''); }
     if (s[0] === 'dashboard') { if (!tok) { location.hash = '#/login'; return; } return dashboard(s[1] || 'overview'); }
+    if (s[0] === 'demo' || s[0] === 'sandbox') return demoPage();
     if (s[0] === 'c' && s[1]) return checkout(s[1], s[2]);
     if (s[0] === 'invoice' && s[1]) return invoicePage(decodeURIComponent(s[1]));
     if (s[0] === 'shop' && s[1]) return shopPage(decodeURIComponent(s[1]));
