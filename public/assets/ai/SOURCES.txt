@@ -1,0 +1,5 @@
+AI logo sources (official brand marks via Simple Icons library, cdn.jsdelivr.net/npm/simple-icons, downloaded 2026-12-23)
+openai.svg: OpenAI knot mark (ChatGPT), white on black chip
+claude.svg: Claude mark (Anthropic), white on Claude clay #D97757 chip
+googlegemini.svg: Google Gemini spark mark, official blue-violet-pink gradient on white chip
+Used only to identify where the setup prompt can be pasted; links go to chatgpt.com / claude.ai / gemini.google.com

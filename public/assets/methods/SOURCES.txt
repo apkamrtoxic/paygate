@@ -1,0 +1,12 @@
+Method logo sources (official brand sites / reputable libraries, downloaded 2026-12-23)
+bKash/Nagad/Rocket/Upay/Tap/OK Wallet/Bangla QR: existing official brand PNGs kept
+CellFin: islamibankbd.com (official) | iPay: ipaybd.net (official)
+SureCash/TallyPay/NPSB/OxaPay/Bybit/Bangla QR/Basic/EBL/Jamuna: SeekLogo vector library
+mCash: yourenglishprep payment logo | myCash/TallyKhata: Google Play app icons
+Payeer: softurl payment-methods SVG | NOWPayments: nowpayments.io (official)
+Cryptomus: iconlogovector | CoinPayments: blog.coinpayments.net (official)
+UPI: Wikimedia Commons UPI vector | GRM: jkseva partners logo
+Banks: City Bank citybankplc.com, IFIC ificbank.com.bd (official); others SeekLogo/SSLCommerz campaign/bank logo libraries (AB, Agrani, Asia, Basic, BRAC, DBBL, EBL, Islami, Jamuna, Sonali)
+Binance + coins USDT/BTC/ETH/BNB/LTC/DOGE/XRP/SOL/TON/NEAR/ADA/DOT: Simple Icons (cdn.simpleicons.org)
+TRX: cryptwerk coin svg | AVAX: Kraken asset icon
+Generic Bank method: text fallback kept (no single official logo)
