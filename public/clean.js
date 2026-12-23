@@ -1,4 +1,4 @@
-/* Kryo Pay v16 clean URLs: /users/dashboard /users/login /admin/users /docs /pricing /p/<id>
+/* Kryo Pay v17 clean URLs: /users/dashboard /users/login /admin/users /docs /pricing /p/<id>
    No app.html, no hash, no .html visible. Internal modules read virtual hash via KP_LOC. */
 (function () {
   var MAP = { p: 'c', i: 'invoice', pay: 'pay', s: 'shop', sub: 'subscribe', r: 'receipt', sandbox: 'sandbox-pay' };
