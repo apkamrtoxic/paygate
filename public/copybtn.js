@@ -87,7 +87,7 @@ function enhance(root) {
   if (!root || !root.querySelectorAll) return;
   /* code / mono / number displays */
   root.querySelectorAll('code, .num, .mono, [data-copyable]').forEach(function (el) {
-    if (el.dataset.copyDone || el.closest('pre, .codebox, button, a')) return;
+    if (el.dataset.copyDone || el.closest('pre, .codebox, button, a, .v7-copyrow')) return; /* v7 rows carry their own visible copy button */
     var text = el.getAttribute('data-copyable') || el.textContent;
     if (!looksCopyable(text) || hasCopyNear(el)) { el.dataset.copyDone = '1'; return; }
     el.dataset.copyDone = '1';

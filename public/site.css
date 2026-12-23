@@ -98,3 +98,5 @@ body.dark p,body.dark .lead,body.dark .muted{color:#aab3c5}body.dark footer{back
 body.dark .btn.sec{background:rgba(255,255,255,.09);color:#f3f4f6;border-color:rgba(255,255,255,.16)}
 body.dark input,body.dark textarea{background:rgba(255,255,255,.07);color:#f3f4f6;border-color:rgba(255,255,255,.16)}
 @media(max-width:1020px){body.dark .nav nav{background:#14141c}}
+/* v8: brand logo tile has its dark ground from first paint (no blank flash) */
+.brand .logo-mark,.hero-brand img{background:#0d0d12}

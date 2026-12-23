@@ -227,3 +227,28 @@ body.dark .v7-offer .v7-offer-ic{color:#fbbf24}
 .v7-new-badge{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:99px;font-size:10.5px;font-weight:800;
   background:rgba(217,119,6,.2);color:#b45309;vertical-align:2px}
 body.dark .v7-new-badge{color:#fbbf24}
+
+/* v8 part B: telegram/v7 copy button always visible (glass/global button
+   rules could wash it out), demo banner, language toggle single-active. */
+.v7-wrap button.copybtn,.v7-copyrow button.copybtn,button.v7-copybtn{
+  display:inline-flex!important;align-items:center;gap:5px;flex:none;position:relative;z-index:1;
+  width:auto!important;min-width:34px;height:34px;margin:0!important;padding:0 10px!important;
+  opacity:1!important;visibility:visible!important;background:#ccfbf1!important;color:#0f766e!important;
+  border:1px solid rgba(13,148,136,.45)!important;border-radius:10px!important;box-shadow:none!important;
+  font-size:12.5px;font-weight:700;cursor:pointer}
+.v7-wrap button.copybtn:hover,button.v7-copybtn:hover{background:#0f766e!important;color:#fff!important;transform:none}
+.v7-wrap button.copybtn.copied,button.v7-copybtn.copied{background:#16a34a!important;color:#fff!important}
+.v7-wrap button.copybtn svg,button.v7-copybtn svg{display:block;flex:none;color:inherit;opacity:1}
+.v7-wrap button.copybtn span,button.v7-copybtn span{display:inline!important;color:inherit;white-space:nowrap;opacity:1}
+body.dark .v7-wrap button.copybtn,body.dark button.v7-copybtn{background:#134e4a!important;color:#5eead4!important;border-color:rgba(45,212,191,.5)!important}
+body.dark .v7-wrap button.copybtn:hover,body.dark button.v7-copybtn:hover{background:#0f766e!important;color:#fff!important}
+.v7-demo{border:1px solid rgba(217,119,6,.55)}
+.v7-demo-banner{display:flex;gap:9px;align-items:flex-start;margin:12px 0 4px;padding:13px 15px;
+  border-radius:16px;background:rgba(254,243,199,.72);border:1px solid rgba(217,119,6,.55);
+  color:#92400e;font-size:14px;line-height:1.55}
+.v7-demo-banner svg{flex:none;margin-top:2px}
+body.dark .v7-demo-banner{background:rgba(120,72,10,.42);color:#fde68a;border-color:rgba(251,191,36,.5)}
+/* language toggle: exactly one highlighted (admin gate showed both) */
+.topbar .lang button{background:transparent!important;color:inherit!important;box-shadow:none!important}
+.topbar .lang button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;color:#fff!important;
+  box-shadow:0 4px 10px -3px rgba(79,70,229,.5)!important}

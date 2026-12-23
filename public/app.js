@@ -2,7 +2,7 @@
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
 const VERSION = 'v7'; // Kryo Pay build version — প্রতি change-এ bump
-let LANG = localStorage.getItem('lang') || 'bn';
+let LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -14,6 +14,10 @@ window.logoFallback = img => { const sp = document.createElement('span'); sp.cla
 let SITE = 'Kryo Pay';
 let timer = null, pollN = 0;
 window.PGH = { t, esc, fmt, ic, asset, bn, langSwitch, get lang() { return LANG; } };
+/* Boot placeholder retired as soon as app.js runs: the app.html 4s
+   "taking longer" card must only appear if app.js never loaded, never
+   while a logged-in dashboard is simply waiting on /api/me. */
+const bootEl = document.getElementById('root-loading'); if (bootEl) bootEl.removeAttribute('id');
 
 async function api(path, o = {}) {
   const h = { 'Content-Type': 'application/json' };
@@ -52,7 +56,7 @@ function showSecretModal(title, secret, note) {
 function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
 
 // ---------- কাঠামো ----------
-function langSwitch() { return `<div class="lang" role="group" aria-label="Language">${ic('globe', 16)}<button type="button" class="${LANG === 'bn' ? 'on' : ''}" data-lang="bn" aria-pressed="${LANG === 'bn'}">বাংলা</button><button type="button" class="${LANG === 'en' ? 'on' : ''}" data-lang="en" aria-pressed="${LANG === 'en'}">English</button></div>`; }
+function langSwitch() { const on = 'background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 4px 10px -3px rgba(79,70,229,.5)', off = 'background:transparent;color:inherit;box-shadow:none'; const b = (code, label) => `<button type="button" class="${LANG === code ? 'on' : ''}" style="${LANG === code ? on : off}" data-lang="${code}" aria-pressed="${LANG === code}">${label}</button>`; return `<div class="lang" role="group" aria-label="Language">${ic('globe', 16)}${b('bn', 'বাংলা')}${b('en', 'English')}</div>`; }
 const USER_MENU = [
   ['overview', 'home', 'ড্যাশবোর্ড', 'Dashboard'], ['paymethods', 'wallet', 'পেমেন্ট মেথড', 'Payment methods'], ['new', 'plus', 'নতুন পেমেন্ট', 'New payment'],
   ['links', 'link', 'পেমেন্ট লিংক', 'Payment links'], ['design', 'palette', 'ডিজাইন', 'Design'],
@@ -259,6 +263,7 @@ function gallery(sel, next) {
 async function dashboard(section) {
   if (section === 'digital') { location.hash = '#/digital'; return; }
   section = USER_MENU.some(x => x[0] === section) ? section : 'overview';
+  if (!document.querySelector(`#root main[data-sec="${section}"] .sec`)) page(`<main class="wrap wide" data-sec="${section}"><div class="card center" style="text-align:center;padding:38px 22px"><p class="muted">${t('লোড হচ্ছে…', 'Loading…')}</p></div></main>`, { user: 1, menu: 'user', active: section });
   let d; try { d = await api('/api/me'); } catch (x) { if (x.status === 401) { localStorage.removeItem('tok'); location.hash = '#/login'; return; } throw x; }
   const base = API || location.origin;
   const BK = d.settings.bank || d.settings.bankWallet || {};
@@ -724,6 +729,7 @@ function statusView(p, M) {
 // ---------- অ্যাডমিন ----------
 const fileData = f => new Promise((res, rej) => { if (!f) return res(null); const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(f); });
 function adminLogin(e, needTotp, keepPass) {
+  document.title = t('অ্যাডমিন লগইন', 'Admin login') + ' — ' + SITE;
   page(`<main class="wrap"><div class="card"><div class="auth-ic">${ic('key', 26)}</div><h1>${t('অ্যাডমিন', 'Admin')}</h1><p class="muted">${t('চালিয়ে যেতে পাসওয়ার্ড দিন', 'Enter the password to continue')}</p>${e ? err(e) : ''}<form id="f">${field('lock', `name="password" type="password" placeholder="Admin password" autocomplete="current-password" required value="${esc(keepPass || '')}"`)}${needTotp ? field('key', `name="totp" placeholder="${t('2FA কোড', '2FA code')}" inputmode="numeric" maxlength="6" autocomplete="one-time-code" required`) : ''}<button type="submit">${t('প্রবেশ করুন', 'Enter')} ${ic('arrow', 18)}</button></form></div></main>`);
   $('#f').onsubmit = async ev => { ev.preventDefault(); const data = Object.fromEntries(new FormData(ev.target)); try { const r = await busy(ev.target.querySelector('button'), () => api('/api/admin/login', { body: data })); localStorage.setItem('atok', r.token); route(); } catch (x) { adminLogin(x.message, /2FA/.test(x.message || ''), /2FA/.test(x.message || '') ? data.password : ''); } };
 }
@@ -1877,6 +1883,41 @@ async function secAdminHealth(el) {
   $('#bk-now', el).onclick = async () => { const d = await api('/api/admin/backup-auto', { admin: true, method: 'POST', body: { force: true } }); toast(t('ব্যাকআপ হয়েছে: ', 'Backup done: ') + bn(d.counts.users) + ' users'); secAdminHealth(el); };
 }
 
+/* Sidebar tidy (module injectors live outside app.js): one "More tools",
+   no duplicate hrefs, every injected link is a real .menu-item with an
+   SVG icon (Insights/Growth arrived icon-less and unclassed, so they
+   escaped the organizer collapse and the mobile drawer = clutter). */
+function tidySidebar() {
+  const nav = document.querySelector('.menubar .menu-items'); if (!nav) return;
+  const ICONS_BY_ID = { insights: 'chart', 'admin-insights': 'chart', growth: 'trend', 'admin-growth': 'trend', features: 'layers', 'admin-features': 'layers', 'admin-digital': 'download', tools3: 'tools', diff: 'tools', sixth: 'tools', 'admin-sixth': 'wrench' };
+  const seen = {}, labels = {}; let changed = false;
+  [...nav.querySelectorAll('a[href]')].forEach(a => {
+    const href = (a.getAttribute('href') || '').replace(/^app\.html/, '');
+    if (!href || href === '#') return;
+    if (seen[href]) { a.remove(); changed = true; return; }
+    seen[href] = 1;
+    if (!a.classList.contains('menu-item')) { a.classList.add('menu-item'); changed = true; }
+    const id = href.replace(/^#\/(dashboard|admin)\/?/, '').replace(/^#\//, '').split(/[/?#]/)[0];
+    let label = (a.textContent || '').replace(/\s+/g, ' ').trim();
+    /* duplicate "More tools": #/diff keeps the name, #/tools3 gets its own */
+    if (id === 'tools3' && /^(More tools|আরো টুলস|আরও টুল)$/.test(label)) {
+      label = t('টুলস ৩', 'Tools 3');
+      a.innerHTML = ic('tools', 17) + '<span>' + label + '</span>'; changed = true;
+    } else if (labels[label] && label) {
+      /* same visible label, different page: keep first, drop the repeat */
+      a.remove(); changed = true; return;
+    }
+    if (label) labels[label] = 1;
+    if (!a.querySelector('svg')) {
+      a.innerHTML = ic(ICONS_BY_ID[id] || 'zap', 17) + '<span>' + esc(label) + '</span>'; changed = true;
+    } else if (!a.querySelector('span')) {
+      const svg = a.querySelector('svg').outerHTML;
+      a.innerHTML = svg + '<span>' + esc(label) + '</span>'; changed = true;
+    }
+  });
+  if (changed) nav.dataset.organized = ''; /* let menu-organize re-collapse */
+}
+setInterval(tidySidebar, 800);
 async function route() {
   stopTimer(); window.scrollTo(0, 0);
   const rootEl = $('#root'); if (rootEl && !rootEl.innerHTML) rootEl.innerHTML = '<main class="wrap"><div class="card center"><p class="muted">' + t('লোড হচ্ছে…', 'Loading…') + '</p></div></main>';

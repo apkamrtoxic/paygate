@@ -29,3 +29,9 @@ button.copybtn.copied{background:#16a34a!important;color:#fff!important}
 .field.has-copybtn button.copybtn{margin:0}
 td.has-copybtn-cell button.copybtn{height:30px;padding:0 8px!important}
 body.dark button.copybtn{background:#1e293b!important;color:#c7d2fe!important}
+
+/* v8 part B: never invisible — explicit display/opacity/margin reset
+   (global button margin-top + glass backgrounds washed some out). */
+button.copybtn{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;
+  opacity:1!important;visibility:visible!important;margin-top:0!important;position:relative;z-index:1}
+button.copybtn svg,button.copybtn span{opacity:1!important;visibility:visible!important;color:inherit}

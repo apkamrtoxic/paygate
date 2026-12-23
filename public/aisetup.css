@@ -19,7 +19,7 @@
   backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:.2s}
 .aisetup-chip:hover{background:rgba(255,255,255,.2);transform:translateY(-2px);text-decoration:none}
 .aisetup-logo{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff;overflow:hidden}
-.aisetup-logo img{width:23px;height:23px;display:block}
+.aisetup-logo img,.aisetup-logo svg{width:23px;height:23px;display:block;flex:none}
 .ai-chatgpt .aisetup-logo{background:#000}
 .ai-claude .aisetup-logo{background:#d97757}
 .ai-gemini .aisetup-logo{background:#fff}

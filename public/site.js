@@ -180,9 +180,12 @@ function applyMethods(methods, count) {
   var wall = doc.getElementById('methods-wall');
   var list = Array.isArray(methods) ? methods.filter(function (m) { return m && m.name; }) : [];
   var seen = {}; list = list.filter(function (m) { var k = String(m.key || m.name).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
+  /* Static wall lists 39 methods: never let a smaller enabled-method
+     count from the API drop the headline below 39+. */
+  var shown = Math.max(39, Number(count) || 0, list.length);
   var cnt = doc.getElementById('methods-count');
-  if (cnt && list.length) cnt.textContent = (count || list.length) + '+';
-  var cap = doc.querySelector('.capstat b[data-count]'); if (cap && (count || list.length)) { cap.dataset.count = count || list.length; cap.textContent = (count || list.length) + '+'; }
+  if (cnt) cnt.textContent = shown + '+';
+  var cap = doc.querySelector('.capstat b[data-count]'); if (cap) { cap.dataset.count = shown; cap.dataset.suffix = '+'; cap.textContent = shown + '+'; }
   if (!wall || !list.length) return;
   wall.innerHTML = '';
   list.forEach(function (m) {

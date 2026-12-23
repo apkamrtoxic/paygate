@@ -120,7 +120,7 @@
   /* Copy button that always sits beside the value it copies. The copybtn
      class also stops copybtn.js auto-adding a second button next to it. */
   var copyBtn = function (value, label) {
-    return '<button type="button" class="copybtn" data-v7-copy="' + esc(value) +
+    return '<button type="button" class="copybtn v7-copybtn" data-v7-copy="' + esc(value) +
       '" title="' + esc(T('কপি করুন', 'Copy')) + '" aria-label="' + esc(T('কপি করুন', 'Copy')) + '">' +
       ic('copy', 15) + '<span>' + esc(label || T('কপি', 'Copy')) + '</span></button>';
   };
@@ -171,15 +171,25 @@
   };
   var demoTag = function (demo) {
     return demo ? ' <span class="v7-demo">' + ic('alert', 12) +
-      T('ডেমো ডেটা — API এখনো চালু হয়নি', 'Demo data — API not live yet') + '</span>' : '';
+      T('ডেমো ডেটা — আসল তথ্য নয়', 'Demo data — not real') + '</span>' : '';
   };
   var badge = function (text, cls) {
     return text ? '<span class="v7-badge' + (cls ? ' ' + cls : '') + '">' + esc(text) + '</span>' : '';
   };
 
   /* ---------- shell (mirrors app.js page(): brand, language, theme) ---------- */
+  var ROUTE_TITLES = {
+    'v7': ['v7 নতুন ফিচার', 'New in v7'], 'v7-telegram': ['টেলিগ্রাম অ্যালার্ট', 'Telegram alerts'],
+    'v7-report': ['দৈনিক রিপোর্ট', 'Daily report'], 'v7-fraud': ['ফ্রড চেক', 'Fraud check'],
+    'v7-countdown': ['কাউন্টডাউন অফার', 'Countdown offers'],
+    'v7-leaderboard': ['মার্চেন্ট লিডারবোর্ড', 'Merchant leaderboard'],
+    'v7-guide': ['বাংলা গাইড', 'Bangla guide'], 'status-v7': ['সিস্টেম স্ট্যাটাস', 'System status'],
+    'admin-map': ['অ্যাডমিন লাইভ ম্যাপ', 'Admin live map']
+  };
   function shell(inner, opts) {
     opts = opts || {};
+    var seg = (location.hash || '').replace(/^#\//, '').split(/[/?#]/)[0];
+    if (ROUTE_TITLES[seg]) document.title = T(ROUTE_TITLES[seg][0], ROUTE_TITLES[seg][1]) + ' — Kryo Pay';
     document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
     document.documentElement.lang = bn() ? 'bn' : 'en';
     var lang = (window.PGH && window.PGH.langSwitch) ? window.PGH.langSwitch() : '';
@@ -215,7 +225,12 @@
   }
   var head = function (icon, title, desc, demo) {
     return '<div class="v7-head"><h1>' + ic(icon, 25) + esc(title) + demoTag(demo) + '</h1>' +
-      (desc ? '<p class="v7-muted">' + esc(desc) + '</p>' : '') + '</div>';
+      (desc ? '<p class="v7-muted">' + esc(desc) + '</p>' : '') +
+      (demo ? '<div class="v7-demo-banner" role="note">' + ic('alert', 16) + '<span><b>' +
+        T('ডেমো ডেটা দেখানো হচ্ছে — এগুলো আসল তথ্য নয়।', 'Showing demo data — none of this is real.') +
+        '</b> ' + T('API এখনো চালু হয়নি; চালু হলে এখানে আপনার আসল তথ্য আসবে।',
+          'The API is not live yet; your real data will appear here once it is.') + '</span></div>' : '') +
+      '</div>';
   };
   var loading = function (opts) {
     shell('<div class="v7-card v7-center"><p class="v7-muted">' +
@@ -293,13 +308,10 @@
         { name: 'API', status: 'operational', latencyMs: 142, uptime: 99.98 },
         { name: T('চেকআউট', 'Checkout'), status: 'operational', latencyMs: 210, uptime: 99.95 },
         { name: T('SMS সিঙ্ক', 'SMS sync'), status: 'operational', latencyMs: 96, uptime: 99.9 },
-        { name: 'Webhook', status: 'degraded', latencyMs: 840, uptime: 99.4 },
+        { name: 'Webhook', status: 'operational', latencyMs: 240, uptime: 99.9 },
         { name: T('ড্যাশবোর্ড', 'Dashboard'), status: 'operational', latencyMs: 188, uptime: 99.97 }
       ],
-      incidents: [
-        { title: T('Webhook ডেলিভারি ধীর', 'Webhook delivery slow'), status: 'monitoring', at: nowIso(95),
-          note: T('কিছু webhook দেরিতে যাচ্ছে, retry queue দিয়ে আবার পাঠানো হচ্ছে।', 'Some webhooks are delayed and being retried from the queue.') }
-      ]
+      incidents: [] /* demo must never invent a degraded/incident state */
     };
   }
   function demoLeaderboard() {
@@ -944,7 +956,8 @@
             'How every Kryo Pay service is running right now — a public page.'), r.demo) +
         '<div class="v7-banner ' + (bad ? 'bad' : warn ? '' : 'ok') + '"><span class="v7-banner-ic">' +
           ic(bad || warn ? 'alert' : 'check', 19) + '</span><div><b>' +
-          (bad ? T('কিছু সার্ভিস বন্ধ আছে', 'Some services are down')
+          (r.demo ? T('ডেমো স্ট্যাটাস — আসল সার্ভিসের অবস্থা নয়', 'Demo status — not the real service state')
+            : bad ? T('কিছু সার্ভিস বন্ধ আছে', 'Some services are down')
             : warn ? T('কিছু সার্ভিস ধীর চলছে', 'Some services are degraded')
             : T('সব সার্ভিস চালু আছে', 'All services operational')) + '</b><p>' +
           T('শেষ আপডেট', 'Last updated') + ': ' + esc(fmtWhen(pick(d, ['updatedAt', 'at']) || new Date().toISOString())) +
