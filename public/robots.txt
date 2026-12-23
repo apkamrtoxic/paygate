@@ -3,4 +3,7 @@ Allow: /
 Disallow: /admin
 Disallow: /users/
 Disallow: /api/
+Disallow: /p/
+Disallow: /i/
+Disallow: /r/
 Sitemap: https://kryopay.kesug.com/sitemap.xml

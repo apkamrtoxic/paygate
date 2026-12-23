@@ -291,10 +291,6 @@
       "destination": "/app.html"
     },
     {
-      "source": "/invoice",
-      "destination": "/app.html"
-    },
-    {
       "source": "/receipt",
       "destination": "/app.html"
     },

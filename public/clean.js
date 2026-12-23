@@ -1,9 +1,10 @@
-/* Kryo Pay v15 clean URLs: /users/dashboard /users/login /admin/users /docs /pricing /p/<id>
+/* Kryo Pay v16 clean URLs: /users/dashboard /users/login /admin/users /docs /pricing /p/<id>
    No app.html, no hash, no .html visible. Internal modules read virtual hash via KP_LOC. */
 (function () {
   var MAP = { p: 'c', i: 'invoice', pay: 'pay', s: 'shop', sub: 'subscribe', r: 'receipt', sandbox: 'sandbox-pay' };
   var REV = { c: 'p', invoice: 'i', shop: 's', subscribe: 'sub', receipt: 'r', 'sandbox-pay': 'sandbox' };
   var USER = ['dashboard','login','register','verify','forgot','reset','team','features','tools3','growth','digital','insights','sixth','premium','premium2','page-builder','queues','subscriptions','diff','import','commerce-suite','commerce-os','limit-intelligence','webhooks','api-keys','security','disputes','splits','escrow','accounting','pos','dunning','trust-settings','priority-support','routing','sdk','risk','failover','repeat','dynamic-qr','credit-score','biometric','offline-pos','inventory','ai-support','protection','stores-report','v7','v7-telegram','v7-report','v7-fraud','v7-countdown','v7-leaderboard','v7-guide','status-v7','v13','v14','v13-invoice','fee-calculator','setup-assistant','free-tools','design-studio','trust-center','tools'];
+  var STATIC = ['features','bkash-payment-gateway','nagad-payment-gateway','rocket-payment-gateway','upay-payment-gateway','bangla-qr','payment-link','invoice','woocommerce','payment-api','guides','pricing','docs','services','solutions','about','contact','faq','terms','privacy','refund'];
   var ADMIN_MOD = ['features','tools3','growth','digital','insights','sixth','map'];
   function toClean(route) {
     var v = String(route || '').replace(/^#/, '');
@@ -42,7 +43,7 @@
     }
     /* bare old clean routes -> /users/... */
     var seg = location.pathname.split('/').filter(Boolean);
-    if (seg.length && USER.indexOf(seg[0]) > -1) history.replaceState(null, '', toClean(location.pathname + location.search));
+    if (seg.length && STATIC.indexOf(seg[0]) === -1 && USER.indexOf(seg[0]) > -1) history.replaceState(null, '', toClean(location.pathname + location.search));
   })();
   var loc = {};
   Object.defineProperty(loc, 'hash', {
