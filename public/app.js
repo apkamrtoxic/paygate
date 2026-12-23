@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
-const VERSION = 'v12'; // Kryo Pay build version — প্রতি change-এ bump
+const VERSION = 'v13'; // Kryo Pay build version — প্রতি change-এ bump
 let LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -1143,6 +1143,7 @@ async function secTeam(el) {
   const r = await api('/api/team'); const members = listOf(r, 'members'), invites = listOf(r, 'invites');
   el.innerHTML = secHead('users', 'টিম', 'Team', 'টিম সদস্য যোগ করুন — আমন্ত্রণ লিংক পাঠালে তারা আপনার ড্যাশবোর্ডে ঢুকতে পারবে।', 'Add team members — send them the invite link to access your dashboard.') +
   `<form id="team-form" style="display:flex;gap:8px;flex-wrap:wrap"><div class="field" style="flex:1 1 240px;margin:0">${ic('mail', 17)}<input name="email" type="email" placeholder="${t('সদস্যের ইমেইল', 'Member email')}" required></div>
+  <select name="role" style="padding:12px;border-radius:12px"><option value="cashier">${t('ক্যাশিয়ার (শুধু লিংক)', 'Cashier (link only)')}</option><option value="manager">${t('ম্যানেজার', 'Manager')}</option><option value="view">${t('শুধু দেখা', 'View only')}</option></select>
   <button type="submit" class="small" style="padding:13px 20px">${ic('send', 16)}${t('আমন্ত্রণ পাঠান', 'Invite')}</button></form><div id="team-msg"></div>
   <h3 style="margin:20px 0 6px">${t('সদস্য', 'Members')}</h3>
   ${members.length ? `<div class="tw"><table><thead><tr><th>${t('সদস্য', 'Member')}</th><th>${t('ভূমিকা', 'Role')}</th><th>${t('অবস্থা', 'Status')}</th><th></th></tr></thead><tbody>
@@ -1152,7 +1153,7 @@ async function secTeam(el) {
   ${invites.map(v => { const link = v.code ? pubUrl('#/team/' + v.code) : ''; return `<tr><td>${esc(v.email || '—')}</td><td><code>${esc(v.code || '—')}</code></td>
   <td><div class="acts">${link ? `<button type="button" class="small ghost" data-copy="${esc(link)}">${ic('copy', 14)}${t('লিংক', 'Link')}</button>` : ''}<button type="button" class="small red" data-team-revoke="${esc(v.email || '')}">${t('বাতিল', 'Revoke')}</button></div></td></tr>`; }).join('')}</tbody></table></div>` : ''}`;
   $('#team-form').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
-    try { const x = await busy(ev.target.querySelector('button'), () => api('/api/team/invite', { body: { email: f.email.trim() } }));
+    try { const x = await busy(ev.target.querySelector('button'), () => api('/api/team/invite', { body: { email: f.email.trim(), role: f.role || 'cashier' } }));
       const link = x.code ? pubUrl('#/team/' + x.code) : '';
       $('#team-msg').innerHTML = `<div class="ok-msg" style="margin-top:12px">${ic('check', 18)}<span>${t('আমন্ত্রণ তৈরি হয়েছে। এই লিংকটি পাঠান:', 'Invite created. Send this link:')}</span></div>${link ? `<div class="keyrow"><code>${esc(link)}</code><button type="button" class="copy" data-copy="${esc(link)}">${ic('copy', 15)}${t('কপি', 'Copy')}</button><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(link)}">WhatsApp</a></div>` : ''}`;
     } catch (x) { toast(x.message); } };
