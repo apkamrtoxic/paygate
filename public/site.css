@@ -100,3 +100,7 @@ body.dark input,body.dark textarea{background:rgba(255,255,255,.07);color:#f3f4f
 @media(max-width:1020px){body.dark .nav nav{background:#14141c}}
 /* v8: brand logo tile has its dark ground from first paint (no blank flash) */
 .brand .logo-mark,.hero-brand img{background:#0d0d12}
+
+/* v10 */
+.wa-float{bottom:84px}@media(max-width:640px){.wa-float{bottom:76px}}
+body{padding-bottom:0}footer{padding-bottom:110px}

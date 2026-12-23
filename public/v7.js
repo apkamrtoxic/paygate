@@ -129,11 +129,7 @@
       '<code>' + esc(value) + '</code>' + copyBtn(value) + '</div>';
   };
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) {
-    return (/vercel\.app$/i.test(location.hostname)
-      ? 'https://kryopay.kesug.com/app.html'
-      : location.origin + location.pathname) + h;
-  };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -941,7 +937,7 @@
       var overall = String(pick(d, ['overall', 'status']) || '').toLowerCase();
       var bad = services.some(function (s) { return /down|outage|major/.test(String(s.status || '').toLowerCase()); }) ||
         /down|outage/.test(overall);
-      var warn = !bad && (services.some(function (s) { return /degraded|slow|partial|maintenance/.test(String(s.status || '').toLowerCase()); }) ||
+      var warn = !bad && (services.some(function (s) { return /degraded|slow|partial|maintenance|offline|unknown|down/.test(String(s.status || '').toLowerCase()); }) ||
         /degraded|partial|maintenance/.test(overall));
       var svcBadge = function (s) {
         var v = String(s || '').toLowerCase();
@@ -959,7 +955,7 @@
           (r.demo ? T('ডেমো স্ট্যাটাস — আসল সার্ভিসের অবস্থা নয়', 'Demo status — not the real service state')
             : bad ? T('কিছু সার্ভিস বন্ধ আছে', 'Some services are down')
             : warn ? T('কিছু সার্ভিস ধীর চলছে', 'Some services are degraded')
-            : T('সব সার্ভিস চালু আছে', 'All services operational')) + '</b><p>' +
+            : T('মূল সার্ভিস চালু আছে', 'Core services operational')) + '</b><p>' +
           T('শেষ আপডেট', 'Last updated') + ': ' + esc(fmtWhen(pick(d, ['updatedAt', 'at']) || new Date().toISOString())) +
           (pick(d, ['version']) ? ' · ' + T('সংস্করণ', 'Version') + ' ' + esc(d.version) : '') +
           '</p></div></div>' +
@@ -1265,7 +1261,7 @@
       var b = document.createElement('a');
       b.id = 'v7-nav-map'; b.href = '#/admin-map'; b.className = 'menu-item';
       b.innerHTML = ic('pin', 17) + '<span>' + T('লাইভ ম্যাপ', 'Live map') +
-        '<span class="v7-new-badge">v7</span></span>';
+        '</span>';
       nav.appendChild(b);
     }
   }

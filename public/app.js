@@ -930,8 +930,8 @@ ${(d.audit || []).map(x => `<tr data-arow="${esc((x.action + ' ' + (x.detail || 
 // ---------- নতুন সেকশন (ইউজার) ----------
 const listOf = (x, ...keys) => { if (Array.isArray(x)) return x; for (const k of keys.concat(['items'])) if (x && Array.isArray(x[k])) return x[k]; return []; };
 const dt = v => v ? esc(new Date(v).toLocaleString()) : '—';
-const pubUrl = h => (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + h;
-const pubLink = u => { const s = String(u || ''); const i = s.indexOf('#/'); return i > -1 ? pubUrl(s.slice(i)) : s; }; /* API checkoutUrl may carry vercel.app host: customer links always main URL */
+const pubUrl = h => { const base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; const m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){const map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} return base+'/app.html'+h; };
+const pubLink = u => { const s=String(u||''); const i=s.indexOf('#/'); if(i>-1) return pubUrl(s.slice(i)); const m=s.match(/\/(p|i|pay|s|sub|r)\/[^\s]+/); return m?('https://kryopay.kesug.com'+m[0]):s; }; /* API checkoutUrl may carry vercel.app host: customer links always main URL */
 const stBadge = s => { const m = { pending: ['clock', t('অপেক্ষায়', 'Pending'), 'amber'], approved: ['check', t('অনুমোদিত', 'Approved'), 'green'], rejected: ['x', t('প্রত্যাখ্যাত', 'Rejected'), 'red'], done: ['check', t('সম্পন্ন', 'Done'), 'green'], active: ['check', t('চালু', 'Active'), 'green'], paid: ['check', t('পরিশোধিত', 'Paid'), 'green'], unpaid: ['clock', t('বাকি', 'Unpaid'), 'amber'], partial: ['clock', t('আংশিক', 'Partial'), 'amber'], sent: ['check', t('পাঠানো হয়েছে', 'Sent'), 'green'], overdue: ['alert', t('মেয়াদ পেরিয়েছে', 'Overdue'), 'red'], open: ['clock', t('খোলা', 'Open'), 'amber'], replied: ['check', t('উত্তর দেওয়া হয়েছে', 'Replied'), 'green'], closed: ['x', t('বন্ধ', 'Closed'), 'red'] }[s]; return m ? `<span class="badge ${m[2]}">${ic(m[0], 13)}${m[1]}</span>` : badge(s || '—'); };
 function goCheckout(r) { const u = r && (r.checkoutUrl || r.url); if (u && u.includes('#/')) { location.hash = u.slice(u.indexOf('#')); return; } if (u && /^https?:/.test(u)) { location.href = u; return; } if (r && r.ref) location.hash = '#/c/' + r.ref; }
 const emptyMsg = m => `<p class="muted center" style="padding:18px 0 6px">${esc(m)}</p>`;
@@ -1934,6 +1934,7 @@ async function route() {
     if (s[0] === 'verify') return verifyPage(); if (s[0] === 'forgot') return forgotPage();
     if (s[0] === 'reset') { const q = new URLSearchParams(h.split('?')[1] || ''); return resetPage(s[1] || '', q.get('email') || ''); }
     if (s[0] === 'dashboard') { if (!tok) { location.hash = '#/login'; return; } return dashboard(s[1] || 'overview'); }
+    if (s[0] === 'docs') { location.href = 'docs.html'; return; }
     if (s[0] === 'demo') return demoPage();
     if (s[0] === 'c' && s[1]) return checkout(s[1], s[2]);
     if (s[0] === 'invoice' && s[1]) return invoicePage(decodeURIComponent(s[1]));

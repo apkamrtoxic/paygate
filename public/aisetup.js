@@ -44,7 +44,7 @@ function promptText() {
 '   Headers: Content-Type: application/json, X-API-Key: <my key>, Idempotency-Key: <unique per order, e.g. order-1042-attempt-1>',
 '   Body (JSON): { "amount": 1250, "note": "Order #1042", "callback_url": "https://my-site.example/webhook", "success_url": "https://my-site.example/thank-you", "cancel_url": "https://my-site.example/cart", "return_url": "https://my-site.example/thank-you", "customer_name": "...", "customer_email": "...", "metadata": { "order_id": "1042" } }',
 '   - amount is in BDT (taka), required. note/callback_url/success_url/cancel_url/return_url/customer_name/customer_email/metadata are optional; callback_url falls back to the webhook URL saved in my Kryo Pay dashboard.',
-'   - Response: { "ref": "...", "status": "created", "checkout_url": "' + B + '/app.html#/c/<ref>" }. Save ref + amount + my order id together in my database BEFORE redirecting, then redirect the customer to checkout_url. The checkout link expires in 15 minutes; if it expires, create a new payment.',
+'   - Response: { "ref": "...", "status": "created", "checkout_url": "' + B + '/p/<ref>" }. Save ref + amount + my order id together in my database BEFORE redirecting, then redirect the customer to checkout_url. The checkout link expires in 15 minutes; if it expires, create a new payment.',
 '   - Idempotency: retrying with the same Idempotency-Key returns the original payment instead of a duplicate. Use a different key for every order; never reuse a key for a different amount.',
 '',
 '2) Webhook (payment result): when the payment is final, Kryo Pay POSTs JSON to my callback_url:',

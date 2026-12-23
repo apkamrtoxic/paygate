@@ -79,11 +79,7 @@
   });
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) {
-    return (/vercel\.app$/i.test(location.hostname)
-      ? 'https://kryopay.kesug.com/app.html'
-      : location.origin + location.pathname) + h;
-  };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
   var safeColor = function (c) {
     c = String(c || '').trim();
     return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#0f766e';
@@ -534,6 +530,9 @@
         '<p class="b7-actions"><button type="button" class="b7-btn" id="b7-process">' + ic('zap', 16) + T('এখনই প্রসেস করুন', 'Process now') + '</button>' +
         '<button type="button" class="b7-btn ghost" id="b7-refresh">' + ic('refresh', 16) + T('রিফ্রেশ', 'Refresh') + '</button></p>' +
         '<p class="b7-err" id="b7-q-err" role="alert" hidden></p></section>' +
+        '<section class="b7-card"><h2>' + ic('clock', 18) + T('cron-job.org সেটআপ (ফ্রি, প্রতি ১০ মিনিট)', 'cron-job.org setup (free, every 10 minutes)') + '</h2>' +
+        '<p class="b7-muted">' + T('1) cron-job.org-এ ফ্রি অ্যাকাউন্ট খুলুন। 2) Create cronjob: Title Kryo Pay, URL https://paygate-phi.vercel.app/api/cron/process/<আপনার CRON_SECRET> , Schedule: Every 10 minutes, Request method: GET। 3) আগে Vercel-এ CRON_SECRET env বসান (শুধু ইংরেজি অক্ষর ও সংখ্যা ব্যবহার করুন), তারপর URL-এর শেষে সেটাই বসান — header লাগবে না। CRON_SECRET না বসালে URL হবে শুধু https://paygate-phi.vercel.app/api/cron/process । 4) Save করে Test run দিন — {ok:true} এলে ঠিক আছে।',
+          '1) Create a free cron-job.org account. 2) Create cronjob: Title Kryo Pay, URL https://paygate-phi.vercel.app/api/cron/process/<your CRON_SECRET> , Schedule: Every 10 minutes, Request method: GET. 3) First set the CRON_SECRET env in Vercel (letters and numbers only), then put that same value at the end of the URL — no header needed. If CRON_SECRET is not set, use plain https://paygate-phi.vercel.app/api/cron/process . 4) Save and Test run — {ok:true} means it works.') + '</p></section>' +
         '<div class="b7-grid b7-grid-2">' +
           statCard('send', T('Webhook কিউ', 'Webhook queue'), j.webhook) +
           statCard('mail', T('ইমেইল কিউ', 'Email queue'), j.email) +

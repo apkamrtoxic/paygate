@@ -56,6 +56,34 @@
     {
       "source": "/api/:path*",
       "destination": "/api/index?__path=:path*"
+    },
+    {
+      "source": "/p/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/i/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pay/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/s/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sub/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/r/:id*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sandbox/:id*",
+      "destination": "/app.html"
     }
   ]
 }
