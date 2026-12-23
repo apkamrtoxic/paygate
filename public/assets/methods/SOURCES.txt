@@ -1,5 +1,6 @@
 Method logo sources (official brand sites / reputable libraries, downloaded 2026-12-23)
-bKash/Nagad/Rocket/Upay/Tap/OK Wallet/Bangla QR: existing official brand PNGs kept
+bKash/Rocket/Upay/Tap/OK Wallet/Bangla QR: existing official brand PNGs kept
+Nagad: full official lockup (symbol + runner + নগদ wordmark), transparent PNG, via mail.takafast.com payment logo asset (official site blocked automated fetch)
 CellFin: islamibankbd.com (official) | iPay: ipaybd.net (official)
 SureCash/TallyPay/NPSB/OxaPay/Bybit/Bangla QR/Basic/EBL/Jamuna: SeekLogo vector library
 mCash: yourenglishprep payment logo | myCash/TallyKhata: Google Play app icons
