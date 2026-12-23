@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
-const VERSION = 'v7'; // Kryo Pay build version — প্রতি change-এ bump
+const VERSION = 'v11'; // Kryo Pay build version — প্রতি change-এ bump
 let LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -22,7 +22,7 @@ const bootEl = document.getElementById('root-loading'); if (bootEl) bootEl.remov
 async function api(path, o = {}) {
   const h = { 'Content-Type': 'application/json' };
   const tok = localStorage.getItem(o.admin ? 'atok' : 'tok'); if (tok) h.Authorization = 'Bearer ' + tok;
-  let r; try { r = await fetch(API + path, { method: o.body ? 'POST' : (o.method || 'GET'), headers: h, body: o.body ? JSON.stringify(o.body) : undefined }); }
+  let r; const doFetch=()=>fetch(API + path, { method: o.body ? 'POST' : (o.method || 'GET'), headers: h, body: o.body ? JSON.stringify(o.body) : undefined, signal: AbortSignal.timeout ? AbortSignal.timeout(12000) : undefined }); try { r = await doFetch(); } catch(e1){ if(!o.body){ await new Promise(res=>setTimeout(res,600)); r=await doFetch(); } else throw e1; } try{ if(false){} }
   catch (e) { throw Object.assign(new Error(t('সার্ভারে পৌঁছানো যায়নি। ইন্টারনেট, API ঠিকানা (config.js-এ PG_API) ও Vercel-এ ALLOWED_ORIGIN সেটিং দেখুন।', 'Could not reach the server. Check your internet, the API address (PG_API in config.js) and the ALLOWED_ORIGIN setting in Vercel.')), { status: 0 }); }
   let j = {}; try { j = await r.json(); } catch (e) { /* ignore */ }
   if (!r.ok) { const fallback = r.status === 404 ? t('সার্ভারে এই অপশনটি পাওয়া যায়নি (404)। সর্বশেষ প্যাকেজ deploy করা হয়েছে কিনা দেখুন।', 'This option was not found on the server (404). Make sure the latest package is deployed.') : r.status >= 500 ? t('সার্ভারে সমস্যা হয়েছে (' + r.status + ')। Vercel logs ও Environment Variables দেখুন।', 'Server error (' + r.status + '). Check Vercel logs and Environment Variables.') : t('অনুরোধটি সফল হয়নি (' + r.status + '), আবার চেষ্টা করুন', 'Request failed (' + r.status + '), please try again');

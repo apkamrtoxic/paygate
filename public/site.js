@@ -223,8 +223,8 @@ try { if (localStorage.getItem('theme') === 'dark') doc.body.classList.add('dark
 function signedInHeader() {
   var tok = ''; try { tok = localStorage.getItem('tok') || ''; } catch (e) {}
   if (!tok) return;
-  doc.querySelectorAll('.nav a[href="app.html#/login"]').forEach(function (a) { a.href = 'app.html#/dashboard'; a.innerHTML = bl('ড্যাশবোর্ড', 'Dashboard'); });
-  doc.querySelectorAll('.nav a[href="app.html#/register"]').forEach(function (a) {
+  doc.querySelectorAll('.nav a[href="app.html#/login"], footer a[href="app.html#/login"]').forEach(function (a) { a.href = 'app.html#/dashboard'; a.innerHTML = bl('ড্যাশবোর্ড', 'Dashboard'); });
+  doc.querySelectorAll('.nav a[href="app.html#/register"], footer a[href="app.html#/register"]').forEach(function (a) {
     a.href = '#'; a.innerHTML = bl('লগআউট', 'Log out');
     a.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('tok'); } catch (x) {} location.href = 'index.html'; });
   });

@@ -417,3 +417,6 @@ main[data-sec="wallet"] .sec-wallet,main[data-sec="smsdata"] .sec-smsdata,main[d
 
 /* v10 */
 .menu-item span{white-space:normal;overflow:visible;text-overflow:clip}.menu-items{max-width:100%}.brand img{object-fit:contain;background:#0d0d12}
+
+/* v11 demo/checkout header: no overlap */
+.mhead{flex-wrap:wrap}.mhead .lg{overflow:hidden}.mhead .lg img{width:auto!important;max-width:64px}.mhead>div:nth-child(2){min-width:140px}
