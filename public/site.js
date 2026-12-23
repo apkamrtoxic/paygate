@@ -57,10 +57,24 @@ function reveal() { doc.documentElement.classList.add('js-rv'); setTimeout(funct
   var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .01, rootMargin: '0px 0px 60px 0px' });
   els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e); });
 }
+doc.addEventListener('keydown', function (e) { if (e.key === 'Escape') { var sm = doc.getElementById('site-menu'); if (sm) sm.hidden = true; var n = doc.querySelector('.nav nav'); if (n) n.classList.remove('open'); } });
 doc.addEventListener('click', function (e) {
   var l = e.target.closest('[data-setlang]'); if (l) { setLang(l.dataset.setlang); e.preventDefault(); }
-  var bg = e.target.closest('.burger'); if (bg) { var n = doc.querySelector('.nav nav'); var open = n.classList.toggle('open'); bg.setAttribute('aria-expanded', open ? 'true' : 'false'); }
-  if (e.target.closest('.nav nav a')) doc.querySelector('.nav nav').classList.remove('open');
+  var bg = e.target.closest('.burger');
+  if (bg) {
+    if (window.innerWidth > 1020) { /* desktop: hamburger opens site menu panel (language inside) */
+      var sm = doc.getElementById('site-menu');
+      if (sm) { sm.hidden = !sm.hidden; bg.setAttribute('aria-expanded', sm.hidden ? 'false' : 'true'); }
+    } else { /* mobile: hamburger opens nav menu (language options at its bottom) */
+      var n = doc.querySelector('.nav nav'); var open = n.classList.toggle('open');
+      bg.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+  } else if (!e.target.closest('.site-menu')) {
+    var sm2 = doc.getElementById('site-menu'); if (sm2) sm2.hidden = true;
+    var bg2 = doc.querySelector('.burger'); if (bg2) bg2.setAttribute('aria-expanded', 'false');
+  }
+  var na = e.target.closest('.nav nav a');
+  if (na && !na.hasAttribute('data-setlang')) doc.querySelector('.nav nav').classList.remove('open');
 });
 function addDocsLink() {
   var nav = doc.querySelector('.nav nav');

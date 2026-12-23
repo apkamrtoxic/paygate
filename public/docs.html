@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#0d0d12">
 <script>try{document.documentElement.lang=localStorage.getItem('lang')||'bn'}catch(e){}</script>
 <link rel="canonical" href="https://kryopay.kesug.com/docs.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/brand/logo-mark.svg"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png">
-<link rel="stylesheet" href="copybtn.css"><link rel="stylesheet" href="aisetup.css?v=v11">
+<link rel="stylesheet" href="copybtn.css"><link rel="stylesheet" href="aisetup.css?v=v12">
 <style>
 :root{--p:#4f46e5;--p2:#7c3aed;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--ok:#16a34a;--bg:#f8fafc;--code:#0f172a}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:'Inter','Hind Siliguri',system-ui,-apple-system,'Noto Sans Bengali',sans-serif;color:var(--ink);background:#fff;line-height:1.7;-webkit-font-smoothing:antialiased}
@@ -101,14 +101,14 @@ footer a{color:#cbd5e1}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 html,body{overflow-x:hidden}img,table,pre{max-width:100%}pre{overflow-x:auto}</style><style>body.dark{background:#0d0d12;color:#e5e7eb}body.dark section.doc,body.dark .card{background:rgba(255,255,255,.05);color:#e5e7eb}body.dark p,body.dark li{color:#c3cad9}body.dark code{background:rgba(255,255,255,.1);color:#5eead4}body.dark #side{background:rgba(13,13,18,.92)}body.dark #sidenav a{color:#cbd5e1}</style><link rel="stylesheet" href="glass.css?v=bugfix2">
-</head>
+<style>/* v12 language in docs menu, header clean */.side .menu-lang{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:0 0 12px;border:1px solid var(--line,#e2e8f0);border-radius:14px}.menu-lang-label{font-weight:700;font-size:14px;color:var(--mut,#64748b)}body.dark .side .menu-lang{border-color:rgba(255,255,255,.14)}body.dark .side .lang{background:rgba(255,255,255,.09)}body.dark .side .lang a{color:#cbd5e1}body.dark .side .lang a.on{background:#fff;color:#111827}</style></head>
 <body>
 <header class="top"><div class="in">
 <button class="burger" id="burger" aria-label="Menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
 <a class="brand" href="index.html"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38" fetchpriority="high" decoding="async" onerror="this.onerror=null;this.src='assets/brand/logo-mark.png'">Kryo Pay</a>
 <span class="ttl"><span data-l="bn">ডকুমেন্টেশন ও সেটআপ গাইড</span><span data-l="en">Documentation &amp; setup guide</span></span>
 <span class="sp"></span>
-<div class="lang"><a href="#" data-setlang="bn">বাংলা</a><a href="#" data-setlang="en">English</a></div>
+
 <a class="btn sec" href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
 <a class="btn pri" href="app.html#/register"><span data-l="bn">রেজিস্টার</span><span data-l="en">Register</span></a>
 </div></header>
@@ -116,7 +116,7 @@ html,body{overflow-x:hidden}img,table,pre{max-width:100%}pre{overflow-x:auto}</s
 <div class="layout">
 <aside class="side" id="side">
 <h5><span data-l="bn">সূচিপত্র</span><span data-l="en">Contents</span></h5>
-<nav id="sidenav">
+<div class="menu-lang"><span class="menu-lang-label"><span data-l="bn">ভাষা</span><span data-l="en">Language</span></span><div class="lang" role="group" aria-label="Language"><a href="#" data-setlang="bn">বাংলা</a><a href="#" data-setlang="en">English</a></div></div><nav id="sidenav">
 <a href="#start"><span class="num">1</span><span data-l="bn">শুরু করুন</span><span data-l="en">Getting started</span></a>
 <a href="#wallets"><span class="num">2</span><span data-l="bn">ওয়ালেট নম্বর ও ধরন</span><span data-l="en">Wallet numbers &amp; types</span></a>
 <a href="#methods"><span class="num">3</span><span data-l="bn">পেমেন্ট মাধ্যমসমূহ</span><span data-l="en">Payment methods</span></a>
@@ -137,7 +137,7 @@ html,body{overflow-x:hidden}img,table,pre{max-width:100%}pre{overflow-x:auto}</s
 <a href="#premium2"><span class="num">18</span><span data-l="bn">Premium 2 ফিচারসমূহ</span><span data-l="en">Premium 2 Features</span></a>
 <a href="#diff"><span class="num">19</span><span data-l="bn">আরও টুলস</span><span data-l="en">More Tools</span></a>
 <a href="#subs"><span class="num">20</span><span data-l="bn">Subscription সিস্টেম</span><span data-l="en">Subscription System</span></a>
-<a href="#changelog"><span class="num">v11</span><span data-l="bn">চেঞ্জলগ</span><span data-l="en">Changelog</span></a>
+<a href="#changelog"><span class="num">v12</span><span data-l="bn">চেঞ্জলগ</span><span data-l="en">Changelog</span></a>
 </nav>
 <div class="help"><b><span data-l="bn">আটকে গেছেন?</span><span data-l="en">Stuck somewhere?</span></b>
 <p><span data-l="bn">সেটআপে সমস্যা হলে আমাদের জানান, আমরা সাহায্য করব।</span><span data-l="en">Tell us if setup gets tricky — we will help.</span></p>
@@ -596,11 +596,11 @@ function decryptWebhook($body, $secret) {
   -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" \
   -d '{"planId":"PLAN_ID","customerEmail":"user@example.com","customerPhone":"01XXXXXXXXX"}'</pre></div>
 </section>
-<section class="doc" id="changelog"><h2><span data-l="bn">চেঞ্জলগ</span><span data-l="en">Changelog</span></h2><p><b>Kryo Pay v11</b> — clean customer URLs /p/&lt;id&gt;, /i/&lt;id&gt;, /pay/&lt;slug&gt;, /s/&lt;slug&gt;, /sub/&lt;id&gt; (old hash links still work), cache/menu/docs/status fixes.</p><p><b>Kryo Pay v9</b> — checkout shows only enabled methods with merchant number/details set (ON but empty is hidden).</p><p><b>Kryo Pay v8</b> — documentation sections renumbered (16-20) with a complete contents list, AI setup logos fixed, homepage method count kept consistent at 39+, logo preload/fallback, demo heading wrap fix, terms footer version.</p><p><b>Kryo Pay v7</b> — SMS sync fix (offline retry queue, pairing warning, heartbeat, test SMS, app v3.4), Telegram approve buttons, daily sales report, fake-payment check, Bangla voice checkout, invoice WhatsApp link, leaderboard+reward points, countdown offer links, admin live map, nicer status page, Bangla onboarding guide.</p><p><b>Kryo Pay v6</b> — clean cron URL: cron-job.org can call /api/cron/process/&lt;CRON_SECRET&gt; directly (no header needed); wrong secret is rejected.</p><p><b>Kryo Pay v5</b> — Vercel Hobby deploy fix: removed sub-daily Vercel Cron from vercel.json (Hobby allows only daily crons); queues run lazily + Process now, optional free external cron documented.</p><p><b>Kryo Pay v4</b> — APK v3.3 compatibility fix: proper minSdk 26 / targetSdk 34 and screen support in the app manifest (fixes "app isn't compatible with your phone" on Samsung/Android 14).</p><p><b>Kryo Pay v3</b> — realtime sync: app (5s) and web dashboard (7s) auto-refresh activity, SMS status and payments; server-side activity log shared by web + app (paused/resumed/matched/not-matched); last-synced indicator.</p><p><b>Kryo Pay v2</b> — APK download now uses a versioned filename (kryopay-app-v3.4.apk) so repeat downloads keep the .apk extension, with install rename help.</p><p><b>Kryo Pay v1</b> — SMS matching status lifecycle (waiting / matched / not-matched with reason), single-candidate auto-match, app auto-sync polling, paused-forwarding warnings, version label.</p></section>
+<section class="doc" id="changelog"><h2><span data-l="bn">চেঞ্জলগ</span><span data-l="en">Changelog</span></h2><p><b>Kryo Pay v12</b> — clean header: the বাংলা / English language switch moved out of the header into the site menu (desktop menu panel, mobile menu and docs menu); choice still saved on the device.</p><p><b>Kryo Pay v11</b> — clean customer URLs /p/&lt;id&gt;, /i/&lt;id&gt;, /pay/&lt;slug&gt;, /s/&lt;slug&gt;, /sub/&lt;id&gt; (old hash links still work), cache/menu/docs/status fixes.</p><p><b>Kryo Pay v9</b> — checkout shows only enabled methods with merchant number/details set (ON but empty is hidden).</p><p><b>Kryo Pay v8</b> — documentation sections renumbered (16-20) with a complete contents list, AI setup logos fixed, homepage method count kept consistent at 39+, logo preload/fallback, demo heading wrap fix, terms footer version.</p><p><b>Kryo Pay v7</b> — SMS sync fix (offline retry queue, pairing warning, heartbeat, test SMS, app v3.4), Telegram approve buttons, daily sales report, fake-payment check, Bangla voice checkout, invoice WhatsApp link, leaderboard+reward points, countdown offer links, admin live map, nicer status page, Bangla onboarding guide.</p><p><b>Kryo Pay v6</b> — clean cron URL: cron-job.org can call /api/cron/process/&lt;CRON_SECRET&gt; directly (no header needed); wrong secret is rejected.</p><p><b>Kryo Pay v5</b> — Vercel Hobby deploy fix: removed sub-daily Vercel Cron from vercel.json (Hobby allows only daily crons); queues run lazily + Process now, optional free external cron documented.</p><p><b>Kryo Pay v4</b> — APK v3.3 compatibility fix: proper minSdk 26 / targetSdk 34 and screen support in the app manifest (fixes "app isn't compatible with your phone" on Samsung/Android 14).</p><p><b>Kryo Pay v3</b> — realtime sync: app (5s) and web dashboard (7s) auto-refresh activity, SMS status and payments; server-side activity log shared by web + app (paused/resumed/matched/not-matched); last-synced indicator.</p><p><b>Kryo Pay v2</b> — APK download now uses a versioned filename (kryopay-app-v3.4.apk) so repeat downloads keep the .apk extension, with install rename help.</p><p><b>Kryo Pay v1</b> — SMS matching status lifecycle (waiting / matched / not-matched with reason), single-candidate auto-match, app auto-sync polling, paused-forwarding warnings, version label.</p></section>
 </main>
 </div>
 <footer><div class="in">
-<span>© <span id="yr"></span> Kryo Pay · Made by Kryo · Kryo Pay v11</span>
+<span>© <span id="yr"></span> Kryo Pay · Made by Kryo · Kryo Pay v12</span>
 <a href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
 <a href="pricing.html"><span data-l="bn">মূল্য</span><span data-l="en">Pricing</span></a>
 <a href="faq.html"><span data-l="bn">প্রশ্নোত্তর</span><span data-l="en">FAQ</span></a>
@@ -675,5 +675,5 @@ if('IntersectionObserver' in window){
 }
 })();
 </script>
-<script src="copybtn.js?v=bugfix2"></script><script src="aisetup.js?v=v11"></script>
+<script src="copybtn.js?v=bugfix2"></script><script src="aisetup.js?v=v12"></script>
 </body></html>

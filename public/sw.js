@@ -1,5 +1,5 @@
 /* Kryo Pay PWA service worker — network-first, ok same-origin static only. API/downloads never cached. */
-const CACHE = 'kryopay-v11';
+const CACHE = 'kryopay-v12';
 const SHELL = ['style.css', 'designs.css', 'glass.css', 'features.css', 'growth.css',
   'features3.css', 'digital5.css', 'features4.css', 'themes10.css', 'invoicetpl.css', 'copybtn.css',
   'aisetup.css', 'mobilemenu.css', 'sixth6.css', 'designnav.css', 'sidebar.css', 'liquid.css',

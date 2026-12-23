@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
-const VERSION = 'v11'; // Kryo Pay build version — প্রতি change-এ bump
+const VERSION = 'v12'; // Kryo Pay build version — প্রতি change-এ bump
 let LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -13,7 +13,7 @@ const asset = p => !p ? '' : (p.startsWith('/api/') ? API + p : p);
 window.logoFallback = img => { const sp = document.createElement('span'); sp.className = 'lg-fallback'; sp.textContent = img.alt || 'Bank Transfer'; img.replaceWith(sp); };
 let SITE = 'Kryo Pay';
 let timer = null, pollN = 0;
-window.PGH = { t, esc, fmt, ic, asset, bn, langSwitch, get lang() { return LANG; } };
+window.PGH = { t, esc, fmt, ic, asset, bn, langSwitch, langOptions, get lang() { return LANG; } };
 /* Boot placeholder retired as soon as app.js runs: the app.html 4s
    "taking longer" card must only appear if app.js never loaded, never
    while a logged-in dashboard is simply waiting on /api/me. */
@@ -56,7 +56,11 @@ function showSecretModal(title, secret, note) {
 function stopTimer() { if (timer) { clearTimeout(timer); timer = null; } }
 
 // ---------- কাঠামো ----------
-function langSwitch() { const on = 'background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 4px 10px -3px rgba(79,70,229,.5)', off = 'background:transparent;color:inherit;box-shadow:none'; const b = (code, label) => `<button type="button" class="${LANG === code ? 'on' : ''}" style="${LANG === code ? on : off}" data-lang="${code}" aria-pressed="${LANG === code}">${label}</button>`; return `<div class="lang" role="group" aria-label="Language">${ic('globe', 16)}${b('bn', 'বাংলা')}${b('en', 'English')}</div>`; }
+function langOptions() { const on = 'background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;box-shadow:0 4px 10px -3px rgba(79,70,229,.5)', off = 'background:transparent;color:inherit;box-shadow:none'; const b = (code, label) => `<button type="button" class="${LANG === code ? 'on' : ''}" style="${LANG === code ? on : off}" data-lang="${code}" aria-pressed="${LANG === code}">${label}</button>`; return `<div class="lang" role="group" aria-label="Language">${b('bn', 'বাংলা')}${b('en', 'English')}</div>`; }
+/* v12 clean header: no language pill in the header. Pages without a site
+   menu get a hamburger whose panel holds বাংলা / English; dashboard/admin
+   pages put the options inside the menu (menuBar) instead. */
+function langSwitch() { return `<div class="lang-menu"><button type="button" class="lang-menu-btn" data-lang-menu aria-haspopup="true" aria-expanded="false" aria-label="${t('মেনু', 'Menu')}">${ic('menu', 20)}</button><div class="lang-menu-panel" hidden><span class="menu-lang-label">${ic('globe', 16)}${t('ভাষা', 'Language')}</span>${langOptions()}</div></div>`; }
 const USER_MENU = [
   ['overview', 'home', 'ড্যাশবোর্ড', 'Dashboard'], ['paymethods', 'wallet', 'পেমেন্ট মেথড', 'Payment methods'], ['new', 'plus', 'নতুন পেমেন্ট', 'New payment'],
   ['links', 'link', 'পেমেন্ট লিংক', 'Payment links'], ['design', 'palette', 'ডিজাইন', 'Design'],
@@ -154,7 +158,7 @@ const dlCsv = async (path, name) => { const tok = localStorage.getItem(path.incl
 function menuBar(kind, active) {
   const items = kind === 'admin' ? ADMIN_MENU : USER_MENU;
   const href = id => kind === 'admin' ? (id === 'p' ? '#/admin' : '#/admin/' + id) : (id === 'docs' ? 'docs.html' : id === 'digital' ? '#/digital' : id === 'overview' ? '#/dashboard' : '#/dashboard/' + id);
-  return `<nav class="menubar" id="menubar"><button type="button" class="menu-btn" id="menu-btn" aria-label="${t('মেনু', 'Menu')}">${ic('menu', 20)}<span>${t('মেনু', 'Menu')}</span></button><div class="menu-items">${items.map(x => `<a class="menu-item${x[0] === active ? ' on' : ''}" href="${href(x[0])}">${ic(x[1], 17)}<span>${t(x[2], x[3])}</span></a>`).join('')}</div></nav>`;
+  return `<nav class="menubar" id="menubar"><button type="button" class="menu-btn" id="menu-btn" aria-label="${t('মেনু', 'Menu')}">${ic('menu', 20)}<span>${t('মেনু', 'Menu')}</span></button><div class="menu-items">${items.map(x => `<a class="menu-item${x[0] === active ? ' on' : ''}" href="${href(x[0])}">${ic(x[1], 17)}<span>${t(x[2], x[3])}</span></a>`).join('')}<div class="menu-lang"><span class="menu-lang-label">${ic('globe', 16)}${t('ভাষা', 'Language')}</span>${langOptions()}</div></div></nav>`;
 }
 function page(inner, o = {}) {
   /* Stale async render guard: a slow dashboard/admin response must never
@@ -173,7 +177,7 @@ function page(inner, o = {}) {
   const menu = o.menu ? menuBar(o.menu, o.active || '') : '';
   document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
   const brandHref = o.menu === 'admin' ? '#/admin' : o.menu ? '#/dashboard' : 'index.html';
-  $('#root').innerHTML = `<header class="topbar${o.menu ? ' wide' : ''}"><a class="brand" href="${brandHref}" aria-label="${SITE}"><img class="logo-mark" src="assets/brand/logo-mark.png" alt="${SITE}" width="38" height="38"><span class="brand-name">${SITE}</span></a><div class="tr">${langSwitch()}<button type="button" class="theme-btn" data-theme-toggle aria-label="${t('ডার্ক মোড', 'Dark mode')}">${ic(localStorage.getItem('theme') === 'dark' ? 'sun' : 'moon', 17)}</button>${out}</div></header>${menu}${inner}`;
+  $('#root').innerHTML = `<header class="topbar${o.menu ? ' wide' : ''}"><a class="brand" href="${brandHref}" aria-label="${SITE}"><img class="logo-mark" src="assets/brand/logo-mark.png" alt="${SITE}" width="38" height="38"><span class="brand-name">${SITE}</span></a><div class="tr">${o.menu ? '' : langSwitch()}<button type="button" class="theme-btn" data-theme-toggle aria-label="${t('ডার্ক মোড', 'Dark mode')}">${ic(localStorage.getItem('theme') === 'dark' ? 'sun' : 'moon', 17)}</button>${out}</div></header>${menu}${inner}`;
   const mb = $('#menu-btn'); if (mb) mb.onclick = () => $('#menubar').classList.toggle('open');
   document.documentElement.lang = LANG;
 }
@@ -1955,6 +1959,12 @@ async function route() {
   } catch (x) { page(`<main class="wrap"><div class="card">${err(x.message)}</div></main>`); }
 }
 document.addEventListener('click', e => {
+  const lm = e.target.closest('[data-lang-menu]');
+  if (lm) { const p = lm.parentElement.querySelector('.lang-menu-panel'); const show = p.hidden;
+    document.querySelectorAll('.lang-menu-panel').forEach(x => { x.hidden = true; });
+    document.querySelectorAll('[data-lang-menu]').forEach(x => x.setAttribute('aria-expanded', 'false'));
+    p.hidden = !show; lm.setAttribute('aria-expanded', show ? 'true' : 'false'); return; }
+  if (!e.target.closest('.lang-menu')) document.querySelectorAll('.lang-menu-panel').forEach(x => { x.hidden = true; });
   const th = e.target.closest('[data-theme-toggle]'); if (th) { const dark = localStorage.getItem('theme') !== 'dark'; localStorage.setItem('theme', dark ? 'dark' : 'light'); document.body.classList.toggle('dark', dark); th.innerHTML = ic(dark ? 'sun' : 'moon', 17); return; }
   const l = e.target.closest('[data-lang]'); if (l) { LANG = l.dataset.lang; localStorage.setItem('lang', LANG); route(); return; }
   const cm = e.target.closest('[data-copy-masked]'); if (cm) { toast(t('Key নিরাপত্তার জন্য লুকানো — নতুন key তৈরি করলে একবার দেখাবে, তখন পাশের কপি বোতামে কপি করুন', 'Key is masked for safety — regenerate to see a new key once, then copy it with the copy button')); return; }

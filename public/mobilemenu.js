@@ -127,7 +127,11 @@
       html += groupHtml(g[0], t(g[1], g[2]), grouped[g[0]]);
     });
     if (rest.length) html += groupHtml('rest', t('আরো ফিচার', 'More features'), rest);
-    html += '<div class="mm-empty" hidden>' + t('কিছু পাওয়া যায়নি', 'Nothing found') + '</div></div><div class="mm-foot">Made by Kryo · Designed by Axivora Labs</div></div>';
+    html += '<div class="mm-empty" hidden>' + t('কিছু পাওয়া যায়নি', 'Nothing found') + '</div></div>' +
+      '<div class="mm-lang"><span>' + t('ভাষা', 'Language') + '</span><div class="lang" role="group" aria-label="Language">' +
+      '<button type="button" data-lang="bn" aria-pressed="' + (lang() === 'bn') + '"' + (lang() === 'bn' ? ' class="on"' : '') + '>বাংলা</button>' +
+      '<button type="button" data-lang="en" aria-pressed="' + (lang() === 'en') + '"' + (lang() === 'en' ? ' class="on"' : '') + '>English</button>' +
+      '</div></div><div class="mm-foot">Made by Kryo · Designed by Axivora Labs</div></div>';
     function itemHtml(x) {
       return '<a class="mm-item' + (x.on ? ' on' : '') + '" href="' + esc(x.href) + '" data-label="' + esc(x.label.toLowerCase()) + '"' +
         (x.on ? ' aria-current="page"' : '') + '>' + x.svg + '<span>' + esc(x.label) + '</span></a>';

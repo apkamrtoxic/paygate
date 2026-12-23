@@ -126,3 +126,15 @@
   body[data-dash] button.mm-burger{background:rgba(255,255,255,.4)!important;color:#1f2937!important;box-shadow:0 10px 24px -12px rgba(30,27,90,.45),inset 0 1px 0 rgba(255,255,255,.85)!important}
   body.dark[data-dash] button.mm-burger{background:rgba(255,255,255,.08)!important;color:#f3f4f6!important}
 }
+
+/* v12 language options inside mobile drawer menu */
+@media(max-width:820px){
+  .mm-lang{display:flex;align-items:center;justify-content:space-between;gap:14px;flex:none;
+    padding:12px 4px 4px;border-top:1px solid rgba(120,130,170,.2);margin-top:6px}
+  .mm-lang>span{font-weight:700;font-size:14px;color:#4c5570}
+  .mm-lang .lang{display:inline-flex;gap:2px;background:rgba(100,116,139,.14);border-radius:99px;padding:3px;box-shadow:none}
+  .mm-lang .lang button{width:auto;margin:0;padding:7px 16px;border:0;border-radius:99px;background:transparent;
+    box-shadow:none;color:inherit;font:600 13.5px inherit;cursor:pointer}
+  .mm-lang .lang button.on{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff}
+  body.dark .mm-lang>span{color:#aab3cc}
+}
