@@ -8,7 +8,7 @@ const CATS=[
  {id:'confirm',sel:'#dz',icon:'<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#0d9488" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5"/></svg>',bn:'কনফার্মেশন পেজ',en:'Confirmation page',dbn:'পেমেন্ট সফল হলে গ্রাহক যা দেখবে',den:'What customers see after a successful payment'}
 ];
 let cur=null, busy=false;
-function onDesign(){return /#\/dashboard\/design/.test(location.hash||'');}
+function onDesign(){return /#\/dashboard\/design/.test(KP_LOC.hash||'');}
 function apply(){
  if(busy||!onDesign())return;
  const cards=CATS.map(c=>document.querySelector(c.sel)).filter(Boolean);

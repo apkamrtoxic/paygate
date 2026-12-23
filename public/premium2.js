@@ -91,7 +91,7 @@
   });
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -228,8 +228,8 @@
         '<span>' + T('লগআউট', 'Log out') + '</span></button>' : '';
     var tabs = user
       ? '<nav class="pm-tabs" aria-label="Premium 2">' +
-        '<a href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
-        '<a href="#/premium2"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
+        '<a href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
+        '<a href="/users/premium2"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
           ic('zap', 16) + 'Premium 2</a>' +
         (opts.tab && opts.tab !== 'hub'
           ? '<a class="on" aria-current="page">' + ic(opts.tabIcon || 'zap', 16) + esc(opts.tab) + '</a>' : '') +
@@ -260,12 +260,12 @@
         'If this Premium 2 feature is not live yet, please check back shortly.') + '</p>' +
       '<p class="pm-actions" style="justify-content:center">' +
       (retryHash ? '<a class="pm-btn" href="' + retryHash + '">' + ic('refresh', 16) + T('আবার চেষ্টা করুন', 'Try again') + '</a>' : '') +
-      '<a class="pm-btn ghost" href="#/premium2">' + ic('zap', 16) + 'Premium 2</a>' +
+      '<a class="pm-btn ghost" href="/users/premium2">' + ic('zap', 16) + 'Premium 2</a>' +
       '<a class="pm-btn ghost" href="index.html">' + T('হোমে ফিরুন', 'Back home') + '</a></p></div>', opts);
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
   /* Standard seller page: login, loading, fetch, render, graceful error. */
@@ -1091,7 +1091,7 @@
             synced + ' sales synced, ' + remaining.length + ' still queued')
         : T('সব বিক্রি সিঙ্ক হয়ে গেছে (' + synced + 'টি)',
             'All sales synced (' + synced + ')'), remaining.length > 0);
-      if (/^#\/offline-pos/.test(location.hash)) offlinePos();
+      if (/^#\/offline-pos/.test(KP_LOC.hash)) offlinePos();
       return true;
     }).catch(function (e) {
       if (manual) toast(e.message, 1);
@@ -1203,7 +1203,7 @@
       var done = busy(this, T('সিঙ্ক হচ্ছে…', 'Syncing…'));
       syncPosQueue(true).then(function (ok) {
         done();
-        if (!ok && /^#\/offline-pos/.test(location.hash)) offlinePos();
+        if (!ok && /^#\/offline-pos/.test(KP_LOC.hash)) offlinePos();
       });
     };
     $('p2-pos-sync').onclick = function () {
@@ -1402,7 +1402,7 @@
         '</div>' +
         '<p class="pm-muted" style="margin:10px 0 0">' + ic('ticket', 14) + ' ' +
           T('মানুষের সাহায্য লাগলে', 'Need a human?') + ' ' +
-          '<a href="#/priority-support">' + T('প্রায়োরিটি সাপোর্ট টিকিট খুলুন', 'Open a priority support ticket') + '</a></p>' +
+          '<a href="/users/priority-support">' + T('প্রায়োরিটি সাপোর্ট টিকিট খুলুন', 'Open a priority support ticket') + '</a></p>' +
       '</section>',
       { user: !!localStorage.getItem('tok'), tab: T('AI সাপোর্ট', 'AI support'), tabIcon: 'message' });
 
@@ -1420,7 +1420,7 @@
         if (m.role === 'ticket') {
           return '<div class="p2-note">' + ic('ticket', 17) + '<span>' +
             esc(T('এই বিষয়ে মানুষের সাহায্য ভালো হবে।', 'A human can help better with this one.')) +
-            ' <a href="#/priority-support"><b>' +
+            ' <a href="/users/priority-support"><b>' +
             esc(T('প্রায়োরিটি টিকিট খুলুন', 'Open a priority ticket')) + '</b></a></span></div>';
         }
         return '<div class="p2-bubble ' + m.role + '">' +
@@ -1717,7 +1717,7 @@
   var checkoutChecked = {}; /* ref -> true (protected) / false */
   var checkoutFetching = {};
   function checkoutRef() {
-    var m = /^#\/c\/([^/?#]+)/.exec(location.hash);
+    var m = /^#\/c\/([^/?#]+)/.exec(KP_LOC.hash);
     return m ? decodeURIComponent(m[1]) : '';
   }
   function injectCheckoutBadge() {
@@ -1768,7 +1768,7 @@
 
   /* ================= MENU + ROUTER ================= */
   function injectMenu() {
-    if (!/^#\/dashboard/.test(location.hash) || !localStorage.getItem('tok')) return;
+    if (!/^#\/dashboard/.test(KP_LOC.hash) || !localStorage.getItem('tok')) return;
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('p2-nav-premium2')) return;
     var a = document.createElement('a');
@@ -1797,7 +1797,7 @@
     'status': statusPage
   };
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     if (ROUTES[s[0]]) return ROUTES[s[0]]();
     routeSeq++; /* leaving premium2: cancel pending renders */
@@ -1808,7 +1808,7 @@
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('[data-lang]') &&
-        /^#\/(premium2|risk|failover|repeat|dynamic-qr|credit-score|biometric|offline-pos|inventory|ai-support|protection|stores-report|status)(\/|$)/.test(location.hash)) {
+        /^#\/(premium2|risk|failover|repeat|dynamic-qr|credit-score|biometric|offline-pos|inventory|ai-support|protection|stores-report|status)(\/|$)/.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

@@ -129,7 +129,7 @@
       '<code>' + esc(value) + '</code>' + copyBtn(value) + '</div>';
   };
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -184,7 +184,7 @@
   };
   function shell(inner, opts) {
     opts = opts || {};
-    var seg = (location.hash || '').replace(/^#\//, '').split(/[/?#]/)[0];
+    var seg = (KP_LOC.hash || '').replace(/^#\//, '').split(/[/?#]/)[0];
     if (ROUTE_TITLES[seg]) document.title = T(ROUTE_TITLES[seg][0], ROUTE_TITLES[seg][1]) + ' — Kryo Pay';
     document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark');
     document.documentElement.lang = bn() ? 'bn' : 'en';
@@ -237,11 +237,11 @@
       '<p class="v7-err">' + esc(e.message || e) + '</p>' +
       '<p class="v7-actions" style="justify-content:center">' +
       (retryHash ? '<a class="v7-btn" href="' + retryHash + '">' + ic('refresh', 16) + T('আবার চেষ্টা করুন', 'Try again') + '</a>' : '') +
-      '<a class="v7-btn ghost" href="#/v7">' + T('v7 হাবে ফিরুন', 'Back to v7 hub') + '</a></p></div>', opts);
+      '<a class="v7-btn ghost" href="/users/v7">' + T('v7 হাবে ফিরুন', 'Back to v7 hub') + '</a></p></div>', opts);
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
   /* Visible label above every input — never placeholder-only. */
@@ -906,10 +906,10 @@
             return '<li><div><b>' + esc(T(s[0], s[1])) + '</b>' + esc(T(s[2], s[3])) + '</div></li>';
           }).join('') + '</ol>' +
           '<div class="v7-actions">' +
-          (logged ? '<a class="v7-btn" href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ডে যান', 'Go to dashboard') + '</a>' +
-                    '<a class="v7-btn ghost" href="#/v7">' + ic('zap', 16) + T('v7 হাব', 'v7 hub') + '</a>'
-                  : '<a class="v7-btn" href="#/register">' + ic('user', 16) + T('রেজিস্টার করুন', 'Register') + '</a>' +
-                    '<a class="v7-btn ghost" href="#/login">' + ic('key', 16) + T('লগইন করুন', 'Log in') + '</a>') +
+          (logged ? '<a class="v7-btn" href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ডে যান', 'Go to dashboard') + '</a>' +
+                    '<a class="v7-btn ghost" href="/users/v7">' + ic('zap', 16) + T('v7 হাব', 'v7 hub') + '</a>'
+                  : '<a class="v7-btn" href="/users/register">' + ic('user', 16) + T('রেজিস্টার করুন', 'Register') + '</a>' +
+                    '<a class="v7-btn ghost" href="/users/login">' + ic('key', 16) + T('লগইন করুন', 'Log in') + '</a>') +
           '</div></div>' +
         '<div class="v7-card"><h2>' + ic('image', 19) + T('ভিডিও টিউটোরিয়াল', 'Video tutorials') + '</h2>' +
           vidHtml + '</div>' +
@@ -987,7 +987,7 @@
           }).join('') : '<p class="v7-muted">' + T('সাম্প্রতিক কোনো ঘটনা নেই।', 'No recent incidents.') + '</p>') +
           '<p class="v7-muted" style="font-size:13px;margin:12px 0 0">' +
           T('পুরোনো স্ট্যাটাস পেজটিও আছে:', 'The previous status page is still here:') +
-          ' <a href="#/status">#/status</a></p></div>',
+          ' <a href="/status">#/status</a></p></div>',
         logged ? { user: true, tab: 'status' } : {});
       var rb = $('v7-st-refresh');
       if (rb) rb.onclick = function () { statusPage(); };
@@ -1033,7 +1033,7 @@
       '<path class="land" d="' + BD_PATH + '"/>' + dots + '</svg>';
   }
   function adminMapPage() {
-    if (!localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
+    if (!localStorage.getItem('atok')) { KP_LOC.hash = '#/admin'; return; }
     var seq = ++routeSeq;
     loading({ admin: true, tab: 'map' });
     var render = function (first) {
@@ -1082,11 +1082,11 @@
         var rb = $('v7-map-refresh');
         if (rb) rb.onclick = function () { render(false); };
         if (first) every(function () {
-          if (seq === routeSeq && /^#\/admin-map/.test(location.hash)) render(false);
+          if (seq === routeSeq && /^#\/admin-map/.test(KP_LOC.hash)) render(false);
         }, 15000);
       }).catch(function (e) {
         if (seq !== routeSeq) return;
-        if (e.status === 401) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; }
+        if (e.status === 401) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; }
         errCard(e, { admin: true, tab: 'map' }, '#/admin-map');
       });
     };
@@ -1102,7 +1102,7 @@
   var offerCache = {}; /* ref -> Promise<offer|null> */
   var offerTimer = null;
   function checkoutRef() {
-    var m = /^#\/c\/([^/?#]+)/.exec(location.hash || '');
+    var m = /^#\/c\/([^/?#]+)/.exec(KP_LOC.hash || '');
     return m ? decodeURIComponent(m[1]) : '';
   }
   function fetchOffer(ref) {
@@ -1248,7 +1248,7 @@
   function injectMenu() {
     var nav = document.querySelector('.menu-items');
     if (!nav) return;
-    if (/^#\/dashboard/.test(location.hash) && localStorage.getItem('tok') &&
+    if (/^#\/dashboard/.test(KP_LOC.hash) && localStorage.getItem('tok') &&
         !document.getElementById('v7-nav')) {
       var a = document.createElement('a');
       a.id = 'v7-nav'; a.href = '#/v7'; a.className = 'menu-item';
@@ -1256,7 +1256,7 @@
         '<span class="v7-new-badge">v7</span></span>';
       nav.appendChild(a);
     }
-    if (/^#\/admin(\/|$)/.test(location.hash) && localStorage.getItem('atok') &&
+    if (/^#\/admin(\/|$)/.test(KP_LOC.hash) && localStorage.getItem('atok') &&
         !document.getElementById('v7-nav-map')) {
       var b = document.createElement('a');
       b.id = 'v7-nav-map'; b.href = '#/admin-map'; b.className = 'menu-item';
@@ -1277,7 +1277,7 @@
     'admin-map': adminMapPage
   };
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     clearTimers();
     if (V7_ROUTES[s[0]]) return V7_ROUTES[s[0]]();
@@ -1291,7 +1291,7 @@
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('[data-lang]') &&
-        /^#\/(v7|v7-|status-v7|admin-map)/.test(location.hash)) {
+        /^#\/(v7|v7-|status-v7|admin-map)/.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

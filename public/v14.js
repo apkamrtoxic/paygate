@@ -78,7 +78,7 @@
   }
   /* Inject an OCR button next to checkout TrxID inputs when present. */
   function injectCheckoutOcr() {
-    if (!/^#\/(c|checkout|pay)\//.test(location.hash || '')) return;
+    if (!/^#\/(c|checkout|pay)\//.test(KP_LOC.hash || '')) return;
     var inputs = root().querySelectorAll('input');
     var trxInput = null, senderInput = null;
     inputs.forEach(function (i) {
@@ -116,7 +116,7 @@
   }
 
   function hubPage() {
-    if (!localStorage.getItem('tok')) { location.hash = '#/login'; return; }
+    if (!localStorage.getItem('tok')) { KP_LOC.hash = '#/login'; return; }
     var my = ++seq;
     shell(head(T('v14 নতুন ফিচার', 'New in v14'), T('লোড হচ্ছে…', 'Loading…')));
     api('/api/v14/overview').then(function (d) {
@@ -282,7 +282,7 @@
   function injectMenu() {
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('v14-nav')) return;
-    if (/^#\/dashboard/.test(location.hash) && localStorage.getItem('tok')) {
+    if (/^#\/dashboard/.test(KP_LOC.hash) && localStorage.getItem('tok')) {
       var a = document.createElement('a');
       a.id = 'v14-nav'; a.href = '#/v14'; a.className = 'menu-item';
       a.innerHTML = ic('zap', 17) + '<span>' + T('v14 নতুন', 'New v14') + '</span>';
@@ -290,7 +290,7 @@
     }
   }
   function route() {
-    var h = (location.hash || '').replace(/^#\//, '');
+    var h = (KP_LOC.hash || '').replace(/^#\//, '');
     if (h.split('?')[0].split('/')[0] === 'v14') return hubPage();
     seq++;
     setTimeout(function () { injectMenu(); injectCheckoutOcr(); }, 350);

@@ -14,10 +14,10 @@
   function organize() {
     if (window.innerWidth <= 820) return;
     var nav = document.querySelector('.menubar .menu-items');
-    if (!nav || nav.dataset.organized === location.hash + nav.children.length) return;
+    if (!nav || nav.dataset.organized === KP_LOC.hash + nav.children.length) return;
     var links = [].slice.call(nav.querySelectorAll('a.menu-item'));
     if (links.length < 14) return;
-    nav.dataset.organized = location.hash + nav.children.length;
+    nav.dataset.organized = KP_LOC.hash + nav.children.length;
     var secondary = links.filter(function (a) {
       return PRIMARY.indexOf(idOf(a)) < 0 && !a.classList.contains('on');
     });
@@ -136,7 +136,7 @@
     if (!root) return;
     var txt = (root.textContent || '').trim();
     var loading = /^(লোড হচ্ছে|Loading)/.test(txt) && txt.length < 80;
-    if (location.hash !== lastHash) { lastHash = location.hash; since = Date.now(); }
+    if (KP_LOC.hash !== lastHash) { lastHash = KP_LOC.hash; since = Date.now(); }
     if (!loading) { since = Date.now(); return; }
     if (Date.now() - since > 8000 && !document.getElementById('load-watchdog')) {
       var bn = (localStorage.getItem('lang') || 'bn') !== 'en';

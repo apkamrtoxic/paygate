@@ -20,7 +20,7 @@ function applyCk(id) { document.body.classList.remove(...CK.map(c => 'ck-' + c))
 applyDash(localStorage.getItem('dashTheme') || 't1');
 let ckCache = {};
 async function syncCheckout() {
-  const h = location.hash || '';
+  const h = KP_LOC.hash || '';
   const m = h.match(/^#\/c\/([A-Za-z0-9]+)/);
   if (m) {
     if (ckCache[m[1]]) return applyCk(ckCache[m[1]]);

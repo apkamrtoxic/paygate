@@ -79,7 +79,7 @@
   });
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var safeColor = function (c) {
     c = String(c || '').trim();
     return /^#[0-9a-fA-F]{6}$/.test(c) ? c : '#0f766e';
@@ -110,10 +110,10 @@
         '<span>' + T('লগআউট', 'Log out') + '</span></button>' : '';
     var tabs = opts.user
       ? '<nav class="b7-tabs" aria-label="' + T('ব্যাচ ৭', 'Batch 7') + '">' +
-        '<a href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
-        '<a href="#/page-builder"' + (opts.tab === 'builder' ? ' class="on" aria-current="page"' : '') + '>' +
+        '<a href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
+        '<a href="/users/page-builder"' + (opts.tab === 'builder' ? ' class="on" aria-current="page"' : '') + '>' +
           ic('shop', 16) + T('পেমেন্ট পেজ', 'Payment page') + '</a>' +
-        '<a href="#/queues"' + (opts.tab === 'queues' ? ' class="on" aria-current="page"' : '') + '>' +
+        '<a href="/users/queues"' + (opts.tab === 'queues' ? ' class="on" aria-current="page"' : '') + '>' +
           ic('activity', 16) + T('কিউ ও ডাউনলোড', 'Queues & downloads') + '</a></nav>'
       : '';
     root().innerHTML =
@@ -139,7 +139,7 @@
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
 
@@ -446,9 +446,9 @@
           }
         }).then(function (j) {
           var u = (j && (j.checkoutUrl || j.url)) || '';
-          if (u && u.indexOf('#/') > -1) { location.hash = u.slice(u.indexOf('#')); return; }
+          if (u && u.indexOf('#/') > -1) { KP_LOC.hash = u.slice(u.indexOf('#')); return; }
           if (/^https?:\/\//i.test(u)) { location.href = u; return; }
-          if (j && j.ref) { location.hash = '#/c/' + encodeURIComponent(j.ref); return; }
+          if (j && j.ref) { KP_LOC.hash = '#/c/' + encodeURIComponent(j.ref); return; }
           throw new Error(T('চেকআউট লিংক পাওয়া যায়নি — মার্চেন্টের সাথে যোগাযোগ করুন',
             'No checkout link was returned — please contact the merchant'));
         }).catch(function (e) {
@@ -569,7 +569,7 @@
 
   /* ================= MENU + ROUTER ================= */
   function injectMenu() {
-    if (!/^#\/dashboard/.test(location.hash) || !localStorage.getItem('tok')) return;
+    if (!/^#\/dashboard/.test(KP_LOC.hash) || !localStorage.getItem('tok')) return;
     var nav = document.querySelector('.menu-items');
     if (!nav) return;
     [['b7-nav-builder', '#/page-builder', 'shop', T('পেমেন্ট পেজ বিল্ডার', 'Payment page builder')],
@@ -583,7 +583,7 @@
     });
   }
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     if (s[0] === 'page-builder') return builder();
     if (s[0] === 'queues') return queues();
@@ -600,7 +600,7 @@
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('[data-lang]') &&
-        /^#\/(page-builder|queues|pay)(\/|$)/.test(location.hash)) {
+        /^#\/(page-builder|queues|pay)(\/|$)/.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

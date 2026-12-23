@@ -440,3 +440,12 @@ body.dark .lang-menu-btn{background:rgba(255,255,255,.09);color:#f3f4f6;border-c
 body.dark .lang-menu-panel{background:rgba(20,20,28,.95);border-color:rgba(255,255,255,.14);color:#e5e7eb}
 body.dark .menubar .menu-lang{border-top-color:rgba(255,255,255,.12)}
 @media(min-width:821px){.menubar .menu-lang{margin-top:auto}}
+
+/* v15 admin users polish: compact All-plans filter, clean layout */
+.sec-users .filters{display:flex;gap:8px;flex-wrap:nowrap;align-items:center;margin:10px 0 14px}
+.sec-users .filters .field{flex:1 1 auto;min-width:0;margin:0}
+.sec-users .filters select#au-plan{flex:0 0 148px;width:148px;max-width:148px;padding:10px 12px;font-size:14px;border-radius:12px}
+.sec-users .tw{overflow-x:auto}
+.sec-users table{min-width:720px}
+.sec-users .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+@media(max-width:640px){.sec-users .filters{flex-wrap:wrap}.sec-users .filters select#au-plan{flex:0 0 140px;width:140px}}

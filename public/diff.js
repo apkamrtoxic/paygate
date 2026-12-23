@@ -91,7 +91,7 @@
   });
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -212,8 +212,8 @@
       ? '<button type="button" class="top-link" data-act="logout">' + ic('logout', 18) +
         '<span>' + T('লগআউট', 'Log out') + '</span></button>' : '';
     var tabs = '<nav class="df-tabs" aria-label="' + T('আরও টুল', 'More tools') + '">' +
-      (logged ? '<a href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' : '') +
-      '<a href="#/diff"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
+      (logged ? '<a href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' : '') +
+      '<a href="/users/diff"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
         ic('tools', 16) + T('আরও টুল', 'More tools') + '</a>' +
       (opts.tab && opts.tab !== 'hub'
         ? '<a class="on" aria-current="page">' + ic(opts.tabIcon || 'tools', 16) + esc(opts.tab) + '</a>' : '') +
@@ -244,12 +244,12 @@
       '<p class="df-actions" style="justify-content:center">' +
       (retryHash ? '<a class="df-btn" href="' + retryHash + '">' + ic('refresh', 16) +
         T('আবার চেষ্টা করুন', 'Try again') + '</a>' : '') +
-      '<a class="df-btn ghost" href="#/diff">' + ic('tools', 16) + T('আরও টুল', 'More tools') + '</a>' +
+      '<a class="df-btn ghost" href="/users/diff">' + ic('tools', 16) + T('আরও টুল', 'More tools') + '</a>' +
       '<a class="df-btn ghost" href="index.html">' + T('হোমে ফিরুন', 'Back home') + '</a></p></div>', opts);
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
   /* Standard seller page: login, loading, fetch, render, graceful error. */
@@ -482,9 +482,9 @@
       '<section class="df-card"><h2>' + ic('chart', 18) +
         T('মাসিক খরচের তুলনা', 'Monthly cost comparison') + '</h2>' +
         '<div id="df-fc-out"></div>' +
-        '<p class="df-actions"><a class="df-btn" href="#/register">' + ic('arrow', 16) +
+        '<p class="df-actions"><a class="df-btn" href="/users/register">' + ic('arrow', 16) +
           T('৩ দিনের ফ্রি ট্রায়াল শুরু করুন', 'Start the 3-day free trial') + '</a>' +
-          '<a class="df-btn ghost" href="pricing.html">' + T('প্ল্যানের মূল্য দেখুন', 'See plan pricing') + '</a></p>' +
+          '<a class="df-btn ghost" href="/pricing">' + T('প্ল্যানের মূল্য দেখুন', 'See plan pricing') + '</a></p>' +
       '</section></div>';
     publicPage({
       icon: 'percent', tab: T('ফি ক্যালকুলেটর', 'Fee calculator'),
@@ -768,7 +768,7 @@
           T('এখনো দেখানোর মতো তথ্য নেই — প্রথম পেমেন্ট এলেই এখানে সারসংক্ষেপ দেখা যাবে।',
             'Nothing to show yet — your summary will appear here after your first payments.') +
           '</p><p class="df-actions" style="justify-content:center">' +
-          '<a class="df-btn" href="#/dashboard">' + ic('home', 16) +
+          '<a class="df-btn" href="/users/dashboard">' + ic('home', 16) +
           T('ড্যাশবোর্ডে যান', 'Go to dashboard') + '</a></p></section>') +
         '<div class="df-hub">' +
           [['#/commerce-suite', 'shop', T('কমার্স স্যুট', 'Commerce suite'),
@@ -825,7 +825,7 @@
           '<p class="df-muted">' + T('ড্যাশবোর্ডে পেমেন্ট মাধ্যম ও নম্বর যোগ করে লিমিট বসালে এখানে প্রতিটি নম্বরের বাকি লিমিট ও পূর্ণ হওয়ার সম্ভাব্য তারিখ দেখা যাবে।',
             'Add payment methods and numbers with limits in your dashboard, and each number’s remaining limit and predicted full date will show here.') +
           '</p><p class="df-actions" style="justify-content:center">' +
-          '<a class="df-btn" href="#/dashboard">' + ic('settings', 16) +
+          '<a class="df-btn" href="/users/dashboard">' + ic('settings', 16) +
           T('ড্যাশবোর্ডে মাধ্যম যোগ করুন', 'Add methods in the dashboard') + '</a></p></section>';
       }
       var norm = items.map(function (x) {
@@ -976,9 +976,9 @@
             (code ? '<h3>' + T('ব্যবহারের কোড', 'Code to use') + '</h3>' +
               '<div class="df-code"><pre>' + esc(code) + '</pre></div>' +
               '<p class="df-actions">' + copyBtn(code, T('কোড কপি করুন', 'Copy code')) + '</p>' : '') +
-            '<p class="df-actions"><a class="df-btn" href="#/register">' + ic('arrow', 16) +
+            '<p class="df-actions"><a class="df-btn" href="/users/register">' + ic('arrow', 16) +
               T('অ্যাকাউন্ট খুলে শুরু করুন', 'Create an account and start') + '</a>' +
-              '<a class="df-btn ghost" href="#/sdk">' + ic('download', 16) + 'SDK</a></p>';
+              '<a class="df-btn ghost" href="/users/sdk">' + ic('download', 16) + 'SDK</a></p>';
         };
         api('/api/diff-public/setup-assistant', {
           public: true,
@@ -1034,15 +1034,15 @@
   }
   function freeTools() {
     var inner = '<div class="df-hub" style="grid-template-columns:repeat(auto-fill,minmax(215px,1fr))">' +
-      '<a class="df-card df-tile" href="#/fee-calculator"><span class="df-tile-ic">' + ic('percent', 23) +
+      '<a class="df-card df-tile" href="/users/fee-calculator"><span class="df-tile-ic">' + ic('percent', 23) +
       '</span><b>' + T('ফি ক্যালকুলেটর', 'Fee calculator') + ' ' + ic('arrow', 15) + '</b><p>' +
       T('শতকরা ফির সাথে নির্দিষ্ট প্ল্যানের তুলনা করুন।',
         'Compare percentage fees with a flat plan.') + '</p></a>' +
-      '<a class="df-card df-tile" href="#/setup-assistant"><span class="df-tile-ic">' + ic('wrench', 23) +
+      '<a class="df-card df-tile" href="/users/setup-assistant"><span class="df-tile-ic">' + ic('wrench', 23) +
       '</span><b>' + T('সেটআপ সহকারী', 'Setup assistant') + ' ' + ic('arrow', 15) + '</b><p>' +
       T('আপনার প্ল্যাটফর্মের জন্য ধাপে ধাপে গাইড।',
         'A step-by-step guide for your platform.') + '</p></a>' +
-      '<a class="df-card df-tile" href="#/design-studio"><span class="df-tile-ic">' + ic('palette', 23) +
+      '<a class="df-card df-tile" href="/users/design-studio"><span class="df-tile-ic">' + ic('palette', 23) +
       '</span><b>' + T('ডিজাইন স্টুডিও', 'Design studio') + ' ' + ic('arrow', 15) + '</b><p>' +
       T('৩০টি ডিজাইন একসাথে দেখুন।', 'Browse all 30 designs.') + '</p></a></div>' +
 
@@ -1437,9 +1437,9 @@
             }, T('এখনো কোনো রিভিউ প্রকাশ হয়নি। আসল রিভিউ এলে এখানেই দেখা যাবে।',
                  'No reviews have been published yet. Real reviews will appear here when they arrive.')) +
           '</section></div>' +
-          '<p class="df-actions"><a class="df-btn" href="#/register">' + ic('arrow', 16) +
+          '<p class="df-actions"><a class="df-btn" href="/users/register">' + ic('arrow', 16) +
             T('৩ দিনের ফ্রি ট্রায়ালে যাচাই করুন', 'Verify it yourself on the 3-day free trial') +
-            '</a><a class="df-btn ghost" href="#/fee-calculator">' + ic('percent', 16) +
+            '</a><a class="df-btn ghost" href="/users/fee-calculator">' + ic('percent', 16) +
             T('ফি ক্যালকুলেটর', 'Fee calculator') + '</a></p>';
       };
       api('/api/diff-public/trust-center', { public: true })
@@ -1450,7 +1450,7 @@
 
   /* ================= MENU + HOMEPAGE TEASER + ROUTER ================= */
   function injectMenu() {
-    if (!/^#\/dashboard/.test(location.hash) || !localStorage.getItem('tok')) return;
+    if (!/^#\/dashboard/.test(KP_LOC.hash) || !localStorage.getItem('tok')) return;
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('df-nav-more')) return;
     var a = document.createElement('a');
@@ -1461,7 +1461,7 @@
   /* Fee-calculator teaser on the homepage only, and only into a known
      anchor (or the home main) — light and non-breaking otherwise. */
   function injectTeaser() {
-    var h = location.hash;
+    var h = KP_LOC.hash;
     if (!(h === '' || h === '#/' || h === '#/home')) return;
     if (document.getElementById('df-home-teaser')) return;
     var anchor = document.getElementById('home-pricing') ||
@@ -1479,9 +1479,9 @@
       T('শতকরা ফিতে মাসে কত যাচ্ছে?', 'How much are percentage fees costing you?') + '</h2>' +
       '<p>' + T('আপনার মাসিক বিক্রি বসিয়ে দেখুন — Kryo Pay-এর নির্দিষ্ট প্ল্যানে কত সাশ্রয় হতে পারে। কোনো অ্যাকাউন্ট লাগবে না।',
         'Enter your monthly sales and see what a flat Kryo Pay plan could save you. No account needed.') + '</p>' +
-      '<a class="df-btn" href="#/fee-calculator">' + ic('percent', 16) +
+      '<a class="df-btn" href="/users/fee-calculator">' + ic('percent', 16) +
       T('ফি ক্যালকুলেটর খুলুন', 'Open the fee calculator') + '</a> ' +
-      '<a class="df-btn ghost" href="#/free-tools">' + ic('tools', 16) +
+      '<a class="df-btn ghost" href="/users/free-tools">' + ic('tools', 16) +
       T('ফ্রি টুলস', 'Free tools') + '</a>';
     if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(sec, anchor);
     else main.appendChild(sec);
@@ -1501,7 +1501,7 @@
   };
   var OWN = /^#\/(diff|import|fee-calculator|commerce-suite|commerce-os|limit-intelligence|setup-assistant|free-tools|design-studio|growth|trust-center)(\/|$)/;
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     if (ROUTES[s[0]]) return ROUTES[s[0]]();
     routeSeq++; /* leaving diff pages: cancel pending renders */
@@ -1510,7 +1510,7 @@
   window.addEventListener('hashchange', route);
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
-    if (ev.target.closest && ev.target.closest('[data-lang]') && OWN.test(location.hash)) {
+    if (ev.target.closest && ev.target.closest('[data-lang]') && OWN.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

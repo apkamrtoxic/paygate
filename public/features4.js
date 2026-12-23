@@ -37,7 +37,7 @@
 
   /* promo banner + social proof + client errors (all pages) */
   function promo() {
-    if (/^#\/(c|admin|dashboard)/.test(location.hash)) return; /* never above checkout/admin/dashboard header */
+    if (/^#\/(c|admin|dashboard)/.test(KP_LOC.hash)) return; /* never above checkout/admin/dashboard header */
     api('/api/f4-public/promo-banner').then(function (r) {
       if (!r.banner || !r.banner.enabled || document.getElementById('f4-promo')) return;
       var d = document.createElement('div'); d.id = 'f4-promo';
@@ -48,7 +48,7 @@
     }).catch(function () {});
   }
   function socialProof() {
-    if (/^#\/(c|admin|dashboard)/.test(location.hash)) return; /* floating proof never over dashboard/save bars */
+    if (/^#\/(c|admin|dashboard)/.test(KP_LOC.hash)) return; /* floating proof never over dashboard/save bars */
     api('/api/f4-public/social-proof').then(function (r) {
       if (!r.enabled || !r.items || !r.items.length) return;
       var i = 0, d = document.createElement('div'); d.id = 'f4-proof'; document.body.appendChild(d);
@@ -64,7 +64,7 @@
     fetch(API + '/api/f4-public/client-error', { method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ message: String(e.message || 'error').slice(0, 300),
-        path: location.pathname + location.hash }) }).catch(function () {});
+        path: location.pathname + KP_LOC.hash }) }).catch(function () {});
   });
 
   /* ---------------- user page ---------------- */
@@ -161,7 +161,7 @@
       document.querySelectorAll('[data-bundle]').forEach(function (b) {
         b.onclick = function () { api('/api/f4/bundles/checkout', { body: { id: b.getAttribute('data-bundle') } })
           .then(function (x) { var u = String(x.checkoutUrl || ''), i = u.indexOf('#/');
-            if (i > -1) u = (/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + u.slice(i);
+            if (i > -1) u = (/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + u.slice(i);
             var old = b.parentElement.querySelector('.f4-share'); if (old) old.remove();
             var d = document.createElement('div'); d.className = 'f4-share'; d.style.marginTop = '10px';
             d.innerHTML = '<p style="overflow-wrap:anywhere"><code>' + esc(u) + '</code></p>' +
@@ -215,7 +215,7 @@
 
   /* ---------------- admin page ---------------- */
   function adminPage() {
-    if (!localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
+    if (!localStorage.getItem('atok')) { KP_LOC.hash = '#/admin'; return; }
     root('<p>' + T('লোড হচ্ছে…', 'Loading…') + '</p>');
     Promise.all([api('/api/f4-admin/onboarding', {}, 1), api('/api/f4-admin/canned', {}, 1),
       api('/api/f4-admin/revenue-method', {}, 1), api('/api/f4-admin/geo', {}, 1),
@@ -305,7 +305,7 @@
         intervalSec: Number(val('f4-spint')) || 12, custom: val('f4-spcustom'),
         enabled: document.getElementById('f4-spon').checked } }, 1)
         .then(function () { toast(T('সেভ হয়েছে', 'Saved')); }).catch(function (e) { toast(e.message, 1); }); });
-    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } root(card('Admin insights', '<p>' + esc(e.message) + '</p><p><a href="#/admin">Admin login</a></p>')); });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; } root(card('Admin insights', '<p>' + esc(e.message) + '</p><p><a href="/admin">Admin login</a></p>')); });
   }
 
   function trackPage(ref) {
@@ -332,18 +332,18 @@
   }
 
   function injectMenu() {
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return;
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return;
     document.querySelectorAll('.menu-items').forEach(function (nav) {
-      var ex = nav.querySelector('[data-f4-link]'); if (ex) { var adm = /#\/admin/.test(location.hash); ex.href = 'app.html' + (adm ? '#/admin-insights' : '#/insights'); ex.textContent = adm ? T('অ্যাডমিন ইনসাইট', 'Admin insights') : T('ইনসাইট', 'Insights'); return; }
-      ((/#\/admin/.test(location.hash) && localStorage.getItem('atok')) ? [['#/admin-insights', T('অ্যাডমিন ইনসাইট', 'Admin insights')]]
-        : (!/#\/admin/.test(location.hash) && localStorage.getItem('tok')) ? [['#/insights', T('ইনসাইট', 'Insights')]] : [])
+      var ex = nav.querySelector('[data-f4-link]'); if (ex) { var adm = /#\/admin/.test(KP_LOC.hash); ex.href = '/users/dashboard' + (adm ? '#/admin-insights' : '#/insights'); ex.textContent = adm ? T('অ্যাডমিন ইনসাইট', 'Admin insights') : T('ইনসাইট', 'Insights'); return; }
+      ((/#\/admin/.test(KP_LOC.hash) && localStorage.getItem('atok')) ? [['#/admin-insights', T('অ্যাডমিন ইনসাইট', 'Admin insights')]]
+        : (!/#\/admin/.test(KP_LOC.hash) && localStorage.getItem('tok')) ? [['#/insights', T('ইনসাইট', 'Insights')]] : [])
         .forEach(function (x) { var a = document.createElement('a');
-          a.href = 'app.html' + x[0]; a.textContent = x[1]; a.setAttribute('data-f4-link', '1');
+          a.href = '/users/dashboard' + x[0]; a.textContent = x[1]; a.setAttribute('data-f4-link', '1');
           nav.appendChild(a); });
     });
   }
   function route() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     injectMenu();
     if (h === '#/insights') userPage();
     else if (h === '#/admin-insights') adminPage();

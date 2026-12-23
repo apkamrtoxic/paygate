@@ -27,7 +27,7 @@
   }
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var pubLink = function (u) { var s = String(u || ''), i = s.indexOf('#/');
-    return i > -1 ? ((/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + s.slice(i)) : s; };
+    return i > -1 ? ((/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + s.slice(i)) : s; };
   var sharePanel = function (url) { url = pubLink(url); if (!url) return '';
     return '<div style="margin-top:10px"><p style="overflow-wrap:anywhere"><code>' + esc(url) + '</code></p>' +
     '<p style="display:flex;gap:8px;flex-wrap:wrap">' +
@@ -72,7 +72,7 @@
 
   /* ---------- changelog popup (once per version) ---------- */
   function changelogPopup() {
-    if (/^#\/c\//.test(location.hash)) return; /* never over a customer checkout */
+    if (/^#\/c\//.test(KP_LOC.hash)) return; /* never over a customer checkout */
     api('/api/f3-public/changelog').then(function (j) {
       var latest = j.latest; if (!latest) return;
       if (localStorage.getItem('f3-changelog-seen') === latest.version) return;
@@ -91,7 +91,7 @@
 
   /* ---------- checkout: link gate, tip, currency, review ---------- */
   function checkoutExtras() {
-    var m = /#\/c\/([A-Za-z0-9]+)/.exec(location.hash || '');
+    var m = /#\/c\/([A-Za-z0-9]+)/.exec(KP_LOC.hash || '');
     if (!m) return;
     var ref = m[1];
     api('/api/f3-public/link-info?ref=' + ref).then(function (info) {
@@ -115,7 +115,7 @@
     Promise.all([api('/api/f3-public/tip-info?ref=' + ref), api('/api/f3-public/currencies')])
       .then(function (res) {
         var tip = res[0], cur = res[1];
-        var root = $('#root'); if (!root) return; var oldBox = $('#f3-checkout-extra'); if (oldBox && oldBox.dataset.ref === ref) return; if (oldBox) oldBox.remove(); var oldFab = $('#f3-extra-fab'); if (oldFab) oldFab.remove(); if (!/#\/c\//.test(location.hash)) return;
+        var root = $('#root'); if (!root) return; var oldBox = $('#f3-checkout-extra'); if (oldBox && oldBox.dataset.ref === ref) return; if (oldBox) oldBox.remove(); var oldFab = $('#f3-extra-fab'); if (oldFab) oldFab.remove(); if (!/#\/c\//.test(KP_LOC.hash)) return;
         var box = document.createElement('div'); box.id = 'f3-checkout-extra'; box.dataset.ref = ref; box.className = 'f3-modal'; box.style.display = 'none';
         var fab = document.createElement('button'); fab.type = 'button'; fab.id = 'f3-extra-fab'; fab.className = 'f3-btn';
         fab.style.cssText = 'position:fixed;left:16px;bottom:96px;z-index:9990;border-radius:99px;box-shadow:0 14px 34px -10px rgba(15,23,42,.5)';
@@ -156,7 +156,7 @@
     /* review after paid: poll status a few times */
     var tries = 0;
     var poll = setInterval(function () {
-      if (++tries > 20 || !/#\/c\//.test(location.hash)) { clearInterval(poll); return; }
+      if (++tries > 20 || !/#\/c\//.test(KP_LOC.hash)) { clearInterval(poll); return; }
       api('/api/status?ref=' + ref).then(function (j) {
         if (j.status !== 'paid') return;
         clearInterval(poll);
@@ -192,13 +192,13 @@
 
   /* ---------- user tools page ---------- */
   function userPage(root) {
-    var myHash = location.hash;
+    var myHash = KP_LOC.hash;
     root.innerHTML = '<div class="f3-wrap"><h2>' + esc(T('আরো টুলস', 'More tools')) + '</h2><div id="f3-body">' +
       esc(T('লোড হচ্ছে…', 'Loading…')) + '</div></div>';
     Promise.all([
       api('/api/f3/settings'), api('/api/f3/expenses'), api('/api/f3/reviews'), api('/api/f3/invoice-preview')
     ]).then(function (res) {
-      if (location.hash !== myHash || !$('#f3-body')) return; /* stale route */
+      if (KP_LOC.hash !== myHash || !$('#f3-body')) return; /* stale route */
       var s = res[0], ex = res[1], rev = res[2], inv = res[3];
       $('#f3-body').innerHTML =
         '<div class="f3-card"><h3>' + esc(T('অ্যাপ ইনস্টল (PWA)', 'Install app (PWA)')) + '</h3>' +
@@ -318,8 +318,8 @@
 
   /* ---------- admin tools page ---------- */
   function adminPage(root) {
-    if (!token(true)) { location.hash = '#/admin'; return; }
-    var myHash = location.hash;
+    if (!token(true)) { KP_LOC.hash = '#/admin'; return; }
+    var myHash = KP_LOC.hash;
     root.innerHTML = '<div class="f3-wrap"><h2>' + esc(T('অ্যাডমিন টুলস ৩', 'Admin tools 3')) + '</h2><div id="f3-abody">' +
       esc(T('লোড হচ্ছে…', 'Loading…')) + '</div></div>';
     Promise.all([
@@ -329,7 +329,7 @@
       api('/api/f3-admin/faq', {}, true), api('/api/f3-admin/changelog', {}, true),
       api('/api/f3-admin/campaigns', {}, true)
     ]).then(function (res) {
-      if (location.hash !== myHash || !$('#f3-abody')) return; /* stale route */
+      if (KP_LOC.hash !== myHash || !$('#f3-abody')) return; /* stale route */
       var lb = res[0], abuse = res[1], fraud = res[2], susp = res[3], store = res[4],
         rl = res[5], faq = res[6], cl = res[7], camp = res[8];
       var flagTable = function (flags) {
@@ -442,12 +442,12 @@
         api('/api/f3-admin/maintenance', { method: 'POST', body: { start: 0, end: 0, maintenance: false, message: '', messageBn: '' } }, true)
           .then(function () { toast(T('বন্ধ হয়েছে', 'Cleared')); }).catch(function (e) { toast(e.message, true); });
       };
-    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } var b=$('#f3-abody'); if(b) b.innerHTML='<div class="f3-card"><p>'+esc(e.message)+'</p><p><a href="#/admin">Admin login</a></p></div>'; });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; } var b=$('#f3-abody'); if(b) b.innerHTML='<div class="f3-card"><p>'+esc(e.message)+'</p><p><a href="/admin">Admin login</a></p></div>'; });
   }
 
   /* ---------- routing ---------- */
   function route() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     var root = $('#root'); if (!root) return;
     if (h.indexOf('#/tools3') === 0 || h === '#/tools') { userPage(root); return; }
     if (h.indexOf('#/admin-tools3') === 0 || h === '#/admin-tools') { adminPage(root); return; }
@@ -455,7 +455,7 @@
   }
   function menuLinks() {
     var old = document.getElementById('f3-menu-links'); if (old) old.remove();
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return;
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return;
     if (!token() && !token(true)) return;
     var nav = document.querySelector('.menu-items'); if (!nav) return;
     var add = function (id, href, label) {
@@ -463,12 +463,12 @@
       var a = document.createElement('a'); a.id = id; a.href = href; a.className = 'menu-item';
       a.innerHTML = (window.svgIcon ? svgIcon('tools', 17) : '') + ' ' + esc(label); nav.appendChild(a);
     };
-    var isAdmin = /^#\/admin/.test(location.hash);
+    var isAdmin = /^#\/admin/.test(KP_LOC.hash);
     if (!isAdmin) { var stale = document.getElementById('f3-admin-nav'); if (stale) stale.remove(); }
     if (!isAdmin && token()) add('f3-nav', '#/tools3', T('আরো টুলস', 'More tools'));
     if (isAdmin && token(true)) add('f3-admin-nav', '#/admin-tools3', T('অ্যাডমিন টুলস ৩', 'Admin tools 3'));
   }
-  window.addEventListener('hashchange', function () { if (!/#\/c\//.test(location.hash)) { ['f3-extra-fab','f3-checkout-extra'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); }); } setTimeout(route, 60); setTimeout(menuLinks, 300); });
+  window.addEventListener('hashchange', function () { if (!/#\/c\//.test(KP_LOC.hash)) { ['f3-extra-fab','f3-checkout-extra'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); }); } setTimeout(route, 60); setTimeout(menuLinks, 300); });
   setInterval(menuLinks, 3000);
   document.addEventListener('DOMContentLoaded', function () {
     maintenanceBanner(); changelogPopup(); setTimeout(route, 120);

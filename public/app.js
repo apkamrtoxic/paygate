@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
-const VERSION = 'v14'; // Kryo Pay build version — প্রতি change-এ bump
+const VERSION = 'v15'; // Kryo Pay build version — প্রতি change-এ bump
 let LANG = localStorage.getItem('lang') === 'en' ? 'en' : 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -164,7 +164,7 @@ function page(inner, o = {}) {
   /* Stale async render guard: a slow dashboard/admin response must never
      overwrite a newer route (admin/dashboard mismatch without reload). */
   if (o.menu) {
-    const hs = location.hash.replace(/^#\/?/, '').split('/');
+    const hs = KP_LOC.hash.replace(/^#\/?/, '').split('/');
     const want = o.menu === 'admin' ? 'admin' : 'dashboard';
     if (hs[0] !== want) return false;
     if (o.active) {
@@ -199,7 +199,7 @@ const okIcon = () => `<div class="status-wrap ok"><span class="pulse"></span><sv
 const failIcon = () => `<div class="status-wrap bad"><span class="pulse"></span><svg class="anim-icon" viewBox="0 0 52 52"><circle class="c" cx="26" cy="26" r="24"/><path class="t" d="M18 18l16 16"/><path class="t t2" d="M34 18L18 34"/></svg></div>`;
 function confetti() { const c = ['#22c55e', '#4f46e5', '#f59e0b', '#ec4899', '#06b6d4']; for (let i = 0; i < 34; i++) { const d = document.createElement('i'); d.className = 'cf'; const a = Math.random() * Math.PI * 2, r = 90 + Math.random() * 170; d.style.background = c[i % 5]; d.style.setProperty('--x', Math.cos(a) * r + 'px'); d.style.setProperty('--y', (Math.sin(a) * r - 40) + 'px'); d.style.setProperty('--r', (Math.random() * 720 - 360) + 'deg'); d.style.animationDelay = (.55 + Math.random() * .2) + 's'; document.body.appendChild(d); setTimeout(() => d.remove(), 2600); } }
 const err = m => `<div class="err">${ic('x', 18)}${esc(m)}</div>`;
-const notFoundCard = (titleBn, titleEn, msg) => `<main class="wrap"><div class="card"><div class="state">${failIcon()}<h2>${t(titleBn, titleEn)}</h2><p class="muted">${esc(msg || '')}</p><p class="muted">${t('লিংকটি ঠিকমতো কপি হয়েছে কিনা দেখুন। পেমেন্টের লিংক হলে মার্চেন্টের কাছ থেকে নতুন লিংক চান।', 'Check that the link was copied fully. For a payment link, ask the merchant for a new one.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px"><a class="btn" href="index.html">${t('হোমপেজ', 'Home')}</a><a class="btn ghost" href="#/demo">${t('ডেমো দেখুন', 'Watch demo')}</a><a class="btn ghost" href="contact.html">${t('সাপোর্ট', 'Support')}</a></div></div>${secure()}</div></main>`;
+const notFoundCard = (titleBn, titleEn, msg) => `<main class="wrap"><div class="card"><div class="state">${failIcon()}<h2>${t(titleBn, titleEn)}</h2><p class="muted">${esc(msg || '')}</p><p class="muted">${t('লিংকটি ঠিকমতো কপি হয়েছে কিনা দেখুন। পেমেন্টের লিংক হলে মার্চেন্টের কাছ থেকে নতুন লিংক চান।', 'Check that the link was copied fully. For a payment link, ask the merchant for a new one.')}</p><div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:14px"><a class="btn" href="index.html">${t('হোমপেজ', 'Home')}</a><a class="btn ghost" href="/demo">${t('ডেমো দেখুন', 'Watch demo')}</a><a class="btn ghost" href="/contact">${t('সাপোর্ট', 'Support')}</a></div></div>${secure()}</div></main>`;
 const field = (icon, attrs) => `<div class="field">${ic(icon, 18)}<input ${attrs}></div>`;
 async function busy(btn, fn) { if (btn.disabled) return; btn.disabled = true; btn.classList.add('loading'); try { return await fn(); } finally { btn.disabled = false; btn.classList.remove('loading'); } }
 
@@ -212,18 +212,18 @@ function authPage(kind, e, presetEmail, preset) { preset = preset || {};
 <form id="f">${reg ? field('user', `name="name" autocomplete="name" value="${esc(preset.name || '')}" placeholder="${t('আপনার নাম / ব্যবসার নাম', 'Your name / business name')}" required`) : ''}${field('mail', `name="email" type="email" placeholder="${t('ইমেইল', 'Email')}" value="${esc(presetEmail || '')}" required`)}
 ${reg ? field('phone', `name="phone" autocomplete="tel" value="${esc(preset.phone || '')}" pattern="01[0-9]{9}" title="01XXXXXXXXX" placeholder="${t('মোবাইল নম্বর (01XXXXXXXXX)', 'Mobile number (01XXXXXXXXX)')}" inputmode="numeric" required`) : ''}
 <div class="field">${ic('lock', 18)}<input name="pass" type="password" minlength="8" autocomplete="${reg ? 'new-password' : 'current-password'}" aria-label="${t('পাসওয়ার্ড', 'Password')}" placeholder="${reg ? t('পাসওয়ার্ড (কমপক্ষে ৮ অক্ষর)', 'Password (at least 8 characters)') : t('পাসওয়ার্ড', 'Password')}" required><button type="button" class="small ghost" data-showpass aria-label="${t('পাসওয়ার্ড দেখান', 'Show password')}" style="flex:none">${ic('eye', 16)}</button></div>
-${reg ? `<div class="field">${ic('lock', 18)}<input name="pass2" type="password" autocomplete="new-password" aria-label="${t('পাসওয়ার্ড আবার দিন', 'Confirm password')}" placeholder="${t('পাসওয়ার্ড আবার দিন', 'Confirm password')}" required><button type="button" class="small ghost" data-showpass aria-label="${t('পাসওয়ার্ড দেখান', 'Show password')}" style="flex:none">${ic('eye', 16)}</button></div>` + `<label class="terms-check"><input type="checkbox" name="terms" required oninvalid="this.setCustomValidity(document.documentElement.lang==='en'?'Please accept the Terms and Privacy Policy':'শর্তাবলি ও গোপনীয়তা নীতি মেনে নিতে টিক দিন')" oninput="this.setCustomValidity('')"><span class="terms-text">${t('আমি', 'I accept the')} <a href="terms.html" target="_blank" rel="noopener">${t('শর্তাবলি', 'Terms')}</a> ${t('ও', 'and')} <a href="privacy.html" target="_blank" rel="noopener">${t('গোপনীয়তা নীতি', 'Privacy Policy')}</a> ${t('মেনে নিচ্ছি', '')}</span></label>` : ''}
+${reg ? `<div class="field">${ic('lock', 18)}<input name="pass2" type="password" autocomplete="new-password" aria-label="${t('পাসওয়ার্ড আবার দিন', 'Confirm password')}" placeholder="${t('পাসওয়ার্ড আবার দিন', 'Confirm password')}" required><button type="button" class="small ghost" data-showpass aria-label="${t('পাসওয়ার্ড দেখান', 'Show password')}" style="flex:none">${ic('eye', 16)}</button></div>` + `<label class="terms-check"><input type="checkbox" name="terms" required oninvalid="this.setCustomValidity(document.documentElement.lang==='en'?'Please accept the Terms and Privacy Policy':'শর্তাবলি ও গোপনীয়তা নীতি মেনে নিতে টিক দিন')" oninput="this.setCustomValidity('')"><span class="terms-text">${t('আমি', 'I accept the')} <a href="/terms" target="_blank" rel="noopener">${t('শর্তাবলি', 'Terms')}</a> ${t('ও', 'and')} <a href="/privacy" target="_blank" rel="noopener">${t('গোপনীয়তা নীতি', 'Privacy Policy')}</a> ${t('মেনে নিচ্ছি', '')}</span></label>` : ''}
 <button type="submit">${reg ? t('রেজিস্টার', 'Register') : t('লগইন', 'Log in')} ${ic('arrow', 18)}</button></form>
-<p class="muted center" style="margin-top:10px"><a href="index.html">${ic('back', 14)} ${t('ওয়েবসাইটে ফিরুন', 'Back to website')}</a></p><p class="muted center" style="margin-top:16px">${reg ? t('আগে থেকে অ্যাকাউন্ট আছে?', 'Already have an account?') + ` <a href="#/login">${t('লগইন', 'Log in')}</a>` : `<a href="#/register">${t('নতুন অ্যাকাউন্ট খুলুন', 'Create a new account')}</a> · <a href="#/forgot">${t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot password?')}</a>`}</p></div></main>`);
+<p class="muted center" style="margin-top:10px"><a href="index.html">${ic('back', 14)} ${t('ওয়েবসাইটে ফিরুন', 'Back to website')}</a></p><p class="muted center" style="margin-top:16px">${reg ? t('আগে থেকে অ্যাকাউন্ট আছে?', 'Already have an account?') + ` <a href="/users/login">${t('লগইন', 'Log in')}</a>` : `<a href="/users/register">${t('নতুন অ্যাকাউন্ট খুলুন', 'Create a new account')}</a> · <a href="/users/forgot">${t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot password?')}</a>`}</p></div></main>`);
   $$('[data-showpass]').forEach(btn => btn.onclick = () => { const inp = btn.parentElement.querySelector('input'); const show = inp.type === 'password'; inp.type = show ? 'text' : 'password'; btn.setAttribute('aria-label', show ? t('পাসওয়ার্ড লুকান', 'Hide password') : t('পাসওয়ার্ড দেখান', 'Show password')); inp.focus(); });
   $('#f').onsubmit = async ev => {
     ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)), b = ev.target.querySelector('button[type=submit]') || ev.target.querySelector('button');
     if (reg && f.pass !== f.pass2) return authPage(kind, t('দুটি পাসওয়ার্ড মিলছে না', 'Passwords do not match'), f.email, f);
     try {
       const r = await busy(b, () => api(reg ? '/api/register' : '/api/login', { body: f }));
-      if (reg && r.needsVerification) { sessionStorage.setItem('verifyEmail', f.email); location.hash = '#/verify'; return; }
-      localStorage.setItem('tok', r.token); if (r.apiKey) sessionStorage.setItem('newApiKey', r.apiKey); location.hash = '#/dashboard';
-    } catch (x) { if (x.code === 'EMAIL_NOT_VERIFIED') { sessionStorage.setItem('verifyEmail', f.email); location.hash = '#/verify'; return; } authPage(kind, x.message, f.email, f); }
+      if (reg && r.needsVerification) { sessionStorage.setItem('verifyEmail', f.email); KP_LOC.hash = '#/verify'; return; }
+      localStorage.setItem('tok', r.token); if (r.apiKey) sessionStorage.setItem('newApiKey', r.apiKey); KP_LOC.hash = '#/dashboard';
+    } catch (x) { if (x.code === 'EMAIL_NOT_VERIFIED') { sessionStorage.setItem('verifyEmail', f.email); KP_LOC.hash = '#/verify'; return; } authPage(kind, x.message, f.email, f); }
   };
 }
 function verifyPage(e, msg) {
@@ -233,9 +233,9 @@ function verifyPage(e, msg) {
 <p class="muted">${t('আপনার ইমেইলে ৬ সংখ্যার কোড পাঠানো হয়েছে। কোডটি এখানে দিন।', 'A 6-digit code was sent to your email. Enter it here.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
 <form id="f">${field('mail', `name="email" type="email" placeholder="Email" value="${esc(email)}" required`)}${field('key', `name="code" placeholder="${t('৬ সংখ্যার কোড', '6-digit code')}" inputmode="numeric" maxlength="6" required`)}
 <button type="submit">${t('যাচাই করুন', 'Verify')} ${ic('arrow', 18)}</button></form>
-<p class="muted center" style="margin-top:14px"><a href="#" id="resend">${t('কোড আবার পাঠান', 'Resend code')}</a> · <a href="#/login">${t('লগইন', 'Log in')}</a></p></div></main>`);
+<p class="muted center" style="margin-top:14px"><a href="#" id="resend">${t('কোড আবার পাঠান', 'Resend code')}</a> · <a href="/users/login">${t('লগইন', 'Log in')}</a></p></div></main>`);
   $('#f').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
-    try { const r = await busy(ev.target.querySelector('button'), () => api('/api/verify', { body: f })); localStorage.setItem('tok', r.token); if (r.apiKey) sessionStorage.setItem('newApiKey', r.apiKey); location.hash = '#/dashboard'; }
+    try { const r = await busy(ev.target.querySelector('button'), () => api('/api/verify', { body: f })); localStorage.setItem('tok', r.token); if (r.apiKey) sessionStorage.setItem('newApiKey', r.apiKey); KP_LOC.hash = '#/dashboard'; }
     catch (x) { verifyPage(x.message); } };
   $('#resend').onclick = async ev => { ev.preventDefault(); try { await api('/api/resend-code', { body: { email: document.querySelector('[name=email]').value } }); verifyPage('', t('নতুন কোড পাঠানো হয়েছে', 'A new code has been sent')); } catch (x) { verifyPage(x.message); } };
 }
@@ -244,7 +244,7 @@ function forgotPage(e, msg) {
   page(`<main class="wrap"><div class="card"><div class="auth-ic">${ic('key', 26)}</div><h1>${t('পাসওয়ার্ড ভুলে গেছেন?', 'Forgot password?')}</h1>
 <p class="muted">${t('অ্যাকাউন্টের ইমেইল দিন। অ্যাকাউন্ট থাকলে রিসেট লিংক সেই ইমেইলে যাবে — ইনবক্স ও স্প্যাম ফোল্ডার দেখুন। লিংক না এলে সাপোর্টে যোগাযোগ করুন।', 'Enter your account email. If an account exists, a reset link will be emailed — check your inbox and spam folder. If it does not arrive, contact support.')}</p>${e ? err(e) : ''}${msg ? `<div class="ok-msg">${ic('check', 18)}<span>${esc(msg)}</span></div>` : ''}
 <form id="f">${field('mail', 'name="email" type="email" placeholder="Email" required')}<button type="submit">${t('রিসেট লিংক পাঠান', 'Send reset link')}</button></form>
-<p class="muted center" style="margin-top:14px"><a href="#/login">${t('লগইনে ফিরুন', 'Back to log in')}</a> · <a href="contact.html">${t('সাপোর্ট', 'Support')}</a></p></div></main>`);
+<p class="muted center" style="margin-top:14px"><a href="/users/login">${t('লগইনে ফিরুন', 'Back to log in')}</a> · <a href="/contact">${t('সাপোর্ট', 'Support')}</a></p></div></main>`);
   $('#f').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     try { const r = await busy(ev.target.querySelector('button'), () => api('/api/forgot', { body: f })); forgotPage('', LANG === 'en' ? r.message : (r.message_bn || r.message)); } catch (x) { forgotPage(x.message); } };
 }
@@ -255,7 +255,7 @@ function resetPage(token, email, e) {
 <button type="submit">${t('পাসওয়ার্ড বদলান', 'Change password')}</button></form></div></main>`);
   $('#f').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); f.token = token;
     if (f.pass !== f.pass2) return resetPage(token, f.email, t('দুটি পাসওয়ার্ড মিলছে না', 'Passwords do not match'));
-    try { await busy(ev.target.querySelector('button'), () => api('/api/reset', { body: f })); toast(t('পাসওয়ার্ড বদল হয়েছে, লগইন করুন', 'Password changed, please log in')); location.hash = '#/login'; } catch (x) { resetPage(token, f.email, x.message); } };
+    try { await busy(ev.target.querySelector('button'), () => api('/api/reset', { body: f })); toast(t('পাসওয়ার্ড বদল হয়েছে, লগইন করুন', 'Password changed, please log in')); KP_LOC.hash = '#/login'; } catch (x) { resetPage(token, f.email, x.message); } };
 }
 
 function gallery(sel, next) {
@@ -265,22 +265,22 @@ function gallery(sel, next) {
 }
 // ---------- ড্যাশবোর্ড ----------
 async function dashboard(section) {
-  if (section === 'digital') { location.hash = '#/digital'; return; }
+  if (section === 'digital') { KP_LOC.hash = '#/digital'; return; }
   section = USER_MENU.some(x => x[0] === section) ? section : 'overview';
   if (!document.querySelector(`#root main[data-sec="${section}"] .sec`)) page(`<main class="wrap wide" data-sec="${section}"><div class="card center" style="text-align:center;padding:38px 22px"><p class="muted">${t('লোড হচ্ছে…', 'Loading…')}</p></div></main>`, { user: 1, menu: 'user', active: section });
-  let d; try { d = await api('/api/me'); } catch (x) { if (x.status === 401) { localStorage.removeItem('tok'); location.hash = '#/login'; return; } throw x; }
+  let d; try { d = await api('/api/me'); } catch (x) { if (x.status === 401) { localStorage.removeItem('tok'); KP_LOC.hash = '#/login'; return; } throw x; }
   const base = API || location.origin;
   const BK = d.settings.bank || d.settings.bankWallet || {};
   const dev = d.devices.map((v, i) => `<div class="dev" style="--i:${i}"><div class="dh"><b>${esc(v.name)}</b>${v.online ? `<span class="badge green">${ic('check', 13)}${t('সংযুক্ত', 'Connected')}</span>` : `<span class="badge gray">${ic('x', 13)}${t('সংযুক্ত নয়', 'Not connected')}</span>`}<span class="muted" style="font-size:12px">${t('শেষ দেখা:', 'Last seen:')} ${v.lastSeen ? esc(new Date(v.lastSeen).toLocaleString()) : t('কখনো নয়', 'never')}</span></div>
 <div class="keyrow"><code>${esc(v.apiKeyMasked || 'dk_••••••••')}</code><button type="button" class="small ghost" data-copy-masked="1" title="${t('Key লুকানো কেন?','Why is the key hidden?')}" aria-label="${t('Key লুকানো কেন?','Why is the key hidden?')}">${ic('lock',15)}<span>${t('লুকানো কেন?','Why hidden?')}</span></button><button type="button" class="small ghost" data-pair="${esc(v.id)}">${t('Pairing code', 'Pairing code')}</button><button class="small red" data-deldev="${esc(v.id)}" style="padding:10px 12px">${ic('trash', 16)}</button></div><div class="muted" id="pair-${esc(v.id)}"></div></div>`).join('') || `<p class="muted center" style="padding:16px 0 4px">${t('এখনও কোনো ডিভাইস যোগ করা হয়নি', 'No device has been added yet')}</p>`;
-  const rows = d.payments.map((p, i) => `<tr style="--i:${i}"><td><a href="#/c/${esc(p.ref)}">${esc(p.ref)}</a>${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td>৳ ${fmt(p.amount)}</td><td>${esc(d.methods[p.method] || '—')}</td><td>${badge(p.status)}</td><td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">${ic('copy', 15)}${t('লিংক', 'Link')}</button><button type="button" class="small ghost" data-detail="${esc(p.ref)}">${t('বিস্তারিত', 'Details')}</button><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">WhatsApp</a>${['verifying','created'].includes(p.status) ? `<button class="small green" data-act2="paid" data-ref="${esc(p.ref)}">${ic('check', 15)}${t('অনুমোদন','Approve')}</button><button class="small red" data-act2="failed" data-ref="${esc(p.ref)}">${ic('x', 15)}${t('বাতিল','Reject')}</button>` : ''}</div></td></tr>`).join('');
+  const rows = d.payments.map((p, i) => `<tr style="--i:${i}"><td><a href="/c/${esc(p.ref)}">${esc(p.ref)}</a>${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td>৳ ${fmt(p.amount)}</td><td>${esc(d.methods[p.method] || '—')}</td><td>${badge(p.status)}</td><td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">${ic('copy', 15)}${t('লিংক', 'Link')}</button><button type="button" class="small ghost" data-detail="${esc(p.ref)}">${t('বিস্তারিত', 'Details')}</button><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">WhatsApp</a>${['verifying','created'].includes(p.status) ? `<button class="small green" data-act2="paid" data-ref="${esc(p.ref)}">${ic('check', 15)}${t('অনুমোদন','Approve')}</button><button class="small red" data-act2="failed" data-ref="${esc(p.ref)}">${ic('x', 15)}${t('বাতিল','Reject')}</button>` : ''}</div></td></tr>`).join('');
   page(`<main class="wrap wide" data-sec="${section}"><div class="store-bar"><span class="muted" style="font-weight:600">${ic('layers', 16)} ${t('দোকান:', 'Store:')}</span><select id="store-switch" aria-label="${t('দোকান বাছুন', 'Choose store')}"><option value="">${t('প্রধান দোকান', 'Main store')}</option></select></div><div class="sec sec-overview" style="padding:0 4px"><h1>${t('হ্যালো,', 'Hello,')} ${esc(d.user.name)}</h1><p class="muted">${t('আপনার পেমেন্টের সারসংক্ষেপ', 'Your payments at a glance')}</p></div>
 <div class="stats sec sec-overview"><div class="stat" style="--i:1"><div class="i g">${ic('trend', 20)}</div><b>৳ ${Math.round(d.stats.paid)}</b><span>${t('মোট সফল', 'Total successful')}</span></div>
 <div class="stat" style="--i:2"><div class="i a">${ic('clock', 20)}</div><b>${d.stats.pending}</b><span>${t('যাচাইয়ের অপেক্ষায়', 'Awaiting verification')}</span></div>
 <div class="stat" style="--i:3"><div class="i b">${ic('list', 20)}</div><b>${d.stats.total}</b><span>${t('মোট পেমেন্ট', 'Total payments')}</span></div></div>
 ${(LANG === 'en' ? d.announcementEn : d.announcement) || d.announcement ? `<div class="card sec sec-overview" style="border:1.5px solid #c7d2fe;background:#eef2ff"><b>${ic('bell', 16)} ${esc((LANG === 'en' ? d.announcementEn : d.announcement) || d.announcement)}</b></div>` : ''}
-${(() => { const ws = d.settings.wallets || {}; const anyM = Object.values(ws).some(w => w && typeof w === 'object' && w.enabled !== false && (w.number || (w.numbers || []).length || w.address || w.uid)) || !!d.settings.banglaQr; return anyM ? '' : `<div class="card sec sec-overview" style="border:1.5px solid #f59e0b;background:#fffbeb"><b>${ic('wallet',16)} ${t('পেমেন্ট মেথড সেট করুন','Set up payment methods')}</b><p class="muted" style="margin:6px 0">${t('এখনো কোনো পেমেন্ট নম্বর/অ্যাকাউন্ট যোগ করা হয়নি — গ্রাহক চেকআউটে কোনো মাধ্যম পাবেন না। bKash/Nagad/ব্যাংক নম্বর যোগ করে চালু করুন।','No payment number/account added yet — customers will see no method at checkout. Add your bKash/Nagad/bank numbers and enable them.')}</p><a class="btn" href="#/dashboard/paymethods">${t('পেমেন্ট মেথড সেট করুন','Set up payment methods')}</a></div>`; })()}
-${d.onboarding ? `<div class="card sec sec-overview" style="border:1.5px solid ${d.onboarding.supportComplete?'#bbf7d0':'#fde68a'};background:${d.onboarding.supportComplete?'#f0fdf4':'#fffbeb'}"><b>${ic('shield',16)} ${t('অ্যাকাউন্ট শক্তি','Account strength')}: ${bn(d.onboarding.percent)}%</b><div class="meter" style="margin:8px 0"><i style="width:${d.onboarding.percent}%"></i></div>${d.onboarding.supportComplete?t('সাপোর্ট যোগাযোগ সেট আছে — গ্রাহক চেকআউটে দেখতে পাবেন।','Support contacts are set — customers see them at checkout.'):t('বাধ্যতামূলক: সেটিংসে সাপোর্ট WhatsApp ও সাপোর্ট যোগাযোগ বসান — গ্রাহক চেকআউটে দেখতে পাবেন।','Required: set support WhatsApp and support contact in Settings — customers see them at checkout.')} <a href="#/dashboard/settings">${t('সেটিংসে যান','Go to Settings')}</a></div>` : ''}
+${(() => { const ws = d.settings.wallets || {}; const anyM = Object.values(ws).some(w => w && typeof w === 'object' && w.enabled !== false && (w.number || (w.numbers || []).length || w.address || w.uid)) || !!d.settings.banglaQr; return anyM ? '' : `<div class="card sec sec-overview" style="border:1.5px solid #f59e0b;background:#fffbeb"><b>${ic('wallet',16)} ${t('পেমেন্ট মেথড সেট করুন','Set up payment methods')}</b><p class="muted" style="margin:6px 0">${t('এখনো কোনো পেমেন্ট নম্বর/অ্যাকাউন্ট যোগ করা হয়নি — গ্রাহক চেকআউটে কোনো মাধ্যম পাবেন না। bKash/Nagad/ব্যাংক নম্বর যোগ করে চালু করুন।','No payment number/account added yet — customers will see no method at checkout. Add your bKash/Nagad/bank numbers and enable them.')}</p><a class="btn" href="/users/dashboard/paymethods">${t('পেমেন্ট মেথড সেট করুন','Set up payment methods')}</a></div>`; })()}
+${d.onboarding ? `<div class="card sec sec-overview" style="border:1.5px solid ${d.onboarding.supportComplete?'#bbf7d0':'#fde68a'};background:${d.onboarding.supportComplete?'#f0fdf4':'#fffbeb'}"><b>${ic('shield',16)} ${t('অ্যাকাউন্ট শক্তি','Account strength')}: ${bn(d.onboarding.percent)}%</b><div class="meter" style="margin:8px 0"><i style="width:${d.onboarding.percent}%"></i></div>${d.onboarding.supportComplete?t('সাপোর্ট যোগাযোগ সেট আছে — গ্রাহক চেকআউটে দেখতে পাবেন।','Support contacts are set — customers see them at checkout.'):t('বাধ্যতামূলক: সেটিংসে সাপোর্ট WhatsApp ও সাপোর্ট যোগাযোগ বসান — গ্রাহক চেকআউটে দেখতে পাবেন।','Required: set support WhatsApp and support contact in Settings — customers see them at checkout.')} <a href="/users/dashboard/settings">${t('সেটিংসে যান','Go to Settings')}</a></div>` : ''}
 ${(d.alerts || []).length ? `<div class="card sec sec-overview" style="border:1.5px solid #fde68a;background:#fffbeb">${d.alerts.map(a => `<div>${ic('clock', 15)} ${esc(LANG === 'en' ? a.title : a.titleBn)}</div>`).join('')}</div>` : ''}
 ${(d.limitAlerts || []).length ? `<div class="card sec" style="border:1.5px solid #fca5a5;background:#fef2f2" role="alert"><b>${svgIcon('alert',18)} ${t('রিসিভ লিমিটের reminder', 'Receive limit reminder')}</b>${d.limitAlerts.map(x => `<div style="margin-top:6px">${esc(x.name)} <b>${esc(x.number)}</b> — ${x.level==='full' ? t('লিমিট পূর্ণ', 'limit full') : t('লিমিট প্রায় পূর্ণ', 'limit near full')} (${bn(x.pct)}%) · ${t('আজ', 'Today')} ৳${fmt(x.dayUsed)}${x.limitDay ? ' / ৳' + fmt(x.limitDay) : ''} · ${t('মাস', 'Month')} ৳${fmt(x.monthUsed)}${x.limitMonth ? ' / ৳' + fmt(x.limitMonth) : ''}<div class="muted" style="font-size:12px">${t('মাধ্যমটি চেকআউটে লুকানো হয়নি — গ্রাহক সতর্কতা দেখবেন। কমা দিয়ে আরেকটি নম্বর যোগ করুন অথবা Merchant/Agent ধরন নিন (লিমিট অনেক বেশি)।', 'The method is not hidden at checkout — customers see a warning. Add another number with a comma, or switch to Merchant/Agent (much higher limit).')}</div></div>`).join('')}</div>` : ''}
 <div class="card sec sec-overview"><h2>${ic('chart', 18)}${t('গত ১৪ দিনের সফল পেমেন্ট', 'Successful payments, last 14 days')}</h2>${chartSvg((d.chart || {}).days)}
@@ -525,7 +525,7 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
       const bq = fd2.get('banglaQr'), lg = fd2.get('logo');
       if (bq && bq.size) body.banglaQr = await fileData(bq);
       if (lg && lg.size) body.logo = await fileData(lg);
-      await busy($('#set-save'), () => api('/api/settings', { body })); toast(t('সেটিংস সেভ হয়েছে', 'Settings saved')); dashboard(location.hash.includes('paymethods') ? 'paymethods' : 'settings'); } catch (x) { toast(x.message); } };
+      await busy($('#set-save'), () => api('/api/settings', { body })); toast(t('সেটিংস সেভ হয়েছে', 'Settings saved')); dashboard(KP_LOC.hash.includes('paymethods') ? 'paymethods' : 'settings'); } catch (x) { toast(x.message); } };
   const ql = $('#quick-link'); if (ql) { ql.innerHTML = `<button type="button" class="small ghost" id="quick-btn">${t('Quick payment link বানান (পরিমাণ উপরে দিন, অথবা ফাঁকা = পেমেন্ট পেজ লিংক)','Create quick payment link (amount above, or blank = payment page link)')}</button> <span id="quick-out"></span>`;
     $('#quick-btn').onclick = async () => { const amt = document.querySelector('#np [name=amount]')?.value;
       try { const r = await api('/api/links/quick', { body: amt ? { amount: Number(amt) } : {} });
@@ -555,7 +555,7 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
     try { await busy(ev.target.querySelector('button'), () => api('/api/password', { body: f })); toast(t('পাসওয়ার্ড বদল হয়েছে', 'Password changed')); ev.target.reset(); } catch (x) { toast(x.message); } };
   $('#delform').onsubmit = async ev => { ev.preventDefault(); if (!confirm(t('অ্যাকাউন্ট মুছলে সব ডাটা চলে যাবে। নিশ্চিত?', 'Deleting removes all your data. Sure?'))) return;
     const f = Object.fromEntries(new FormData(ev.target));
-    try { await api('/api/account/delete', { body: f }); localStorage.removeItem('tok'); location.hash = '#/register'; } catch (x) { toast(x.message); } };
+    try { await api('/api/account/delete', { body: f }); localStorage.removeItem('tok'); KP_LOC.hash = '#/register'; } catch (x) { toast(x.message); } };
   $$('[data-pair]').forEach(b => b.onclick = async () => { try { const r = await api('/api/devices/pair-code', { body: { id: b.dataset.pair } }); const el = $('#pair-' + b.dataset.pair); if (el) el.innerHTML = `<div class="keyrow" style="margin-top:8px"><span>${t('Pairing code (১০ মিনিট):','Pairing code (10 min):')}</span><code>${esc(r.pairingCode)}</code><button type="button" class="copybtn" data-copy="${esc(r.pairingCode)}" title="${t('কপি করুন','Copy')}" aria-label="${t('কপি করুন','Copy')}">${ic('copy',15)}<span>${t('কপি করুন','Copy')}</span></button></div><div class="keyrow" style="margin-top:6px"><span>Webhook:</span><code>${esc(r.webhook)}</code><button type="button" class="copybtn" data-copy="${esc(r.webhook)}" title="${t('কপি করুন','Copy')}" aria-label="${t('কপি করুন','Copy')}">${ic('copy',15)}<span>${t('কপি করুন','Copy')}</span></button></div>`; } catch (x) { toast(x.message); } });
   $('#nd').onsubmit = async ev => { ev.preventDefault(); try { const r = await api('/api/devices', { body: Object.fromEntries(new FormData(ev.target)) }); const dk = $('#newdevkey'); if (dk) dk.innerHTML = `<div class="ok-msg">${ic('check',18)}<span>${t('ডিভাইস key (একবারই দেখা যাবে, এখনই সেভ করুন):','Device key (shown once, save it now):')}</span></div><div class="keyrow"><code>${esc(r.apiKey)}</code><button type="button" class="copybtn" data-copy="${esc(r.apiKey)}" title="${t('কপি করুন','Copy')}" aria-label="${t('কপি করুন','Copy')}">${ic('copy',15)}<span>${t('কপি করুন','Copy')}</span></button></div>`; showSecretModal(t('ডিভাইস key','Device key'), r.apiKey, t('একবারই দেখা যাবে — এখনই সেভ করুন। SMS অ্যাপে সাইট URL ও এই key বসান, অথবা pairing code ব্যবহার করুন।','Shown only once — save it now. Enter the site URL and this key in the SMS app, or use a pairing code.')); toast(t('ডিভাইস যোগ হয়েছে','Device added')); } catch (x) { toast(x.message); } };
   $$('[data-deldev]').forEach(b => b.onclick = async () => { if (confirm(t('এই ডিভাইসটি মুছে ফেলবেন?', 'Delete this device?'))) { await api('/api/devices/delete', { body: { id: b.dataset.deldev } }); dashboard(section); } });
@@ -565,7 +565,7 @@ ${['invoices', 'shop', 'coupons', 'refunds', 'customers', 'team', 'reminders', '
   const wht = $('#wh-test'); if (wht) wht.onclick = async () => { const url = document.querySelector('#whform [name=webhookUrl]').value;
     try { const r = await api('/api/webhook/test', { body: { url } }); $('#wh-msg').innerHTML = `<div class="${r.ok ? 'ok-msg' : 'err'}" style="margin-top:10px">${ic(r.ok ? 'check' : 'x', 18)}<span>Webhook test: HTTP ${bn(r.status || 0)}</span></div>`; } catch (x) { toast(x.message); } };
   const nr = $('#notif-read'); if (nr) nr.onclick = async () => { await api('/api/notifications/read', { body: {} }); dashboard('notifications'); };
-  const paintRows = list => { $('#pay-rows').innerHTML = list.map((p, i) => `<tr style="--i:${i}"><td><a href="#/c/${esc(p.ref)}">${esc(p.ref)}</a>${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td>৳ ${fmt(p.amount)}</td><td>${esc(d.methods[p.method] || '—')}</td><td>${badge(p.status)}</td><td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">${ic('copy', 15)}${t('লিংক', 'Link')}</button><button type="button" class="small ghost" data-detail="${esc(p.ref)}">${t('বিস্তারিত', 'Details')}</button></div></td></tr>`).join('') || `<tr><td colspan="5" class="muted center">${t('কোনো পেমেন্ট মিলল না', 'No payments match')}</td></tr>`;
+  const paintRows = list => { $('#pay-rows').innerHTML = list.map((p, i) => `<tr style="--i:${i}"><td><a href="/c/${esc(p.ref)}">${esc(p.ref)}</a>${p.note ? `<div class="muted" style="font-size:12px">${esc(p.note)}</div>` : ''}</td><td>৳ ${fmt(p.amount)}</td><td>${esc(d.methods[p.method] || '—')}</td><td>${badge(p.status)}</td><td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(pubLink(p.checkoutUrl) || pubUrl('#/c/' + p.ref))}">${ic('copy', 15)}${t('লিংক', 'Link')}</button><button type="button" class="small ghost" data-detail="${esc(p.ref)}">${t('বিস্তারিত', 'Details')}</button></div></td></tr>`).join('') || `<tr><td colspan="5" class="muted center">${t('কোনো পেমেন্ট মিলল না', 'No payments match')}</td></tr>`;
     bindDetail(); };
   const applyFilters = () => { const qv = ($('#pay-q').value || '').toLowerCase(), st = $('#pay-status').value, me = $('#pay-method').value;
     const from = $('#pay-from').value ? new Date($('#pay-from').value).getTime() : 0, to = $('#pay-to').value ? new Date($('#pay-to').value).getTime() + 864e5 : Infinity;
@@ -631,11 +631,11 @@ ${(p.supportWhatsapp||p.supportContact) ? `<div class="box" style="margin:10px 0
     clearTimeout(autoTimer); const nx = $('#nx');
     if (sel === 'cryptocoin') { nx.innerHTML = t('পরবর্তী ধাপ', 'Next step') + ' ' + ic('arrow', 18); return; } /* coin/network choice first, no auto-advance */
     nx.innerHTML = t('পরের ধাপে যাচ্ছে…', 'Going to next step…');
-    const hashAtClick = location.hash;
-    autoTimer = setTimeout(() => { if (sel === el.dataset.k && $('#nx') === nx && location.hash === hashAtClick) nx.click(); }, 1500); });
+    const hashAtClick = KP_LOC.hash;
+    autoTimer = setTimeout(() => { if (sel === el.dataset.k && $('#nx') === nx && KP_LOC.hash === hashAtClick) nx.click(); }, 1500); });
   paintCoin();
   const cp = $('#cancel-pay'); if (cp) cp.onclick = async () => { clearTimeout(autoTimer); if (!confirm(t('পেমেন্ট বাতিল করবেন?', 'Cancel this payment?'))) return; try { await api('/api/payment/cancel', { body: { ref } }); checkout(ref); } catch (x) { $('#e').innerHTML = err(x.message); } };
-  $('#nx').onclick = async ev => { try { await busy(ev.currentTarget, () => api('/api/payment/method', { body: { ref, method: sel, coin: sel === 'cryptocoin' ? ($('#coin-sel') || {}).value : undefined, network: sel === 'cryptocoin' ? ($('#coin-net') || {}).value : undefined } })); location.hash = `#/c/${ref}/pay`; } catch (x) { $('#e').innerHTML = err(x.message); } };
+  $('#nx').onclick = async ev => { try { await busy(ev.currentTarget, () => api('/api/payment/method', { body: { ref, method: sel, coin: sel === 'cryptocoin' ? ($('#coin-sel') || {}).value : undefined, network: sel === 'cryptocoin' ? ($('#coin-net') || {}).value : undefined } })); KP_LOC.hash = `#/c/${ref}/pay`; } catch (x) { $('#e').innerHTML = err(x.message); } };
 }
 function payPage(p, m) {
   const amt = fmt(p.payAmount || p.amount); const crypto = isCryptoMethod(m), network = m.network || '';
@@ -667,7 +667,7 @@ function payPage(p, m) {
   ${accountName ? `<div class="kv"><span>${t('অ্যাকাউন্টের নাম', 'Account name')}</span><b>${esc(accountName)}</b></div>` : ''}
   ${accountNumber ? `<div class="row" style="margin-top:8px"><div class="num" style="font-size:19px">${esc(accountNumber)}</div><button type="button" class="copy" data-copy="${esc(String(accountNumber).replace(/[^0-9]/g, ''))}">${ic('copy', 16)}${t('কপি', 'Copy')}</button></div>` : ''}</div>` : '';
   page(`<main class="wrap"><div class="card">${hero(p)}${stepper(['done', 'active', '', ''])}${cryptoBox}
-<div class="mhead"><div class="lg"><img src="${esc(logoOf(m))}" alt=""></div><div><h2>${esc(m.name)}${t(' দিয়ে পেমেন্ট', ' payment')}</h2><div class="muted">${t('নিচের নির্দেশনা অনুসরণ করুন', 'Follow the instructions below')}</div></div><a class="chg" href="#/c/${esc(p.ref)}">${ic('back', 14)}${t('বদলান', 'Change')}</a></div>
+<div class="mhead"><div class="lg"><img src="${esc(logoOf(m))}" alt=""></div><div><h2>${esc(m.name)}${t(' দিয়ে পেমেন্ট', ' payment')}</h2><div class="muted">${t('নিচের নির্দেশনা অনুসরণ করুন', 'Follow the instructions below')}</div></div><a class="chg" href="/c/${esc(p.ref)}">${ic('back', 14)}${t('বদলান', 'Change')}</a></div>
 <ol class="howto">${lines.map((l, i) => `<li style="--i:${i}"><span class="n">${bn(i + 1)}</span><span class="t">${esc(l)}</span></li>`).join('')}</ol>${riskBox}
 ${qrImg ? `<div class="qrbox">${crypto ? `<div class="muted" style="font-weight:700">${esc(m.name)} QR${network ? ' · ' + esc(network) : ''}</div>` : `<div class="bq"><img src="assets/logos/banglaqr.png" alt="Bangla QR"></div>`}<div class="qr"><i></i><i></i><i></i><i></i><img src="${esc(qrImg)}" alt="QR"></div><div class="amt">৳ ${amt}</div><div class="muted">${t('স্ক্যান করুন অথবা ছবিটি ডাউনলোড করুন', 'Scan it or download the image')}</div><button type="button" class="ghost" id="dq">${ic('download', 18)}${t('QR ডাউনলোড করুন', 'Download QR')}</button></div>` : ''}
 ${isQr && !qrImg ? `<div class="err">${ic('x', 18)}${t('Bangla QR এখনো আপলোড করা হয়নি। অন্য মাধ্যম বাছুন অথবা মার্চেন্টের সাথে যোগাযোগ করুন।', 'Bangla QR has not been uploaded yet. Choose another method or contact the merchant.')}</div>` : ''}
@@ -675,7 +675,7 @@ ${bankBox}
 ${showNum ? `<div class="box"><div class="muted">${crypto ? t('UID / ওয়ালেট ঠিকানা', 'UID / wallet address') + (network ? ' · ' + esc(network) : '') : (qrImg ? t('অথবা সরাসরি ', 'Or send directly to ') : '') + esc(m.name) + ' · ' + esc(m.mlabel || typeLabel(m.mtype))}</div><div class="row"><div class="num" style="${crypto ? 'font-size:16px;letter-spacing:0;overflow-wrap:anywhere' : ''}">${esc(m.number)}</div><button type="button" class="copy" data-copy="${esc(crypto ? String(m.number).trim() : String(m.number).replace(/[^0-9]/g, ''))}">${ic('copy', 16)}${t('কপি', 'Copy')}</button></div>${crypto && network ? `<div class="kv"><span>${t('নেটওয়ার্ক', 'Network')}</span><b>${esc(network)}</b></div>` : ''}</div>` : ''}
 ${crypto && p.cryptoAddress && !isBdMobileFE(p.cryptoAddress) && p.cryptoAddress !== m.number && !(m.addresses || []).some(a => a.address === p.cryptoAddress) ? `<div class="box"><div class="muted">${esc(coinSym)} ${t('ঠিকানা','address')}${p.cryptoNetwork ? ' · ' + esc(p.cryptoNetwork) : ''}</div><div class="row"><div class="num" style="font-size:15px;letter-spacing:0;overflow-wrap:anywhere">${esc(p.cryptoAddress)}</div><button type="button" class="copy" data-copy="${esc(p.cryptoAddress)}">${ic('copy',16)}${t('কপি','Copy')}</button></div><p class="muted">${t('TXID হাতে যাচাই হবে — অটো on-chain যাচাই নেই।','TXID is verified manually — no automatic on-chain verification.')}</p></div>` : ''}
 ${(p.supportWhatsapp||p.supportContact) ? `<div class="box" style="margin-top:10px"><b>${t('মার্চেন্ট সাপোর্ট','Merchant support')}</b>${p.supportWhatsapp?`<div class="kv"><span>WhatsApp</span><a target="_blank" rel="noopener" href="https://wa.me/${esc(String(p.supportWhatsapp).replace(/\D/g,''))}">${esc(p.supportWhatsapp)}</a></div>`:''}${p.supportContact?`<div class="kv"><span>${t('যোগাযোগ','Contact')}</span><b>${esc(p.supportContact)}</b></div>`:''}</div>` : ''}
-<a class="btn green" href="#/c/${esc(p.ref)}/confirm" style="margin-top:16px">${ic('check', 20)}${t('আমি পেমেন্ট করেছি', 'I have paid')}</a><a class="back" href="#/c/${esc(p.ref)}" style="margin:14px 0 0">${ic('back', 14)}${t('মাধ্যম বদলান', 'Change method')}</a>${secure()}</div></main>`); expiryTick(p);
+<a class="btn green" href="/c/${esc(p.ref)}/confirm" style="margin-top:16px">${ic('check', 20)}${t('আমি পেমেন্ট করেছি', 'I have paid')}</a><a class="back" href="/c/${esc(p.ref)}" style="margin:14px 0 0">${ic('back', 14)}${t('মাধ্যম বদলান', 'Change method')}</a>${secure()}</div></main>`); expiryTick(p);
   const dq = $('#dq'); if (dq) dq.onclick = async () => { try { const b = await (await fetch(qrImg)).blob(); const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = `${SITE}-${m.key}-QR` + (m.qr ? '.png' : '.svg'); a.click(); } catch (e) { window.open(qrImg, '_blank'); } };
 }
 function confirmPage(p, m, e) {
@@ -689,15 +689,15 @@ function confirmPage(p, m, e) {
   <input type="hidden" name="sender" value="">` : `<label class="lb">${t('যে নম্বর থেকে টাকা পাঠিয়েছেন', 'The number you sent the money from')} <span style="font-weight:400">${vmode === 'unique' ? t('(ঐচ্ছিক — পরিমাণ দিয়েই মিলবে)', '(optional — matched by amount)') : t('(অবশ্যই দিতে হবে)', '(required)')}</span></label>${field('phone', 'name="sender" placeholder="01XXXXXXXXX" inputmode="numeric" autocomplete="off"' + (vmode === 'unique' ? '' : ' required'))}`}
 <label class="lb">${crypto ? (m.key==='binance' ? 'TxHash / Binance Order ID' : 'TxHash / Order ID') + ' <span style="font-weight:400">' + t('(অবশ্যই দিতে হবে)', '(required)') + '</span>' : 'Transaction ID <span style="font-weight:400">' + t('(ঐচ্ছিক, দিলে আরও দ্রুত মেলে)', '(optional, matches faster if given)') + '</span>'}</label>${field('key', `name="trx" placeholder="${crypto ? t('যেমন 0x… / TxID', 'e.g. 0x… / TxID') : t('যেমন 8N7A6D5EX', 'e.g. 8N7A6D5EX')}" autocapitalize="characters" autocomplete="off"${crypto ? ' required' : ''}`)}
 ${crypto ? `<p class="muted">${ic('alert', 14)} ${esc(cryptoRiskText(m))}</p>` : ''}
-<button type="submit">${t('যাচাই করুন', 'Verify')} ${ic('arrow', 18)}</button></form><a class="back" href="#/c/${esc(p.ref)}/pay" style="margin:14px 0 0">${ic('back', 14)}${t('নির্দেশনায় ফিরুন', 'Back to instructions')}</a>${secure()}</div></main>`);
+<button type="submit">${t('যাচাই করুন', 'Verify')} ${ic('arrow', 18)}</button></form><a class="back" href="/c/${esc(p.ref)}/pay" style="margin:14px 0 0">${ic('back', 14)}${t('নির্দেশনায় ফিরুন', 'Back to instructions')}</a>${secure()}</div></main>`);
   $('#cf').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target)); f.ref = p.ref; if (crypto) f.trx = String(f.trx || '').trim();
-    try { await busy(ev.target.querySelector('button'), () => crypto ? api('/api/crypto/verify', { body: { payment_id: p.ref, tx_hash: f.trx, network: f.network } }) : api('/api/payment/submit', { body: f })); location.hash = '#/c/' + p.ref; checkout(p.ref); } catch (x) { confirmPage(p, m, x.message); } };
+    try { await busy(ev.target.querySelector('button'), () => crypto ? api('/api/crypto/verify', { body: { payment_id: p.ref, tx_hash: f.trx, network: f.network } }) : api('/api/payment/submit', { body: f })); KP_LOC.hash = '#/c/' + p.ref; checkout(p.ref); } catch (x) { confirmPage(p, m, x.message); } };
 }
 function statusView(p, M) {
   const m = M.find(x => x.key === p.method);
   if (p.status === 'paid') { CZ.show(Object.assign({}, p, { method: m ? { name: m.name, logo: m.logo } : null, createdAt: p.created }), p.design);
     const rl = document.createElement('div'); rl.className = 'receipt-link no-print';
-    rl.innerHTML = returnBtn(p.successUrl || p.returnUrl, t('মার্চেন্টের সাইটে ফিরুন', 'Return to merchant')) + `<a class="btn ghost" href="#/receipt/${esc(p.ref)}">${ic('receipt', 18)}${t('রিসিট দেখুন / প্রিন্ট করুন', 'View / print receipt')}</a>`;
+    rl.innerHTML = returnBtn(p.successUrl || p.returnUrl, t('মার্চেন্টের সাইটে ফিরুন', 'Return to merchant')) + `<a class="btn ghost" href="/receipt/${esc(p.ref)}">${ic('receipt', 18)}${t('রিসিট দেখুন / প্রিন্ট করুন', 'View / print receipt')}</a>`;
     $('#root').appendChild(rl); return; }
   const c = { verifying: ['done', 'done', 'active', ''], paid: ['done', 'done', 'done', 'done'], failed: ['done', 'done', 'done', 'fail'], expired: ['done', 'fail', '', ''], cancelled: ['done', 'fail', '', ''] }[p.status] || ['done', '', '', ''];
   let body = '';
@@ -722,7 +722,7 @@ function statusView(p, M) {
   if (p.status === 'failed') $('#rt').onclick = async () => { await api('/api/payment/retry', { body: { ref: p.ref } }); checkout(p.ref); };
   if (p.status === 'verifying') {
     pollN = 0; const t0 = Date.now(); const tick = async () => {
-      if (!location.hash.startsWith('#/c/' + p.ref)) return;
+      if (!KP_LOC.hash.startsWith('#/c/' + p.ref)) return;
       const slow = $('#slow'); if (slow && Date.now() - t0 > 45000) slow.style.display = 'block';
       try { const s = await api('/api/status?ref=' + encodeURIComponent(p.ref)); if (s.status !== 'verifying') return checkout(p.ref); } catch (e) { /* retry */ }
       pollN++; timer = setTimeout(tick, pollN < 15 ? 4000 : 10000);   // Redis কমান্ড বাঁচাতে ধীরে ধীরে ব্যবধান বাড়ে
@@ -934,10 +934,10 @@ ${(d.audit || []).map(x => `<tr data-arow="${esc((x.action + ' ' + (x.detail || 
 // ---------- নতুন সেকশন (ইউজার) ----------
 const listOf = (x, ...keys) => { if (Array.isArray(x)) return x; for (const k of keys.concat(['items'])) if (x && Array.isArray(x[k])) return x[k]; return []; };
 const dt = v => v ? esc(new Date(v).toLocaleString()) : '—';
-const pubUrl = h => { const base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; const m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){const map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} return base+'/app.html'+h; };
+const pubUrl = h => { const base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; const m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){const map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} return base+'/users/dashboard'+h; };
 const pubLink = u => { const s=String(u||''); const i=s.indexOf('#/'); if(i>-1) return pubUrl(s.slice(i)); const m=s.match(/\/(p|i|pay|s|sub|r)\/[^\s]+/); return m?('https://kryopay.kesug.com'+m[0]):s; }; /* API checkoutUrl may carry vercel.app host: customer links always main URL */
 const stBadge = s => { const m = { pending: ['clock', t('অপেক্ষায়', 'Pending'), 'amber'], approved: ['check', t('অনুমোদিত', 'Approved'), 'green'], rejected: ['x', t('প্রত্যাখ্যাত', 'Rejected'), 'red'], done: ['check', t('সম্পন্ন', 'Done'), 'green'], active: ['check', t('চালু', 'Active'), 'green'], paid: ['check', t('পরিশোধিত', 'Paid'), 'green'], unpaid: ['clock', t('বাকি', 'Unpaid'), 'amber'], partial: ['clock', t('আংশিক', 'Partial'), 'amber'], sent: ['check', t('পাঠানো হয়েছে', 'Sent'), 'green'], overdue: ['alert', t('মেয়াদ পেরিয়েছে', 'Overdue'), 'red'], open: ['clock', t('খোলা', 'Open'), 'amber'], replied: ['check', t('উত্তর দেওয়া হয়েছে', 'Replied'), 'green'], closed: ['x', t('বন্ধ', 'Closed'), 'red'] }[s]; return m ? `<span class="badge ${m[2]}">${ic(m[0], 13)}${m[1]}</span>` : badge(s || '—'); };
-function goCheckout(r) { const u = r && (r.checkoutUrl || r.url); if (u && u.includes('#/')) { location.hash = u.slice(u.indexOf('#')); return; } if (u && /^https?:/.test(u)) { location.href = u; return; } if (r && r.ref) location.hash = '#/c/' + r.ref; }
+function goCheckout(r) { const u = r && (r.checkoutUrl || r.url); if (u && u.includes('#/')) { KP_LOC.hash = u.slice(u.indexOf('#')); return; } if (u && /^https?:/.test(u)) { location.href = u; return; } if (r && r.ref) KP_LOC.hash = '#/c/' + r.ref; }
 const emptyMsg = m => `<p class="muted center" style="padding:18px 0 6px">${esc(m)}</p>`;
 const secHead = (icon, bnT, enT, bnS, enS) => `<h2 style="font-size:19px">${ic(icon, 20)}${t(bnT, enT)}</h2>${bnS ? `<p class="muted">${t(bnS, enS)}</p>` : ''}`;
 async function loadStoreSwitcher() {
@@ -1017,7 +1017,7 @@ async function secInvoices(el) {
   <h3 style="margin:22px 0 6px">${t('আপনার ইনভয়েস', 'Your invoices')}</h3>
   ${list.length ? `<div class="tw"><table><thead><tr><th>Ref</th><th>${t('গ্রাহক', 'Customer')}</th><th>${t('মোট', 'Total')}</th><th>${t('দেওয়া হয়েছে', 'Paid')}</th><th>${t('বাকি', 'Due')}</th><th>${t('অবস্থা', 'Status')}</th><th></th></tr></thead><tbody>
   ${list.map(v => { const tot = invTotal(v), paid = Number(v.paid ?? v.paidAmount ?? 0), due = v.due != null ? Number(v.due) : Math.max(0, tot - paid); const link = pubUrl('#/invoice/' + v.ref);
-    return `<tr><td><a href="#/invoice/${esc(v.ref)}">${esc(v.ref)}</a><div class="muted" style="font-size:12px">${dt(v.createdAt || v.created)}</div></td><td>${esc(v.customer || '—')}<div class="muted" style="font-size:12px">${esc(v.phone || '')}${v.address ? ' · ' + esc(v.address) : ''}${v.dueDate ? ' · ' + t('শেষ তারিখ','Due') + ': ' + esc(v.dueDate) : ''}</div></td><td>৳ ${fmt(tot)}</td><td>৳ ${fmt(paid)}</td><td>৳ ${fmt(due)}</td><td>${stBadge(v.status || (due <= 0 ? 'paid' : paid > 0 ? 'partial' : 'unpaid'))}</td>
+    return `<tr><td><a href="/invoice/${esc(v.ref)}">${esc(v.ref)}</a><div class="muted" style="font-size:12px">${dt(v.createdAt || v.created)}</div></td><td>${esc(v.customer || '—')}<div class="muted" style="font-size:12px">${esc(v.phone || '')}${v.address ? ' · ' + esc(v.address) : ''}${v.dueDate ? ' · ' + t('শেষ তারিখ','Due') + ': ' + esc(v.dueDate) : ''}</div></td><td>৳ ${fmt(tot)}</td><td>৳ ${fmt(paid)}</td><td>৳ ${fmt(due)}</td><td>${stBadge(v.status || (due <= 0 ? 'paid' : paid > 0 ? 'partial' : 'unpaid'))}</td>
     <td><div class="acts"><button type="button" class="small ghost" data-copy="${esc(link)}">${ic('copy', 14)}${t('লিংক', 'Link')}</button><a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${esc(String(v.phone || '').replace(/\D/g, '').replace(/^0/, '880'))}?text=${encodeURIComponent(link)}">WhatsApp</a><button type="button" class="small red" data-inv-del="${esc(v.ref)}">${ic('trash', 14)}</button></div></td></tr>`; }).join('')}</tbody></table></div>` : emptyMsg(t('এখনো কোনো ইনভয়েস নেই', 'No invoices yet'))}`;
   const bindDel = () => $$('.ii-del').forEach(b => b.onclick = () => { if ($$('.inv-item').length > 1) b.closest('.inv-item').remove(); });
   bindDel(); $('#inv-add').onclick = () => { $('#inv-items').insertAdjacentHTML('beforeend', itemRow()); bindDel(); };
@@ -1067,7 +1067,7 @@ async function secShop(el) {
   ${link ? `<div class="set-sec" style="margin-top:16px"><h3>${ic('link', 17)}${t('আপনার পেমেন্ট পেজের লিংক', 'Your payment page link')}</h3>
   <div class="keyrow"><code>${esc(link)}</code><button type="button" class="copy" data-copy="${esc(link)}">${ic('copy', 15)}${t('কপি', 'Copy')}</button>
   <a class="small ghost" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(link)}">WhatsApp</a>
-  <a class="small ghost" style="text-decoration:none" href="#/shop/${esc(shop.slug)}">${t('দেখুন', 'View')}</a></div></div>` : ''}`;
+  <a class="small ghost" style="text-decoration:none" href="/shop/${esc(shop.slug)}">${t('দেখুন', 'View')}</a></div></div>` : ''}`;
   $('#shop-form').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     const body = { slug: String(f.slug || '').trim().toLowerCase().replace(/[^a-z0-9-]/g, '-'), name: f.name, desc: f.desc, enabled: !!f.enabled };
     try { await busy(ev.target.querySelector('button'), () => api('/api/shop', { body })); toast(t('পেমেন্ট পেজ সেভ হয়েছে', 'Payment page saved')); secShop(el); } catch (x) { toast(x.message); } };
@@ -1219,7 +1219,7 @@ async function secSmsData(el) {
     <select name="gateway"><option value="">${t('সব গেটওয়ে', 'All gateways')}</option>${WALLET_DEFS.map(x=>`<option value="${x.key}" ${gw===x.key?'selected':''}>${x.name}</option>`).join('')}</select>
     <button type="submit" class="small ghost">${t('খুঁজুন', 'Search')}</button></form>
     ${(d.items||[]).length ? `<div class="tw"><table><thead><tr><th>${t('পরিমাণ','Amount')}</th><th>${t('প্রেরক','Sender')}</th><th>TrxID</th><th>${t('গেটওয়ে','Gateway')}</th><th>${t('মিলেছে','Matched')}</th><th>${t('সময়','Time')}</th></tr></thead><tbody>
-    ${d.items.map(x=>`<tr><td>৳${fmt(x.amount)}</td><td>${esc(x.sender||'—')}</td><td>${esc(x.trx||'—')}</td><td>${esc(x.gateway||'—')} <span class="badge gray">${esc(x.source||'')}</span></td><td>${x.matched?`<span class="badge green">${ic('check',13)}${t('মিলেছে · ','Matched · ')}${esc(x.matched)}</span>`:x.state==='waiting'?`<span class="badge amber">${ic('clock',13)}${t('মিল খোঁজা চলছে','Waiting to match')}</span>`:`<span class="badge red">${ic('x',13)}${t('মেলেনি','Not matched')}</span><div class="muted" style="font-size:12px;max-width:320px">${esc(t(x.reasonBn||'',x.reasonEn||''))}</div><a href="#/dashboard/links">${t('পেমেন্ট হাতে অনুমোদন করুন','Approve payment manually')}</a>`}</td><td>${dt(x.created)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('কোনো SMS ডেটা নেই','No SMS data yet'))}`;
+    ${d.items.map(x=>`<tr><td>৳${fmt(x.amount)}</td><td>${esc(x.sender||'—')}</td><td>${esc(x.trx||'—')}</td><td>${esc(x.gateway||'—')} <span class="badge gray">${esc(x.source||'')}</span></td><td>${x.matched?`<span class="badge green">${ic('check',13)}${t('মিলেছে · ','Matched · ')}${esc(x.matched)}</span>`:x.state==='waiting'?`<span class="badge amber">${ic('clock',13)}${t('মিল খোঁজা চলছে','Waiting to match')}</span>`:`<span class="badge red">${ic('x',13)}${t('মেলেনি','Not matched')}</span><div class="muted" style="font-size:12px;max-width:320px">${esc(t(x.reasonBn||'',x.reasonEn||''))}</div><a href="/users/dashboard/links">${t('পেমেন্ট হাতে অনুমোদন করুন','Approve payment manually')}</a>`}</td><td>${dt(x.created)}</td></tr>`).join('')}</tbody></table></div>` : emptyMsg(t('কোনো SMS ডেটা নেই','No SMS data yet'))}`;
     $('#sms-paste').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
       try { const r = await api('/api/sms/manual', { body: f });
         toast(r.matchedRef ? t('পেমেন্ট মিলেছে: ','Payment matched: ') + r.matchedRef : t('SMS সেভ হয়েছে, এখনো কোনো পেমেন্ট মেলেনি','SMS saved, no payment matched yet'));
@@ -1476,7 +1476,7 @@ function teamAcceptPage(code, e) {
   $('#team-accept').onsubmit = async ev => { ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));
     try { const r = await busy(ev.target.querySelector('button'), () => api('/api/team/accept', { body: { code, email: f.email.trim() } }));
       const tok = r.token || r.tok; if (tok) localStorage.setItem('tok', tok);
-      toast(t('টিমে যোগ দেওয়া হয়েছে', 'You have joined the team')); location.hash = '#/dashboard'; }
+      toast(t('টিমে যোগ দেওয়া হয়েছে', 'You have joined the team')); KP_LOC.hash = '#/dashboard'; }
     catch (x) { teamAcceptPage(code, x.message); } };
 }
 
@@ -1519,7 +1519,7 @@ async function demoPage() {
 ${methods.map((m, i) => `<div class="m${selected === m.key ? ' sel' : ''}" style="--i:${i}" data-k="${esc(m.key)}" data-kind="${isCryptoMethod(m) ? 'crypto' : 'mfs'}" role="button" tabindex="0"><span class="tick">${ic('check', 14)}</span><div class="lg"><img src="${esc(logoOf(m))}" alt="${esc(m.name)}" onerror="logoFallback(this)"></div>${esc(m.name)}${isCryptoMethod(m) ? `<div class="muted" style="font-size:11px">Crypto</div>` : m.kind === 'bank' ? `<div class="muted" style="font-size:11px">Bank</div>` : m.kind === 'qr' ? `<div class="muted" style="font-size:11px">Bangla QR</div>` : ''}</div>`).join('')}</div>
 <div id="demo-err"></div>
 <button type="submit" class="green" id="demo-submit">${t('জমা দিন — পেমেন্ট ধাপে যান', 'Submit — go to payment step')} ${ic('arrow', 18)}</button></form>
-<p class="muted center" style="margin-top:14px"><a href="index.html">${ic('back', 14)} ${t('হোমপেজে ফিরুন', 'Back to home')}</a> · <a href="#/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')}</a></p>${secure()}</div></main>`);
+<p class="muted center" style="margin-top:14px"><a href="index.html">${ic('back', 14)} ${t('হোমপেজে ফিরুন', 'Back to home')}</a> · <a href="/users/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')}</a></p>${secure()}</div></main>`);
       const amtIn = document.querySelector('#demo-form [name=amount]');
       const syncAmt = () => { const v = Number(amtIn.value); if (isFinite(v) && v > 0) amount = v; const el = $('#demo-amt-view'); if (el) el.textContent = '৳ ' + fmt(isFinite(v) && v > 0 ? v : 0); $$('.demo-chip[data-amt]').forEach(c => { const on = Number(c.dataset.amt) === v; c.classList.toggle('sel', on); c.setAttribute('aria-pressed', String(on)); }); };
       amtIn.oninput = syncAmt; amtIn.onblur = () => { const v = Number(amtIn.value); if (isFinite(v) && v > 0) amtIn.value = String(Math.round(v * 100) / 100); syncAmt(); };
@@ -1574,7 +1574,7 @@ ${m.number ? `<div class="box"><div class="muted">${crypto ? t('ডেমো UID
         if (!crypto && sender && !/^01\d{9}$/.test(sender.replace(/[\s-]/g, ''))) { $('#demo-err').innerHTML = err(t('সঠিক ১১-সংখ্যার মোবাইল নম্বর দিন (01XXXXXXXXX), অথবা ফাঁকা রাখুন', 'Enter a valid 11-digit mobile number (01XXXXXXXXX), or leave it blank')); return; }
         if (!trx) trx = 'DEMO' + Math.random().toString(36).slice(2, 8).toUpperCase();
         stage = 4; paint(); window.scrollTo(0, 0);
-        timer = setTimeout(() => { if (!/^#\/(demo|sandbox)/.test(location.hash) || stage !== 4) return; stage = 5; paint(); confetti(); window.scrollTo(0, 0); }, 1600); };
+        timer = setTimeout(() => { if (!/^#\/(demo|sandbox)/.test(KP_LOC.hash) || stage !== 4) return; stage = 5; paint(); confetti(); window.scrollTo(0, 0); }, 1600); };
       return;
     }
     if (stage === 4) {
@@ -1594,7 +1594,7 @@ ${sender ? `<div class="kv"><span>${t('প্রেরক', 'Sender')}</span><b>
 <div class="kv"><span>Transaction ID</span><b>${esc(trx)}</b></div>
 <div class="kv"><span>${t('অবস্থা', 'Status')}</span><b>${badge('paid')}</b></div></div>
 <button type="button" class="ghost" id="demo-again" style="margin-top:16px">${ic('refresh', 18)}${t('আবার ডেমো দেখুন', 'Try the demo again')}</button>
-<a class="btn" href="#/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')} ${ic('arrow', 18)}</a>
+<a class="btn" href="/users/register">${t('ফ্রি অ্যাকাউন্ট খুলুন', 'Create a free account')} ${ic('arrow', 18)}</a>
 <p class="muted center" style="margin-top:14px"><a href="index.html">${ic('back', 14)} ${t('হোমপেজে ফিরুন', 'Back to home')}</a></p>${secure()}</div></main>`);
     $('#demo-again').onclick = () => { stage = 1; sender = ''; trx = ''; ref = ''; paint(); window.scrollTo(0, 0); };
   };
@@ -1605,7 +1605,7 @@ ${sender ? `<div class="kv"><span>${t('প্রেরক', 'Sender')}</span><b>
     const norm = (list || []).map(x => { if (typeof x === 'string') { const d = walletDef(x); return { key: x, name: d.name || x, logo: d.logo, kind: d.kind, number: d.kind === 'qr' ? '' : d.kind === 'crypto' ? 'DEMO-UID-123456' : '01700000000', network: d.kind === 'crypto' ? 'Demo Network' : '' }; }
       const d = walletDef(x.key || x.id); return { key: x.key || x.id, name: x.name || d.name || x.key || x.id, logo: x.logo || d.logo, kind: x.kind || d.kind || 'mfs',
         number: x.number || '', network: x.network || '', mtype: x.mtype || '', steps: x.steps || '', stepsEn: x.stepsEn || '' }; }).filter(x => x.key);
-    if (norm.length && stage === 1 && /^#\/(demo|sandbox)/.test(location.hash)) {
+    if (norm.length && stage === 1 && /^#\/(demo|sandbox)/.test(KP_LOC.hash)) {
       methods = norm; if (!methods.some(x => x.key === selected)) selected = methods[0].key;
       const rMerch = r && (r.merchant || r.businessName || r.merchantName); if (rMerch) merchant = String(rMerch);
       const cur = document.querySelector('#demo-form [name=amount]'); if (cur && Number(cur.value) > 0) amount = Number(cur.value);
@@ -1638,11 +1638,11 @@ function initGlass(section) {
     const host = $('.sec-overview'); if (host && !$('#qa-card')) {
       const qa = document.createElement('div'); qa.className = 'card sec sec-overview'; qa.id = 'qa-card';
       qa.innerHTML = `<h2>${ic('zap', 18)}${t('দ্রুত অ্যাকশন', 'Quick actions')}</h2><div class="qa-grid">
-        <a class="qa" href="#/dashboard/new">${ic('plus', 22)}${t('নতুন পেমেন্ট', 'New payment')}</a>
-        <a class="qa" href="#/dashboard/links">${ic('link', 22)}${t('পেমেন্ট লিংক', 'Payment link')}</a>
-        <a class="qa" href="#/dashboard/invoices">${ic('file-text', 22)}${t('ইনভয়েস', 'Invoice')}</a>
-        <a class="qa" href="#/dashboard/wallet">${ic('wallet', 22)}${t('ওয়ালেট', 'Wallet')}</a>
-        <a class="qa" href="#/dashboard/exports">${ic('download', 22)}${t('এক্সপোর্ট', 'Export')}</a>
+        <a class="qa" href="/users/dashboard/new">${ic('plus', 22)}${t('নতুন পেমেন্ট', 'New payment')}</a>
+        <a class="qa" href="/users/dashboard/links">${ic('link', 22)}${t('পেমেন্ট লিংক', 'Payment link')}</a>
+        <a class="qa" href="/users/dashboard/invoices">${ic('file-text', 22)}${t('ইনভয়েস', 'Invoice')}</a>
+        <a class="qa" href="/users/dashboard/wallet">${ic('wallet', 22)}${t('ওয়ালেট', 'Wallet')}</a>
+        <a class="qa" href="/users/dashboard/exports">${ic('download', 22)}${t('এক্সপোর্ট', 'Export')}</a>
         <a class="qa" href="#" id="qa-search">${ic('search', 22)}${t('সার্চ (Ctrl+K)', 'Search (Ctrl+K)')}</a></div>`;
       host.after(qa);
       const sb = $('#qa-search'); if (sb) sb.onclick = e => { e.preventDefault(); openCmdk(); };
@@ -1654,13 +1654,13 @@ function initGlass(section) {
     bar.style.cssText = 'position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:150;display:flex;gap:12px;align-items:center;padding:10px 18px;border-radius:99px;background:rgba(15,23,42,.75);backdrop-filter:blur(20px);color:#fff;font-weight:650;font-size:14px;box-shadow:0 20px 50px -12px rgba(0,0,0,.5)';
     bar.innerHTML = `${ic('eye', 17)} ${t('অ্যাডমিন ভিউ (শুধু দেখা যাবে)', 'Admin view (read-only)')} <button type="button" class="small" id="imp-exit" style="margin:0">${t('অ্যাডমিনে ফিরুন', 'Back to admin')}</button>`;
     document.body.appendChild(bar);
-    $('#imp-exit').onclick = () => { localStorage.removeItem('tok'); localStorage.removeItem('impersonating'); bar.remove(); location.hash = '#/admin/users'; };
+    $('#imp-exit').onclick = () => { localStorage.removeItem('tok'); localStorage.removeItem('impersonating'); bar.remove(); KP_LOC.hash = '#/admin/users'; };
   }
 }
 /* command palette */
 let cmdkSel = 0;
 function cmdkItems(q) {
-  const admin = location.hash.startsWith('#/admin');
+  const admin = KP_LOC.hash.startsWith('#/admin');
   const menu = admin ? ADMIN_MENU : USER_MENU;
   const base = admin ? '#/admin/' : '#/dashboard/';
   let items = menu.map(([k, icon, bnT, enT]) => ({ icon, label: t(bnT, enT), go: base + k }));
@@ -1683,7 +1683,7 @@ function openCmdk() {
       const items = $$('.cmdk-item', box);
       if (e.key === 'ArrowDown') { e.preventDefault(); cmdkSel = Math.min(items.length - 1, cmdkSel + 1); }
       else if (e.key === 'ArrowUp') { e.preventDefault(); cmdkSel = Math.max(0, cmdkSel - 1); }
-      else if (e.key === 'Enter') { const it = items[cmdkSel]; if (it) { closeCmdk(); location.hash = it.dataset.go; } return; }
+      else if (e.key === 'Enter') { const it = items[cmdkSel]; if (it) { closeCmdk(); KP_LOC.hash = it.dataset.go; } return; }
       else if (e.key === 'Escape') { closeCmdk(); return; } else return;
       items.forEach((x, i) => x.classList.toggle('sel', i === cmdkSel));
     });
@@ -1695,7 +1695,7 @@ function drawCmdk(q) {
   const items = cmdkItems(q);
   list.innerHTML = items.length ? items.map((x, i) => `<div class="cmdk-item${i === 0 ? ' sel' : ''}" data-go="${x.go}">${ic(x.icon, 18)}${esc(x.label)}</div>`).join('')
     : `<p class="muted center" style="padding:16px">${t('কিছু পাওয়া যায়নি', 'Nothing found')}</p>`;
-  $$('.cmdk-item', list).forEach(el => el.onclick = () => { closeCmdk(); location.hash = el.dataset.go; });
+  $$('.cmdk-item', list).forEach(el => el.onclick = () => { closeCmdk(); KP_LOC.hash = el.dataset.go; });
 }
 function closeCmdk() { const b = $('#cmdk'); if (b) b.classList.remove('open'); }
 document.addEventListener('keydown', e => {
@@ -1765,7 +1765,7 @@ async function secThemes(el) {
         <div style="font-weight:800">${SITE}</div><div style="opacity:.85;font-size:13px">${t('চেকআউট প্রিভিউ', 'Checkout preview')} · ৳${bn(500)}</div>
         <div style="margin-top:10px;background:rgba(255,255,255,.9);color:#0f172a;border-radius:99px;padding:8px;text-align:center;font-weight:700;font-size:13px">${t('পেমেন্ট করুন', 'Pay now')}</div></div>
         <b>${esc(x.name)}</b><span class="muted" style="font-size:12.5px">${t('ডিজাইন', 'Design')} ${x.design.slice(1)} · ${esc(x.color)}${x.dark ? ' · ' + t('ডার্ক', 'Dark') : ''}</span>
-        <span style="display:flex;gap:8px"><a class="small ghost" href="#/dashboard/design">${t('ডিজাইনে যান', 'Open Design')}</a>
+        <span style="display:flex;gap:8px"><a class="small ghost" href="/users/dashboard/design">${t('ডিজাইনে যান', 'Open Design')}</a>
         <button type="button" class="small ghost" data-del="${esc(x.id)}" style="margin:0">${t('মুছুন', 'Delete')}</button></span></div>`).join('')}</div>`
       : `<p class="muted center" style="padding:14px 0">${t('এখনো থিম সেভ করা নেই', 'No saved themes yet')}</p>`;
     $$('[data-del]', el).forEach(b => b.onclick = async () => { const r = await api('/api/themes', { method: 'POST', body: { deleteId: b.dataset.del } }); draw(r.themes); });
@@ -1855,7 +1855,7 @@ async function secAdminControl(el) {
   $$('[data-imp]', el).forEach(b => b.onclick = async () => {
     const d = await api('/api/admin/impersonate', { admin: true, method: 'POST', body: { id: b.dataset.imp } });
     localStorage.setItem('tok', d.token); localStorage.setItem('impersonating', '1');
-    toast(t('ইউজার ভিউ খুলছে (শুধু দেখা যাবে)', 'Opening user view (read-only)')); location.hash = '#/dashboard/overview'; });
+    toast(t('ইউজার ভিউ খুলছে (শুধু দেখা যাবে)', 'Opening user view (read-only)')); KP_LOC.hash = '#/dashboard/overview'; });
   $('#bulk-run', el).onclick = async () => {
     const ids = $$('.bulk-id', el).filter(x => x.checked).map(x => x.value);
     if (!ids.length) return toast(t('আগে ইউজার বাছুন', 'Select users first'));
@@ -1926,7 +1926,7 @@ setInterval(tidySidebar, 800);
 async function route() {
   stopTimer(); window.scrollTo(0, 0);
   const rootEl = $('#root'); if (rootEl && !rootEl.innerHTML) rootEl.innerHTML = '<main class="wrap"><div class="card center"><p class="muted">' + t('লোড হচ্ছে…', 'Loading…') + '</p></div></main>';
-  const h = location.hash.replace(/^#\/?/, ''), s = h.split('/'), tok = localStorage.getItem('tok');
+  const h = KP_LOC.hash.replace(/^#\/?/, ''), s = h.split('/'), tok = localStorage.getItem('tok');
   const TITLES = { overview: ['ড্যাশবোর্ড', 'Dashboard'], paymethods: ['পেমেন্ট মেথড', 'Payment methods'], new: ['নতুন পেমেন্ট', 'New payment'], links: ['পেমেন্ট লিংক', 'Payment links'], design: ['ডিজাইন', 'Design'], device: ['SMS ডিভাইস', 'SMS device'], api: ['API', 'API'], invoices: ['ইনভয়েস', 'Invoices'], shop: ['পেমেন্ট পেজ', 'Payment page'], coupons: ['কুপন', 'Coupons'], refunds: ['রিফান্ড', 'Refunds'], customers: ['গ্রাহক', 'Customers'], team: ['টিম', 'Team'], reminders: ['রিমাইন্ডার', 'Reminders'], reports: ['রিপোর্ট', 'Reports'], stores: ['দোকান', 'Stores'], wallet: ['ওয়ালেট ব্যালেন্স', 'Wallet balance'], smsdata: ['SMS ডেটা', 'SMS data'], tickets: ['সাপোর্ট টিকিট', 'Support tickets'], settings: ['সেটিংস', 'Settings'], billing: ['বিলিং ও প্ল্যান', 'Billing & plan'], notifications: ['নোটিফিকেশন', 'Notifications'], account: ['অ্যাকাউন্ট ও নিরাপত্তা', 'Account & security'] };
   if (s[0] === 'dashboard') { const x = TITLES[s[1] || 'overview'] || TITLES.overview; setTitle(x[0], x[1]); }
   else if (s[0] === 'admin') setTitle('অ্যাডমিন', 'Admin');
@@ -1934,12 +1934,12 @@ async function route() {
   else if (s[0] === 'invoice') setTitle('ইনভয়েস', 'Invoice');
   else if (s[0] === 'demo') setTitle('ডেমো চেকআউট', 'Demo checkout');
   try {
-    if (!h) { location.hash = tok ? '#/dashboard' : '#/login'; return; }
-    if (s[0] === 'login' || s[0] === 'register') { if (tok) { location.hash = '#/dashboard'; return; } return authPage(s[0]); }
+    if (!h) { KP_LOC.hash = tok ? '#/dashboard' : '#/login'; return; }
+    if (s[0] === 'login' || s[0] === 'register') { if (tok) { KP_LOC.hash = '#/dashboard'; return; } return authPage(s[0]); }
     if (s[0] === 'verify') return verifyPage(); if (s[0] === 'forgot') return forgotPage();
     if (s[0] === 'reset') { const q = new URLSearchParams(h.split('?')[1] || ''); return resetPage(s[1] || '', q.get('email') || ''); }
-    if (s[0] === 'dashboard') { if (!tok) { location.hash = '#/login'; return; } return dashboard(s[1] || 'overview'); }
-    if (s[0] === 'docs') { location.href = 'docs.html'; return; }
+    if (s[0] === 'dashboard') { if (!tok) { KP_LOC.hash = '#/login'; return; } return dashboard(s[1] || 'overview'); }
+    if (s[0] === 'docs') { location.href = '/docs'; return; }
     if (s[0] === 'demo') return demoPage();
     if (s[0] === 'c' && s[1]) return checkout(s[1], s[2]);
     if (s[0] === 'invoice' && s[1]) return invoicePage(decodeURIComponent(s[1]));
@@ -1947,14 +1947,14 @@ async function route() {
     if (s[0] === 'receipt' && s[1]) return receiptPage(decodeURIComponent(s[1]));
     if (s[0] === 'team' && s[1]) return teamAcceptPage(decodeURIComponent(s[1]));
     if (s[0] === 'admin') { if (!localStorage.getItem('atok')) return adminLogin(); return admin(ADMIN_MENU.some(x => x[0] === s[1]) ? s[1] : 'p'); }
-    if (s[0] === 'admin-tools') { location.hash = '#/admin-tools3'; return; }
-    if (s[0] === 'tools') { location.hash = '#/tools3'; return; }
+    if (s[0] === 'admin-tools') { KP_LOC.hash = '#/admin-tools3'; return; }
+    if (s[0] === 'tools') { KP_LOC.hash = '#/tools3'; return; }
     const NEED_PARAM = ['promo', 'catalog', 'recurring', 'dshop', 'dproduct', 'delivery', 'track', 'thanks', 'course', 'event', 'donate', 'book', 'cod', 'emi', 'waorder', 'fbpay', 'pricealert', 'pay', 'trust', 'subscribe', 'manage-sub', 'sandbox-pay'];
     if (NEED_PARAM.includes(s[0]) && !s[1]) { setTitle('পেজ পাওয়া যায়নি', 'Page not found'); page(notFoundCard('পেজটি পাওয়া যায়নি', 'Page not found', t('এই লিংকে দরকারি তথ্য নেই। পুরো লিংকটি আবার কপি করে খুলুন।', 'This link is missing its required part. Copy the full link and open it again.'))); return; }
     const USER_MOD = ['features', 'tools3', 'growth', 'digital', 'insights', 'sixth', 'premium', 'premium2', 'page-builder', 'queues', 'subscriptions', 'diff', 'import', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'priority-support', 'routing', 'sdk', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report','v7','v7-telegram','v7-report','v7-fraud','v7-countdown','v7-leaderboard','v7-guide','status-v7','admin-map'];
     const ADMIN_MOD = ['admin-features', 'admin-tools3', 'admin-growth', 'admin-digital', 'admin-insights', 'admin-sixth'];
-    if (USER_MOD.includes(s[0]) && !tok) { const ADM_EQ = { growth: 'admin-growth', features: 'admin-features', tools3: 'admin-tools3', digital: 'admin-digital', insights: 'admin-insights', sixth: 'admin-sixth' }; if (localStorage.getItem('atok') && ADM_EQ[s[0]]) { location.hash = '#/' + ADM_EQ[s[0]]; return; } location.hash = '#/login'; return; }
-    if (ADMIN_MOD.includes(s[0]) && !localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
+    if (USER_MOD.includes(s[0]) && !tok) { const ADM_EQ = { growth: 'admin-growth', features: 'admin-features', tools3: 'admin-tools3', digital: 'admin-digital', insights: 'admin-insights', sixth: 'admin-sixth' }; if (localStorage.getItem('atok') && ADM_EQ[s[0]]) { KP_LOC.hash = '#/' + ADM_EQ[s[0]]; return; } KP_LOC.hash = '#/login'; return; }
+    if (ADMIN_MOD.includes(s[0]) && !localStorage.getItem('atok')) { KP_LOC.hash = '#/admin'; return; }
     if (['features', 'admin-features', 'tools3', 'admin-tools3', 'growth', 'admin-growth', 'promo', 'catalog', 'recurring', 'digital', 'admin-digital', 'dshop', 'dproduct', 'delivery', 'blog', 'status', 'insights', 'admin-insights', 'track', 'thanks', 'sixth', 'admin-sixth', 'course', 'event', 'donate', 'book', 'cod', 'emi', 'waorder', 'fbpay', 'pricealert', 'customer', 'stories', 'training', 'regions', 'premium', 'premium2', 'page-builder', 'queues', 'pay', 'subscriptions', 'subscribe', 'manage-sub', 'diff', 'import', 'fee-calculator', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'setup-assistant', 'free-tools', 'design-studio', 'trust-center', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'trust', 'priority-support', 'routing', 'sdk', 'sandbox-pay', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report','v7','v7-telegram','v7-report','v7-fraud','v7-countdown','v7-leaderboard','v7-guide','status-v7','admin-map'].includes(s[0])) { document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); return; } /* module routers handle */
     setTitle('পেজ পাওয়া যায়নি', 'Page not found'); page(notFoundCard('পেজটি পাওয়া যায়নি', 'Page not found', t('এই ঠিকানায় কোনো পেজ নেই: #/', 'There is no page at this address: #/') + h));
   } catch (x) { page(`<main class="wrap"><div class="card">${err(x.message)}</div></main>`); }
@@ -1970,7 +1970,7 @@ document.addEventListener('click', e => {
   const l = e.target.closest('[data-lang]'); if (l) { LANG = l.dataset.lang; localStorage.setItem('lang', LANG); route(); return; }
   const cm = e.target.closest('[data-copy-masked]'); if (cm) { toast(t('Key নিরাপত্তার জন্য লুকানো — নতুন key তৈরি করলে একবার দেখাবে, তখন পাশের কপি বোতামে কপি করুন', 'Key is masked for safety — regenerate to see a new key once, then copy it with the copy button')); return; }
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); return; }
-  const a = e.target.closest('[data-act]'); if (a) { if (a.dataset.act === 'logout') { localStorage.removeItem('tok'); location.hash = '#/login'; } if (a.dataset.act === 'alogout') { localStorage.removeItem('atok'); location.hash = '#/admin'; route(); } }
+  const a = e.target.closest('[data-act]'); if (a) { if (a.dataset.act === 'logout') { localStorage.removeItem('tok'); KP_LOC.hash = '#/login'; } if (a.dataset.act === 'alogout') { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; route(); } }
 });
 const ACT_LABELS = { 'sms-received': ['SMS এসেছে', 'SMS received'], 'sms-matched': ['SMS মিলেছে', 'SMS matched'], 'sms-not-matched': ['SMS মেলেনি', 'SMS not matched'], 'sms-paused': ['SMS ফরওয়ার্ডিং বন্ধ (paused)', 'SMS forwarding paused'], 'sms-resumed': ['SMS ফরওয়ার্ডিং চালু', 'SMS forwarding resumed'], 'sms-paused-skip': ['Paused থাকায় SMS বাদ গেছে', 'SMS skipped while paused'], 'payment-paid': ['পেমেন্ট সফল', 'Payment paid'], 'payment-failed': ['পেমেন্ট ব্যর্থ/বাতিল', 'Payment failed/rejected'], 'payment-create': ['পেমেন্ট তৈরি', 'Payment created'], 'mobile-app': ['অ্যাপ থেকে পেমেন্ট লিংক', 'Payment link from app'] };
 function actLabel(type) { const x = ACT_LABELS[type]; return x ? t(x[0], x[1]) : String(type || ''); }
@@ -1982,7 +1982,7 @@ function rtChip(at) { let el = document.getElementById('rt-sync');
     document.body.appendChild(el); }
   el.textContent = t('সর্বশেষ sync: ', 'Last synced: ') + new Date(at).toLocaleTimeString(); }
 async function rtPoll() {
-  const h = location.hash.replace(/^#\/?/, ''), sec = h.split('/')[1] || 'overview';
+  const h = KP_LOC.hash.replace(/^#\/?/, ''), sec = h.split('/')[1] || 'overview';
   if (document.hidden || rtBusy || !localStorage.getItem('tok') || !h.startsWith('dashboard')) return;
   if (!['overview', 'links', 'smsdata', 'activity', 'device', 'notifications'].includes(sec)) return;
   rtBusy = true;

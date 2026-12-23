@@ -88,7 +88,7 @@
   });
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -217,8 +217,8 @@
         '<span>' + T('লগআউট', 'Log out') + '</span></button>' : '';
     var tabs = opts.user
       ? '<nav class="pm-tabs" aria-label="Premium">' +
-        '<a href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
-        '<a href="#/premium"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
+        '<a href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
+        '<a href="/users/premium"' + (opts.tab === 'hub' ? ' class="on" aria-current="page"' : '') + '>' +
           ic('star', 16) + 'Premium</a>' +
         (opts.tab && opts.tab !== 'hub'
           ? '<a class="on" aria-current="page">' + ic(opts.tabIcon || 'star', 16) + esc(opts.tab) + '</a>' : '') +
@@ -249,12 +249,12 @@
         'If this Premium feature is not live yet, please check back shortly.') + '</p>' +
       '<p class="pm-actions" style="justify-content:center">' +
       (retryHash ? '<a class="pm-btn" href="' + retryHash + '">' + ic('refresh', 16) + T('আবার চেষ্টা করুন', 'Try again') + '</a>' : '') +
-      '<a class="pm-btn ghost" href="#/premium">' + ic('star', 16) + 'Premium</a>' +
+      '<a class="pm-btn ghost" href="/users/premium">' + ic('star', 16) + 'Premium</a>' +
       '<a class="pm-btn ghost" href="index.html">' + T('হোমে ফিরুন', 'Back home') + '</a></p></div>', opts);
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
   /* Standard seller page: login, loading, fetch, render, graceful error. */
@@ -982,7 +982,7 @@
       b.onclick = function () { amount = b.getAttribute('data-pm-quick'); paint(); };
     });
     var onKey = function (ev) {
-      if (!/^#\/pos/.test(location.hash) || !$('pm-pos-display')) {
+      if (!/^#\/pos/.test(KP_LOC.hash) || !$('pm-pos-display')) {
         document.removeEventListener('keydown', onKey);
         return;
       }
@@ -1515,7 +1515,7 @@
             'Install the plugin in your WordPress/WooCommerce store, paste your API key, and checkout is live.') + '</p>' +
           '<p class="pm-actions"><a class="pm-btn" href="downloads/kryopay-woocommerce.zip" download>' +
             ic('download', 16) + T('প্লাগইন ডাউনলোড (.zip)', 'Download plugin (.zip)') + '</a>' +
-            '<a class="pm-btn ghost" href="#/api-keys">' + ic('key', 16) +
+            '<a class="pm-btn ghost" href="/users/api-keys">' + ic('key', 16) +
             T('API কী নিন', 'Get an API key') + '</a></p></section>' +
       '</div>' +
       codeBox('pm-sdk-embed', T('ওয়েবসাইটে এমবেড বাটন', 'Embed button for your website'), 'link', embed,
@@ -1529,7 +1529,7 @@
 
   /* ================= MENU + ROUTER ================= */
   function injectMenu() {
-    if (!/^#\/dashboard/.test(location.hash) || !localStorage.getItem('tok')) return;
+    if (!/^#\/dashboard/.test(KP_LOC.hash) || !localStorage.getItem('tok')) return;
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('pm-nav-premium')) return;
     var a = document.createElement('a');
@@ -1555,7 +1555,7 @@
     'sdk': sdk
   };
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     if (s[0] === 'sandbox-pay' && s[1]) return sandboxPay(decodeURIComponent(s.slice(1).join('/')));
     if (s[0] === 'trust' && s[1]) return trustPublic(decodeURIComponent(s.slice(1).join('/')));
@@ -1572,7 +1572,7 @@
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('[data-lang]') &&
-        /^#\/(premium|sandbox|webhooks|api-keys|security|disputes|splits|escrow|accounting|pos|dunning|trust-settings|trust|priority-support|routing|sdk)(\/|$)/.test(location.hash)) {
+        /^#\/(premium|sandbox|webhooks|api-keys|security|disputes|splits|escrow|accounting|pos|dunning|trust-settings|trust|priority-support|routing|sdk)(\/|$)/.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

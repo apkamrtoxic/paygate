@@ -54,7 +54,7 @@
   }
 
   function hubPage() {
-    if (!localStorage.getItem('tok')) { location.hash = '#/login'; return; }
+    if (!localStorage.getItem('tok')) { KP_LOC.hash = '#/login'; return; }
     var my = ++seq;
     shell(head(T('v13 নতুন ফিচার', 'New in v13'), T('লোড হচ্ছে…', 'Loading…')));
     api('/api/v13/overview').then(function (d) {
@@ -63,7 +63,7 @@
       var standee = '<section class="v13-card"><h2>' + ic('qr', 19) + T('QR স্ট্যান্ডি মেকার', 'QR standee maker') + '</h2>' +
         (st.url
           ? '<div class="v13-standee v13-print" style="--v13c:' + esc(st.color) + '"><p class="v13-muted">Kryo Pay</p><h3>' + esc(st.title) + '</h3><p>' + esc(st.subtitle) + '</p><div class="qr">' + (st.qrSvg || '') + '</div><p class="url">' + esc(st.url) + '</p><p>' + T('bKash · Nagad · Rocket · ব্যাংক · Bangla QR', 'bKash · Nagad · Rocket · Bank · Bangla QR') + '</p></div>'
-          : '<p class="v13-muted">' + T('আগে পেমেন্ট পেজ সেট করুন, তারপর স্ট্যান্ডির QR সেখানে যাবে।', 'Set up your payment page first; the standee QR will point to it.') + '</p><a class="v13-btn ghost" href="#/dashboard/shop">' + T('পেমেন্ট পেজ', 'Payment page') + '</a>') +
+          : '<p class="v13-muted">' + T('আগে পেমেন্ট পেজ সেট করুন, তারপর স্ট্যান্ডির QR সেখানে যাবে।', 'Set up your payment page first; the standee QR will point to it.') + '</p><a class="v13-btn ghost" href="/users/dashboard/shop">' + T('পেমেন্ট পেজ', 'Payment page') + '</a>') +
         '<label class="v13-field"><span>' + T('দোকানের নাম', 'Shop name') + '</span><input id="v13-st-title" value="' + esc(st.title || '') + '"></label>' +
         '<label class="v13-field"><span>' + T('লেখা', 'Subtitle') + '</span><input id="v13-st-sub" value="' + esc(st.subtitle || '') + '"></label>' +
         '<label class="v13-field"><span>' + T('রঙ', 'Colour') + '</span><input id="v13-st-color" type="color" value="' + esc(st.color || '#0d9488') + '"></label>' +
@@ -84,7 +84,7 @@
             ['cashier', 'manager', 'view'].map(function (r) { return '<option value="' + r + '"' + (m.role === r ? ' selected' : '') + '>' + r + '</option>'; }).join('') +
             '</select></span></div>'; }).join('')
           : '<p class="v13-muted">' + T('টিম সদস্য নেই। টিম মেনু থেকে ক্যাশিয়ার রোলে আমন্ত্রণ পাঠান।', 'No team members yet. Invite with the cashier role from the Team menu.') + '</p>') +
-        '<div class="v13-actions"><a class="v13-btn ghost" href="#/dashboard/team">' + T('টিম মেনু', 'Team menu') + '</a></div></section>';
+        '<div class="v13-actions"><a class="v13-btn ghost" href="/users/dashboard/team">' + T('টিম মেনু', 'Team menu') + '</a></div></section>';
       var goalHtml = '<section class="v13-card"><h2>' + ic('target', 19) + T('বিক্রির লক্ষ্য (এই মাস)', 'Sales goal (this month)') + '</h2>' +
         '<p><b>' + tk(goal.achieved) + '</b> / ' + tk(goal.target) + ' · ' + bnNum(goal.percent || 0) + '% · ' + bnNum(goal.orders || 0) + ' ' + T('অর্ডার', 'orders') + '</p>' +
         '<div class="v13-bar"><i style="width:' + (goal.percent || 0) + '%"></i></div>' +
@@ -96,7 +96,7 @@
         '<p class="v13-muted">' + T('সুন্দর বাংলা ইনভয়েস — কথায় পরিমাণ, QR সহ। প্রিন্ট করে PDF সেভ করুন।', 'Nicer Bangla invoice with amount in words and QR. Print to save as PDF.') + '</p>' +
         ((d.invoices || []).length ? d.invoices.map(function (v) {
           return '<div class="v13-row"><span><b>' + esc(v.ref) + '</b> · ' + esc(v.customer) + '<br><span class="v13-muted">' + tk(v.total) + ' · ' + esc(v.status) + '</span></span>' +
-            '<a class="v13-btn small ghost" href="#/v13-invoice/' + encodeURIComponent(v.ref) + '">' + T('বাংলা PDF', 'Bangla PDF') + '</a></div>'; }).join('')
+            '<a class="v13-btn small ghost" href="/users/v13-invoice/' + encodeURIComponent(v.ref) + '">' + T('বাংলা PDF', 'Bangla PDF') + '</a></div>'; }).join('')
           : '<p class="v13-muted">' + T('ইনভয়েস নেই।', 'No invoices yet.') + '</p>') + '</section>';
       var revHtml = '<section class="v13-card"><h2>' + ic('star', 19) + T('মার্চেন্ট রিভিউ', 'Merchant reviews') + '</h2>' +
         '<p><span class="v13-stars">' + stars(rev.avg || 0) + '</span> <b>' + bnNum(rev.avg || 0) + '</b> · ' + bnNum(rev.count || 0) + ' ' + T('রিভিউ', 'reviews') + '</p>' +
@@ -169,7 +169,7 @@
   }
 
   function invoicePage(ref) {
-    if (!localStorage.getItem('tok')) { location.hash = '#/login'; return; }
+    if (!localStorage.getItem('tok')) { KP_LOC.hash = '#/login'; return; }
     var my = ++seq;
     shell(head(T('বাংলা ইনভয়েস', 'Bangla invoice'), T('লোড হচ্ছে…', 'Loading…')), true);
     api('/api/v13/invoice/' + encodeURIComponent(ref)).then(function (d) {
@@ -177,7 +177,7 @@
       var v = d.invoice, m = d.merchant;
       var items = (v.items && v.items.length) ? v.items : [{ name: v.note || 'পেমেন্ট', qty: 1, price: v.total }];
       shell('<div class="v13-actions v13-noprint" style="margin-bottom:12px">' +
-        '<a class="v13-btn ghost" href="#/v13">' + T('ফিরুন', 'Back') + '</a>' +
+        '<a class="v13-btn ghost" href="/users/v13">' + T('ফিরুন', 'Back') + '</a>' +
         '<button class="v13-btn" onclick="window.print()">' + ic('printer', 16) + T('প্রিন্ট / PDF সেভ করুন', 'Print / save PDF') + '</button></div>' +
         '<div class="v13-inv v13-print">' +
         '<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap">' +
@@ -207,7 +207,7 @@
   function injectMenu() {
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('v13-nav')) return;
-    if (/^#\/dashboard/.test(location.hash) && localStorage.getItem('tok')) {
+    if (/^#\/dashboard/.test(KP_LOC.hash) && localStorage.getItem('tok')) {
       var a = document.createElement('a');
       a.id = 'v13-nav'; a.href = '#/v13'; a.className = 'menu-item';
       a.innerHTML = ic('zap', 17) + '<span>' + T('v13 নতুন', 'New v13') + '</span>';
@@ -215,18 +215,18 @@
     }
   }
   function injectReceipt() {
-    var m = /^#\/receipt\/([^/?#]+)/.exec(location.hash || '');
+    var m = /^#\/receipt\/([^/?#]+)/.exec(KP_LOC.hash || '');
     if (!m || document.getElementById('v13-receipt-link')) return;
     var card = document.querySelector('#root .card');
     if (!card) return;
     var d = document.createElement('div');
     d.id = 'v13-receipt-link'; d.className = 'v13-actions'; d.style.justifyContent = 'center';
-    d.innerHTML = '<a class="v13-btn ghost" href="#/v13-customer/' + encodeURIComponent(decodeURIComponent(m[1])) + '">' +
+    d.innerHTML = '<a class="v13-btn ghost" href="/v13-customer/' + encodeURIComponent(decodeURIComponent(m[1])) + '">' +
       ic('star', 16) + T('রেটিং দিন / রিফান্ড চান', 'Rate / request refund') + '</a>';
     card.appendChild(d);
   }
   function route() {
-    var h = (location.hash || '').replace(/^#\//, '');
+    var h = (KP_LOC.hash || '').replace(/^#\//, '');
     var s = h.split('?')[0].split('/');
     if (s[0] === 'v13') return hubPage();
     if (s[0] === 'v13-customer' && s[1]) return customerPage(decodeURIComponent(s[1]));

@@ -35,7 +35,7 @@
 
   /* ---------- analytics beacon on pay/shop/invoice pages ---------- */
   function beacon() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     var page = /#\/c\//.test(h) ? 'checkout' : /#\/shop/.test(h) ? 'shop' : /#\/invoice/.test(h) ? 'invoice' : /#\/recurring\//.test(h) ? 'recurring' : '';
     if (!page) return;
     var ref = (h.split('/')[2] || '').split('?')[0];
@@ -75,7 +75,7 @@
         b.onclick = function () { go(items[Number(b.dataset.i)]); };
       });
     }
-    function go(c) { if (!c) return; close(); if (/\.html$/.test(c[2])) location.href = c[2]; else location.hash = c[2]; }
+    function go(c) { if (!c) return; close(); if (/\.html$/.test(c[2])) location.href = c[2]; else KP_LOC.hash = c[2]; }
     function close() { wrap.remove(); document.removeEventListener('keydown', key); }
     function key(e) {
       if (e.key === 'Escape') close();
@@ -92,7 +92,7 @@
 
   /* ---------- shared page shell ---------- */
   function shell(titleBn, titleEn, inner) {
-    return '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') +
+    return '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="/users/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') +
       '</a><h1>' + T(titleBn, titleEn) + '</h1><button class="fx-btn ghost" id="fxPaletteBtn">Ctrl+K ' + T('কমান্ড', 'Command') + '</button></div>' + inner + '</div>';
   }
   function bar(pct, label) {
@@ -118,7 +118,7 @@
       api('/api/me').catch(function () { return {}; }),
     ]).then(function (res) {
       var lim = res[0], prefs = res[1].prefs || {}, loy = res[2], rec = res[3].recurring || [], ana = res[4], me = res[5];
-      var shopUrl = (me.shop && me.shop.slug) ? (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + '#/shop/' + me.shop.slug : ((me.settings && me.settings.paymentLink) || (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname));
+      var shopUrl = (me.shop && me.shop.slug) ? (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + '#/shop/' + me.shop.slug : ((me.settings && me.settings.paymentLink) || (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname));
       var html = '';
 
       /* limits */
@@ -178,7 +178,7 @@
         '<input id="fxRecPhone" placeholder="' + T('কাস্টমারের ফোন', 'Customer phone') + '">' +
         '<button class="fx-btn" id="fxRecAdd">' + T('লিংক বানান', 'Create link') + '</button></div>' +
         (rec.length ? rec.map(function (r) {
-          var url = (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + r.link;
+          var url = (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + r.link;
           return '<div class="fx-row"><div class="fx-grow"><b>' + esc(r.title) + '</b> · ' + tk(r.amount) + ' / ' + r.everyDays + ' ' + T('দিন', 'days') +
             '<br><small>' + esc(url) + ' · ' + T('পরের তারিখ', 'Next due') + ' ' + (r.nextDue ? new Date(r.nextDue).toLocaleDateString() : '-') + ' · ' + r.cycles + ' ' + T('বার', 'cycles') + '</small></div>' +
             '<button class="fx-btn ghost" data-copy="' + esc(url) + '">' + T('কপি', 'Copy') + '</button>' +
@@ -288,14 +288,14 @@
         '<button class="fx-btn big" id="fxRecPay">' + T('এখন পেমেন্ট করুন', 'Pay now') + '</button></div></div>';
       document.getElementById('fxRecPay').onclick = function () {
         api('/api/recurring-pay', { method: 'POST', body: { id: id } })
-          .then(function (x) { location.hash = '#/c/' + x.ref; }).catch(function (e) { toast(e.message, 1); });
+          .then(function (x) { KP_LOC.hash = '#/c/' + x.ref; }).catch(function (e) { toast(e.message, 1); });
       };
     }).catch(function (e) { root.innerHTML = '<div class="fx-page"><div class="fx-card fx-center"><p>' + esc(e.message) + '</p></div></div>'; });
   }
 
   /* ================= admin feature center ================= */
   function renderAdminFeatures(root) {
-    root.innerHTML = '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/admin">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' Admin</a><h1>' +
+    root.innerHTML = '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="/admin">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' Admin</a><h1>' +
       T('অ্যাডমিন ফিচার সেন্টার', 'Admin Feature Center') + '</h1></div><div class="fx-grid" id="fxAGrid"><p class="fx-empty">' + T('লোড হচ্ছে…', 'Loading…') + '</p></div></div>';
     var grid = document.getElementById('fxAGrid');
     var A = function (p, o) { return api(p, o, true); };
@@ -313,7 +313,7 @@
     ]).then(function (res) {
       var lim = res[0], health = res[1], fraud = res[2], flags = res[3], fc = res[4], sla = res[5],
         mh = res[6], heat = res[7], backups = res[8], ov = res[9];
-      if (!lim && !health) { grid.innerHTML = '<p class="fx-empty">' + T('অ্যাডমিন লগইন করুন আগে।', 'Log in as admin first.') + ' <a href="#/admin">Admin</a></p>'; return; }
+      if (!lim && !health) { grid.innerHTML = '<p class="fx-empty">' + T('অ্যাডমিন লগইন করুন আগে।', 'Log in as admin first.') + ' <a href="/admin">Admin</a></p>'; return; }
       var html = '';
 
       if (health) html += card('সিস্টেম হেলথ', 'System health',
@@ -536,9 +536,9 @@
 
   /* ---------- menu injection + routing ---------- */
   function injectMenu() {
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return;
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return;
     document.querySelectorAll('.menu-items').forEach(function (nav) {
-      var isAdmin = /#\/admin/.test(location.hash);
+      var isAdmin = /#\/admin/.test(KP_LOC.hash);
       var ex = nav.querySelector('[data-fx-link]'); if (ex) { ex.href = isAdmin ? '#/admin-features' : '#/features'; return; }
       if (isAdmin ? !localStorage.getItem('atok') : !localStorage.getItem('tok')) return;
       var a = document.createElement('a');
@@ -549,10 +549,10 @@
     });
   }
   function route() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     var root = document.getElementById('root') || document.getElementById('app') || document.body;
     if (h === '#/features') { setTimeout(function () { renderFeatures(root); }, 0); }
-    else if (h === '#/admin-features') { if (!token(true)) { location.hash = '#/admin'; return; } setTimeout(function () { renderAdminFeatures(root); }, 0); }
+    else if (h === '#/admin-features') { if (!token(true)) { KP_LOC.hash = '#/admin'; return; } setTimeout(function () { renderAdminFeatures(root); }, 0); }
     else if (/^#\/recurring\//.test(h)) { var id = h.split('/')[2]; setTimeout(function () { renderRecurring(root, id); }, 0); }
     beacon();
     setTimeout(injectMenu, 300);

@@ -30,7 +30,7 @@
   }
   var wrap = function (html) { root().innerHTML = '<div class="s6-wrap">' + html + '</div>'; window.scrollTo(0, 0); };
   var loading = function () { wrap('<p>' + T('লোড হচ্ছে…', 'Loading…') + '</p>'); };
-  var errBox = function (e) { if (/^#\/admin/.test(location.hash) && /অ্যাডমিন লগইন|Admin login/.test((e&&e.message)||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } wrap('<div class="s6-card"><h2>Kryo Pay</h2><p class="s6-err">' + esc(e.message || e) + '</p><p><a href="index.html">' + T('হোমে ফিরুন', 'Back home') + '</a></p></div>'); };
+  var errBox = function (e) { if (/^#\/admin/.test(KP_LOC.hash) && /অ্যাডমিন লগইন|Admin login/.test((e&&e.message)||'')) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; } wrap('<div class="s6-card"><h2>Kryo Pay</h2><p class="s6-err">' + esc(e.message || e) + '</p><p><a href="index.html">' + T('হোমে ফিরুন', 'Back home') + '</a></p></div>'); };
   var buyerFields = function () {
     return '<label>' + T('আপনার নাম', 'Your name') + '<input name="buyerName" required></label>' +
       '<label>' + T('ইমেইল', 'Email') + '<input name="buyerEmail" type="email" required></label>' +
@@ -42,7 +42,7 @@
     return '<button type="button" class="s6-btn ghost" data-copy="' + esc(text) + '">' + T('কপি', 'Copy') + '</button>';
   }
   function pubLink(u) { var s = String(u || ''), i = s.indexOf('#/');
-    return i > -1 ? ((/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + s.slice(i)) : s; }
+    return i > -1 ? ((/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + s.slice(i)) : s; }
   function shareBtns(u) { u = pubLink(u);
     return ' <a class="s6-btn" style="text-decoration:none;background:#22c55e;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(u) + '">WhatsApp</a>' +
       ' <a class="s6-btn" style="text-decoration:none;background:#229ed9;color:#fff" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(u) + '">Telegram</a>'; }
@@ -53,10 +53,10 @@
 
   /* ================= SELLER PANEL ================= */
   function seller() {
-    if (!localStorage.getItem('tok')) { location.hash = '#/login'; return; }
+    if (!localStorage.getItem('tok')) { KP_LOC.hash = '#/login'; return; }
     loading();
     api('/api/s6/overview').then(function (j) {
-      var link = function (p) { return (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + p; };
+      var link = function (p) { return (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + p; };
       var rows = function (items, fn) { return items.length ? items.map(fn).join('') :
         '<p class="s6-muted">' + T('এখনো কিছু নেই', 'Nothing yet') + '</p>'; };
       wrap('<h1>' + T('আরো বিক্রির টুলস', 'More selling tools') + '</h1>' +
@@ -159,7 +159,7 @@
           (o.kind === 'cod' && o.status === 'advance_paid' ? ' <button class="s6-btn ghost" data-cod-done="' + o.id + '">' + T('ডেলিভারি সম্পন্ন', 'Mark delivered') + '</button>' : '') +
           (o.kind === 'booking' && o.status === 'confirmed' ? ' <button class="s6-btn ghost" data-book-cancel="' + o.id + '">' + T('বুকিং বাতিল', 'Cancel booking') + '</button>' : '') + '</p>';
       }) + '</div>' +
-      '<p><a href="#/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') + '</a></p>');
+      '<p><a href="/users/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') + '</a></p>');
 
       var on = function (id, fn) { var f = document.getElementById(id); if (f) f.onsubmit = function (ev) { ev.preventDefault(); fn(formData(f), f); }; };
       var reload = function (msg) { toast(msg); seller(); };
@@ -464,7 +464,7 @@
 
   /* ================= ADMIN ================= */
   function adminPage() {
-    if (!localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
+    if (!localStorage.getItem('atok')) { KP_LOC.hash = '#/admin'; return; }
     loading();
     api('/api/s6-admin/overview', {}, 'admin').then(function (j) {
       var rows = function (items, fn) { return items.length ? items.map(fn).join('') : '<p class="s6-muted">—</p>'; };
@@ -540,7 +540,7 @@
       '<div class="s6-card"><h2>' + svgIcon('check',18) + ' ' + T('বছরের রিপোর্ট (Wrapped)', 'Yearly wrapped') + '</h2>' +
       '<form id="a-wrapped"><label>' + T('বছর', 'Year') + '<input name="year" type="number" value="' + new Date().getFullYear() + '"></label>' +
       '<button class="s6-btn">' + T('দেখুন', 'View') + '</button></form><div id="wrapped-out"></div></div>' +
-      '<p><a href="#/admin">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' Admin</a></p>');
+      '<p><a href="/admin">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' Admin</a></p>');
 
       var on = function (id, fn) { var f = document.getElementById(id); if (f) f.onsubmit = function (ev) { ev.preventDefault(); fn(formData(f)); }; };
       var reload = function (msg) { toast(msg); adminPage(); };
@@ -581,9 +581,9 @@
 
   /* ================= LIVE CHAT WIDGET ================= */
   function chatWidget() {
-    if (/^#\/(dashboard|admin|digital|page-builder|premium|subscriptions|settings)/.test(location.hash)) { var old=document.getElementById('s6-chat-btn'); if(old) old.remove(); var ob=document.getElementById('s6-chat-box'); if(ob) ob.remove(); return; }
+    if (/^#\/(dashboard|admin|digital|page-builder|premium|subscriptions|settings)/.test(KP_LOC.hash)) { var old=document.getElementById('s6-chat-btn'); if(old) old.remove(); var ob=document.getElementById('s6-chat-box'); if(ob) ob.remove(); return; }
     if (document.getElementById('s6-chat-btn')) return;
-    if (/^#\/(dashboard|admin|digital|page-builder|premium|subscriptions|settings)/.test(location.hash)) return;
+    if (/^#\/(dashboard|admin|digital|page-builder|premium|subscriptions|settings)/.test(KP_LOC.hash)) return;
     var session = localStorage.getItem('s6chat') || '';
     var btn = document.createElement('button');
     btn.id = 's6-chat-btn'; btn.innerHTML = svgIcon('shield',20) + '<span>' + T('সাপোর্ট', 'Support') + '</span>';
@@ -625,7 +625,7 @@
 
   /* ================= ROUTER ================= */
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var parts = h.split('?'); var s = parts[0].split('/');
     var q = new URLSearchParams(parts[1] || '');
     if (s[0] === 'sixth') return seller();
@@ -646,9 +646,9 @@
   }
   window.addEventListener('hashchange', route); window.addEventListener('hashchange', chatWidget);
   setInterval(function () {
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return; var nav = document.querySelector('.menu-items');
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return; var nav = document.querySelector('.menu-items');
     if (!nav) return;
-    var isAdmin = /^#\/admin/.test(location.hash);
+    var isAdmin = /^#\/admin/.test(KP_LOC.hash);
     var staleU = document.getElementById('s6-nav'), staleA = document.getElementById('s6-admin-nav'); if (isAdmin && staleU) staleU.remove(); if (!isAdmin && staleA) staleA.remove();
     if (!isAdmin && localStorage.getItem('tok') && !document.getElementById('s6-nav')) { var a = document.createElement('a'); a.id = 's6-nav'; a.href = '#/sixth';
     a.className = 'menu-item'; a.innerHTML = svgIcon('tools',17) + ' ' + T('টুলস ৬', 'Tools 6');

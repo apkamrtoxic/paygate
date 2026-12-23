@@ -40,7 +40,7 @@
   function pick(list, ids) { for (var i = 0; i < ids.length; i++) { var f = list.filter(function (x) { return x.id === ids[i]; })[0]; if (f) return f; } return null; }
 
   function hashActiveId() {
-    var h = (location.hash || '').replace(/^#\//, '').split(/[/?#]/);
+    var h = (KP_LOC.hash || '').replace(/^#\//, '').split(/[/?#]/);
     if (h[0] === 'admin') return h[1] || 'p';
     if (h[0] === 'dashboard') return h[1] || 'overview';
     return h[0] || '';
@@ -53,7 +53,7 @@
     list.forEach(function (x) { x.on = x.id === activeId; });
     var bar = document.querySelector('.menubar');
     if (!bar || !list.length) { teardown(); return; }
-    var sig = list.map(function (x) { return x.href + (x.on ? '*' : ''); }).join('|') + lang() + '|' + location.hash;
+    var sig = list.map(function (x) { return x.href + (x.on ? '*' : ''); }).join('|') + lang() + '|' + KP_LOC.hash;
     if (sig === lastSig && bottomEl && document.querySelector('.mm-burger')) return;
     lastSig = sig; builtFor = bar;
     var isAdmin = !!pick(list, ['stats', 'gsettings', 'ahealth']) && !pick(list, ['overview']);

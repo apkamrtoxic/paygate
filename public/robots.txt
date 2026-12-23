@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /users/
+Disallow: /api/
+Sitemap: https://kryopay.kesug.com/sitemap.xml

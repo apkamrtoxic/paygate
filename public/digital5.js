@@ -63,7 +63,7 @@
       '<div class="d5-price">' + tk(p.effectivePrice) +
       (p.onSale ? ' <span class="d5-old">' + tk(p.price) + '</span>' : '') + '</div>' +
       (p.onSale && p.saleEndsAt ? '<div class="d5-count" data-ends="' + p.saleEndsAt + '"></div>' : '') +
-      '<p><a class="d5-btn" href="#/dproduct/' + p.id + '">' + T('কিনুন', 'Buy now') + '</a></p></div>';
+      '<p><a class="d5-btn" href="/dproduct/' + p.id + '">' + T('কিনুন', 'Buy now') + '</a></p></div>';
   }
   function wireCountdowns(scope) {
     scope.querySelectorAll('[data-ends]').forEach(function (el) { countdown(el, Number(el.dataset.ends)); });
@@ -83,7 +83,7 @@
       var beat = function () { api('/api/d5-public/visit', { body: { slug: slug, visitorId: vid } })
         .then(function (v) { var el = document.getElementById('d5-visitors'); if (el) el.textContent = v.visitors; }).catch(function () {}); };
       beat(); var iv = setInterval(function () {
-        if (!location.hash.includes('dshop')) return clearInterval(iv); beat(); }, 30000);
+        if (!KP_LOC.hash.includes('dshop')) return clearInterval(iv); beat(); }, 30000);
     }).catch(function (e) { root().innerHTML = '<div class="d5-wrap"><p>' + esc(e.message) + '</p></div>'; });
   }
 
@@ -120,7 +120,7 @@
           useCredit: !!d.useCredit } }).then(function (o) {
           localStorage.setItem('d5order:' + o.orderId, o.accessKey);
           toast(T('অর্ডার তৈরি হয়েছে — পেমেন্ট করুন', 'Order created — complete payment'));
-          location.hash = '#/c/' + o.ref;
+          KP_LOC.hash = '#/c/' + o.ref;
           /* after checkout, buyer returns via delivery link saved below */
           var oldA = document.getElementById('d5-delivery-fab'); if (oldA) oldA.remove();
           var a = document.createElement('a'); a.href = o.deliveryUrl; a.id = 'd5-delivery-fab';
@@ -154,7 +154,7 @@
           } else {
             el.innerHTML = '<p>' + svgIcon('clock',18) + ' ' + T('পেমেন্ট যাচাই হলেই ডাউনলোড লিংক এখানে আসবে।', 'The download link appears here once payment is verified.') +
               ' (' + esc(j.paymentStatus || j.order.status) + ')</p>';
-            if (location.hash.includes('delivery')) setTimeout(poll, 5000);
+            if (KP_LOC.hash.includes('delivery')) setTimeout(poll, 5000);
           }
         }).catch(function (e) {
           var el = document.getElementById('d5-del'); if (el) el.textContent = e.message;
@@ -164,12 +164,12 @@
 
   /* ---------- seller page ---------- */
   function seller() {
-    if (!token()) { location.hash = '#/login'; return; }
+    if (!token()) { KP_LOC.hash = '#/login'; return; }
     root().innerHTML = '<div class="d5-wrap"><p>' + T('লোড হচ্ছে…', 'Loading…') + '</p></div>';
     Promise.all([api('/api/d5/products'), api('/api/d5/orders'), api('/api/d5/credit'), api('/api/d5/notes')])
     .then(function (r) {
       var j = r[0], orders = r[1], credit = r[2], notes = r[3], s = j.settings;
-      root().innerHTML = '<div class="d5-wrap"><div class="d5-head"><a class="d5-back" href="#/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') + '</a><img class="d5-logo" src="assets/brand/logo-mark.svg" alt="" width="34" height="34"><div><h1>' + T('ডিজিটাল পণ্য', 'Digital products') + '</h1><p class="d5-muted">' + T('ফাইল বা লিংক বিক্রি করুন — পেমেন্ট যাচাই হলেই ক্রেতা ডাউনলোড লিংক পাবেন।', 'Sell files or links — buyers get the download link once payment is verified.') + '</p></div></div>' +
+      root().innerHTML = '<div class="d5-wrap"><div class="d5-head"><a class="d5-back" href="/users/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') + '</a><img class="d5-logo" src="assets/brand/logo-mark.svg" alt="" width="34" height="34"><div><h1>' + T('ডিজিটাল পণ্য', 'Digital products') + '</h1><p class="d5-muted">' + T('ফাইল বা লিংক বিক্রি করুন — পেমেন্ট যাচাই হলেই ক্রেতা ডাউনলোড লিংক পাবেন।', 'Sell files or links — buyers get the download link once payment is verified.') + '</p></div></div>' +
         '<p><b>' + j.visitors + '</b> ' + T('জন এখন স্টোর দেখছেন', 'viewing your store now') +
         (j.storeLink ? ' · <a href="' + esc(j.storeLink) + '">' + T('ডিজিটাল স্টোর লিংক', 'Digital store link') + '</a>' : '') + '</p>' +
         '<div class="d5-card"><h3>' + T('নতুন / এডিট পণ্য', 'New / edit product') + '</h3>' +
@@ -254,7 +254,7 @@
         f.licenseNote.value = p.licenseNote || ''; window.scrollTo(0, 0); }; });
       root().querySelectorAll('[data-standee]').forEach(function (b) { b.onclick = function () {
         var p = j.products.find(function (x) { return String(x.id) === b.dataset.standee; });
-        var link = (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + '#/dproduct/' + p.id;
+        var link = (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/dashboard' : location.origin + location.pathname) + '#/dproduct/' + p.id;
         var w = window.open('', '_blank'); if (!w) { toast(T('পপআপ ব্লক হয়েছে — ব্রাউজারে পপআপ অনুমতি দিন', 'Popup blocked — allow popups for this site'), true); return; }
         w.document.write('<div style="text-align:center;font-family:sans-serif"><h1>' + esc(p.name) + '</h1>' +
           '<div style="font-size:34px;font-weight:800">' + tk(p.effectivePrice) + '</div>' +
@@ -294,7 +294,7 @@
 
   /* ---------- admin page ---------- */
   function adminPage() {
-    if (!token(true)) { location.hash = '#/admin'; return; }
+    if (!token(true)) { KP_LOC.hash = '#/admin'; return; }
     root().innerHTML = '<div class="d5-wrap"><p>' + T('লোড হচ্ছে…', 'Loading…') + '</p></div>';
     api('/api/d5-admin/overview', null, true).then(function (j) {
       var listForm = function (id, title, fields, items, label) {
@@ -364,7 +364,7 @@
           deliveriesDays: Number(d.deliveriesDays), logsDays: Number(d.logsDays), run: !!d.run }); };
       document.getElementById('d5-force2fa').onchange = function (ev) {
         post('/api/d5-admin/force-2fa', { on: ev.target.checked }); };
-    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } root().innerHTML = '<div class="d5-wrap"><div class="d5-card"><h2>Kryo Pay</h2><p>' + esc(e.message) + '</p><p><a class="d5-btn" href="#/admin">' + T('অ্যাডমিন লগইন', 'Admin login') + '</a></p></div></div>'; });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; } root().innerHTML = '<div class="d5-wrap"><div class="d5-card"><h2>Kryo Pay</h2><p>' + esc(e.message) + '</p><p><a class="d5-btn" href="/admin">' + T('অ্যাডমিন লগইন', 'Admin login') + '</a></p></div></div>'; });
   }
 
   function blogPage() {
@@ -399,7 +399,7 @@
   }
 
   function route() {
-    var h = location.hash.replace(/^#\/?/, ''), parts = h.split('?'), s = parts[0].split('/');
+    var h = KP_LOC.hash.replace(/^#\/?/, ''), parts = h.split('?'), s = parts[0].split('/');
     var q = new URLSearchParams(parts[1] || '');
     if (s[0] === 'digital') return seller();
     if (s[0] === 'admin-digital') return adminPage();
@@ -416,16 +416,16 @@
       .catch(function (x) { toast(x.message, true); });
   });
   window.addEventListener('hashchange', route);
-  if (/digital|admin-digital|dshop|dproduct|delivery|blog/.test(location.hash)) route();
+  if (/digital|admin-digital|dshop|dproduct|delivery|blog/.test(KP_LOC.hash)) route();
   /* nav injection */
   setInterval(function () {
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return; var nav = document.querySelector('.menu-items');
-    if (!nav || nav.querySelector('a[href="#/admin-digital"]')) return;
-    if (document.getElementById('d5-nav') && !/^#\/admin/.test(location.hash)) return;
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return; var nav = document.querySelector('.menu-items');
+    if (!nav || nav.querySelector('a[href="/admin/digital"]')) return;
+    if (document.getElementById('d5-nav') && !/^#\/admin/.test(KP_LOC.hash)) return;
     /* Digital products now lives in the main USER_MENU (app.js) — no duplicate injection.
        Only the admin shortcut is injected here. */
     var a = document.createElement('span'); a.id = 'd5-nav'; a.hidden = true; nav.appendChild(a);
-    if (/^#\/admin/.test(location.hash) && token(true)) {
+    if (/^#\/admin/.test(KP_LOC.hash) && token(true)) {
       var b = document.createElement('a'); b.href = '#/admin-digital';
       b.className = 'menu-item'; b.textContent = T('ডিজিটাল অ্যাডমিন', 'Digital admin');
       nav.appendChild(b);

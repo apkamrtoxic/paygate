@@ -1,5 +1,5 @@
 {
-  "cleanUrls": false,
+  "cleanUrls": true,
   "headers": [
     {
       "source": "/(.*)",
@@ -65,13 +65,23 @@
   ],
   "redirects": [
     {
-      "source": "/admin",
-      "destination": "/app.html#/admin",
+      "source": "/app.html",
+      "destination": "/users/dashboard",
       "permanent": false
     },
     {
-      "source": "/admin.html",
-      "destination": "/app.html#/admin",
+      "source": "/dashboard",
+      "destination": "/users/dashboard",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/users/login",
+      "permanent": false
+    },
+    {
+      "source": "/register",
+      "destination": "/users/register",
       "permanent": false
     }
   ],
@@ -85,31 +95,307 @@
       "destination": "/api/index?__path=:path*"
     },
     {
-      "source": "/p/:id*",
+      "source": "/users/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/i/:id*",
+      "source": "/admin/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/pay/:id*",
+      "source": "/demo/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/s/:id*",
+      "source": "/p/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/sub/:id*",
+      "source": "/i/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/r/:id*",
+      "source": "/pay/:path*",
       "destination": "/app.html"
     },
     {
-      "source": "/sandbox/:id*",
+      "source": "/s/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sub/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/r/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sandbox/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/c/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/invoice/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/receipt/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/subscribe/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/promo/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/catalog/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/course/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/event/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/donate/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/book/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/cod/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/emi/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/track/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/trust/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/delivery/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dshop/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dproduct/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/manage-sub/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/waorder/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fbpay/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pricealert/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/recurring/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/status/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/thanks/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/v13-customer/:path*",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/users",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/admin",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/demo",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/p",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/i",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pay",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/s",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sub",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/r",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/sandbox",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/c",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/invoice",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/receipt",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/shop",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/subscribe",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/promo",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/catalog",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/course",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/event",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/donate",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/book",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/cod",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/emi",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/track",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/trust",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/delivery",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dshop",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/dproduct",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/manage-sub",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/waorder",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/fbpay",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/pricealert",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/recurring",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/status",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/blog",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/checkout",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/thanks",
+      "destination": "/app.html"
+    },
+    {
+      "source": "/v13-customer",
       "destination": "/app.html"
     }
   ]

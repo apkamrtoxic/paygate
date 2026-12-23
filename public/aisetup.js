@@ -70,7 +70,7 @@ function promptText() {
 '- Keep my existing design/style; only add what is needed.',
 '',
 '== TEST WITH ME, STEP BY STEP ==',
-'1. Demo first: ' + B + '/app.html#/demo shows the customer checkout with no real money.',
+'1. Demo first: ' + B + '/demo shows the customer checkout with no real money.',
 '2. Then a small real test (e.g. 10 taka) from my site: create payment > open checkout_url > pay > confirm my order becomes paid via webhook, and /api/verify returns paid: true.',
 '3. Test the webhook alone with the dashboard "test webhook" button; also test a wrong signature is rejected.',
 '4. Test cancel + expired link (wait 15 minutes or use an old ref) and confirm retry creates a new payment.',
@@ -169,7 +169,7 @@ function isDocsPage() {
   return /\/docs\.html$/.test(location.pathname) || !!document.getElementById('sidenav');
 }
 function isDemoOrCheckout() {
-  return /^#\/(demo|sandbox|c|pay|checkout|invoice|dproduct|delivery|track|thanks|recurring|catalog|promo|status|blog)(\/|$)/.test(location.hash || '') ||
+  return /^#\/(demo|sandbox|c|pay|checkout|invoice|dproduct|delivery|track|thanks|recurring|catalog|promo|status|blog)(\/|$)/.test(KP_LOC.hash || '') ||
     !!document.querySelector('.demo-banner');
 }
 function removeCard() {
@@ -192,7 +192,7 @@ function placeDocs() {
 }
 function placeDashboard() {
   if (isDocsPage() || isDemoOrCheckout()) return false;
-  if (!/^#\/dashboard\/api(\/|$)/.test(location.hash || '')) { removeCard(); return false; }
+  if (!/^#\/dashboard\/api(\/|$)/.test(KP_LOC.hash || '')) { removeCard(); return false; }
   var sec = document.querySelector('.sec-api');
   if (!sec || document.getElementById('ai-setup')) return false;
   sec.insertAdjacentElement('afterend', buildCard());

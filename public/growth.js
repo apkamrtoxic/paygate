@@ -43,13 +43,13 @@
   /* ---------- landing A/B headline ---------- */
   function landing() {
     var h1 = document.querySelector('h1');
-    if (!h1 || location.hash) return;
+    if (!h1 || KP_LOC.hash) return;
     api('/api/gx-public/headline').then(function (r) {
       if (!r.enabled) return;
       var bnSpan = h1.querySelector('[data-l="bn"]'), enSpan = h1.querySelector('[data-l="en"]');
       if (bnSpan && r.headlineBn) bnSpan.textContent = r.headlineBn;
       if (enSpan && r.headlineEn) enSpan.textContent = r.headlineEn;
-      document.querySelectorAll('a[href*="register"],a[href*="app.html"]').forEach(function (a) {
+      document.querySelectorAll('a[href*="register"],a[href*="/users/dashboard"]').forEach(function (a) {
         a.addEventListener('click', function () {
           fetch(API + '/api/gx-public/headline-click', { method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -62,7 +62,7 @@
   /* ---------- success sound + confetti ---------- */
   var celebrated = {};
   function celebrate() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     if (!/#\/c\//.test(h)) return;
     var text = document.body.innerText || '';
     if (!/(সফল|Successful|Payment successful)/.test(text)) return;
@@ -99,8 +99,8 @@
 
   /* ---------- menu injection ---------- */
   function injectMenu() {
-    if (!/^#\/(dashboard|admin)/.test(location.hash)) return; var bar = document.querySelector('.menu-items'); if (!bar) return;
-    var admin = (location.hash || '').indexOf('#/admin') === 0;
+    if (!/^#\/(dashboard|admin)/.test(KP_LOC.hash)) return; var bar = document.querySelector('.menu-items'); if (!bar) return;
+    var admin = (KP_LOC.hash || '').indexOf('#/admin') === 0;
     var ex = bar.querySelector('.gx-menu'); if (ex) { ex.href = admin ? '#/admin-growth' : '#/growth'; ex.innerHTML = '<span>' + (admin ? T('গ্রোথ অ্যাডমিন', 'Growth admin') : T('গ্রোথ ফিচার', 'Growth features')) + '</span>'; return; }
     if (admin ? !localStorage.getItem('atok') : !localStorage.getItem('tok')) return;
     var a = document.createElement('a');
@@ -165,7 +165,7 @@
           '<pre class="gx-pre">' + esc((d.catalog || {}).text || '') + '</pre>' +
           '<div class="gx-row"><a class="btn" target="_blank" rel="noopener" href="' + esc((d.catalog || {}).whatsappShare || '#') + '">' +
           T('WhatsApp-এ শেয়ার', 'Share on WhatsApp') + '</a>' +
-          '<a class="btn ghost" href="#/catalog/' + esc(String((d.catalog || {}).catalogUrl || '').split('/').pop()) + '">' +
+          '<a class="btn ghost" href="/catalog/' + esc(String((d.catalog || {}).catalogUrl || '').split('/').pop()) + '">' +
           T('ক্যাটালগ পেজ', 'Catalog page') + '</a></div>' +
           '<p class="muted">' + T('পণ্য আসে ই-স্টোর থেকে।', 'Products come from your e-store.') + '</p>') +
         card(T('ট্যাক্স / VAT রিপোর্ট', 'Tax / VAT report'),
@@ -281,7 +281,7 @@
 
   /* ---------- admin panel ---------- */
   function adminPanel() {
-    if (!localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
+    if (!localStorage.getItem('atok')) { KP_LOC.hash = '#/admin'; return; }
     root('<p class="muted center">' + T('লোড হচ্ছে…', 'Loading…') + '</p>');
     api('/api/gx-admin/overview', {}, true).then(function (d) {
       var p = d.profit || {}, la = d.landingAb || {}, ls = d.landingStats || {};
@@ -314,7 +314,7 @@
           '<textarea id="gx-promo-body" rows="3" placeholder="' + T('বিবরণ', 'Body') + '"></textarea>' +
           '<button class="btn" id="gx-promo-save">' + T('ক্যাম্পেইন প্রকাশ', 'Publish campaign') + '</button>' +
           '<ul class="gx-list">' + (d.promos || []).map(function (x) {
-            return '<li><a href="#/promo/' + esc(x.id) + '">' + esc(bn() ? x.titleBn : x.title) + '</a>' +
+            return '<li><a href="/promo/' + esc(x.id) + '">' + esc(bn() ? x.titleBn : x.title) + '</a>' +
               (x.coupon ? ' · ' + esc(x.coupon) : '') +
               ' <button class="small ghost gx-promo-del" data-id="' + esc(x.id) + '">' + T('মুছুন', 'Delete') + '</button></li>';
           }).join('') + '</ul>') +
@@ -424,7 +424,7 @@
           .then(function () { toast(T('সেভ হয়েছে', 'Saved')); })
           .catch(function (e) { toast(e.message, 1); });
       };
-    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } root('<div class="card"><p>' + esc(e.message) + '</p><p><a href="#/admin">Admin login</a></p></div>'); });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); KP_LOC.hash = '#/admin'; return; } root('<div class="card"><p>' + esc(e.message) + '</p><p><a href="/admin">Admin login</a></p></div>'); });
   }
 
   /* ---------- public promo / catalog pages ---------- */
@@ -452,7 +452,7 @@
   }
 
   function route() {
-    var h = location.hash || '';
+    var h = KP_LOC.hash || '';
     if (h === '#/growth') userPanel();
     else if (h === '#/admin-growth') adminPanel();
     else if (h.indexOf('#/promo/') === 0) promoPage(h.slice(8));

@@ -89,7 +89,7 @@ async function save(list) {
 /* ---------- apply to public invoice page + print/PDF ---------- */
 let invCache = {};
 async function syncInvoice() {
-  const m = (location.hash || '').match(/^#\/invoice\/([A-Za-z0-9]+)/);
+  const m = (KP_LOC.hash || '').match(/^#\/invoice\/([A-Za-z0-9]+)/);
   if (!m) { document.body.classList.remove('inv-on', ...INV.map(x => 'inv-' + x)); return; }
   let tpl = invCache[m[1]];
   if (!tpl) {

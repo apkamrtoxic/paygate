@@ -110,7 +110,7 @@
   };
 
   /* Public link always on the main frontend URL (same rule as app.js pubUrl). */
-  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/app.html'+h; };
+  var pubUrl = function (h) { var base=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin; var m=String(h||'').match(/^#\/(c|invoice|pay|shop|subscribe|receipt)\/(.+)$/); if(m){var map={c:'p',invoice:'i',pay:'pay',shop:'s',subscribe:'sub',receipt:'r'};return base+'/'+map[m[1]]+'/'+m[2];} if(/^\/(p|i|pay|s|sub|r)\//.test(String(h||''))) return base+h; return base+'/users/dashboard'+h; };
   var fmtWhen = function (v) {
     if (v == null || v === '') return '—';
     var d = new Date(v);
@@ -251,7 +251,7 @@
         '<span>' + T('লগআউট', 'Log out') + '</span></button>' : '';
     var tabs = opts.user
       ? '<nav class="sb-tabs" aria-label="Subscriptions">' +
-        '<a href="#/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
+        '<a href="/users/dashboard">' + ic('home', 16) + T('ড্যাশবোর্ড', 'Dashboard') + '</a>' +
         '<a class="on" aria-current="page">' + ic('refresh', 16) +
           T('সাবস্ক্রিপশন', 'Subscriptions') + '</a></nav>'
       : '';
@@ -284,7 +284,7 @@
   };
   function requireLogin() {
     if (localStorage.getItem('tok')) return true;
-    location.hash = '#/login';
+    KP_LOC.hash = '#/login';
     return false;
   }
   /* Visible label above every input — never placeholder-only. */
@@ -342,7 +342,7 @@
         '<span class="sb-muted">' + T('কোডটি আপনার ওয়েবসাইটের পেজে পেস্ট করলেই সাবস্ক্রাইব বাটন দেখাবে।',
           'Paste this into your website page and the subscribe button appears.') + '</span></p></details>' +
       '<p class="sb-actions">' +
-      '<a class="sb-btn ghost small" href="#/subscribe/' + esc(encodeURIComponent(id)) + '">' +
+      '<a class="sb-btn ghost small" href="/subscribe/' + esc(encodeURIComponent(id)) + '">' +
         ic('eye', 15) + T('গ্রাহক যা দেখবেন', 'Preview checkout') + '</a>' +
       '<button type="button" class="sb-btn ghost small" data-sb-act="edit" data-sb-id="' + esc(id) + '">' +
         ic('settings', 15) + T('এডিট', 'Edit') + '</button>' +
@@ -906,7 +906,7 @@
 
   /* ================= MENU + ROUTER ================= */
   function injectMenu() {
-    if (!/^#\/dashboard/.test(location.hash) || !localStorage.getItem('tok')) return;
+    if (!/^#\/dashboard/.test(KP_LOC.hash) || !localStorage.getItem('tok')) return;
     var nav = document.querySelector('.menu-items');
     if (!nav || document.getElementById('sb-nav-subs')) return;
     var a = document.createElement('a');
@@ -915,7 +915,7 @@
     nav.appendChild(a);
   }
   function route() {
-    var h = location.hash.replace(/^#\//, '');
+    var h = KP_LOC.hash.replace(/^#\//, '');
     var parts = h.split('?');
     var s = parts[0].split('/');
     var query = {};
@@ -942,7 +942,7 @@
   /* app.js re-renders only its own routes on language switch; re-render ours. */
   document.addEventListener('click', function (ev) {
     if (ev.target.closest && ev.target.closest('[data-lang]') &&
-        /^#\/(subscriptions|subscribe|manage-sub)(\/|$|\?)/.test(location.hash)) {
+        /^#\/(subscriptions|subscribe|manage-sub)(\/|$|\?)/.test(KP_LOC.hash)) {
       setTimeout(route, 0);
     }
   });

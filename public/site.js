@@ -33,7 +33,7 @@ function fillConfig() {
       '<h3>' + bl(esc(p.name_bn), esc(p.name_en)) + '</h3><div class="d">' + bl(esc(p.desc_bn), esc(p.desc_en)) + '</div>' +
       '<div class="pr">' + esc(CFG.currency || '৳') + esc(p.price) + ' <small>' + bl(esc(p.period_bn), esc(p.period_en)) + '</small></div>' +
       '<ul>' + p.features_bn.map(function (f, i) { return '<li><i class="ico" data-ic="check" data-s="18"></i><span>' + bl(esc(f), esc(p.features_en[i] || f)) + '</span></li>'; }).join('') + '</ul>' +
-      '<a class="btn ' + (p.popular ? 'pri' : 'sec') + ' lg" href="app.html#/register">' + bl('রেজিস্টার করুন', 'Register') + '</a></div>';
+      '<a class="btn ' + (p.popular ? 'pri' : 'sec') + ' lg" href="/users/register">' + bl('রেজিস্টার করুন', 'Register') + '</a></div>';
   }).join('');
   var f = doc.getElementById('cform');
   if (f) f.addEventListener('submit', function (e) {
@@ -78,7 +78,7 @@ doc.addEventListener('click', function (e) {
 });
 function addDocsLink() {
   var nav = doc.querySelector('.nav nav');
-  if (nav && !nav.querySelector('a[href="docs.html"]')) {
+  if (nav && !nav.querySelector('a[href="/docs"]')) {
     var a = doc.createElement('a'); a.href = 'docs.html';
     if (/docs\.html$/.test(location.pathname)) a.className = 'on';
     a.innerHTML = bl('ডকস', 'Docs');
@@ -86,8 +86,8 @@ function addDocsLink() {
     if (login) nav.insertBefore(a, login); else nav.appendChild(a);
   }
   doc.querySelectorAll('footer .fg > div').forEach(function (col) {
-    var faq = col.querySelector('a[href="faq.html"]');
-    if (faq && !col.querySelector('a[href="docs.html"]')) {
+    var faq = col.querySelector('a[href="/faq"]');
+    if (faq && !col.querySelector('a[href="/docs"]')) {
       var d = doc.createElement('a'); d.href = 'docs.html'; d.innerHTML = bl('ডকুমেন্টেশন', 'Documentation');
       faq.parentNode.insertBefore(d, faq.nextSibling);
     }
@@ -138,16 +138,16 @@ function applyContent(c) {
 
 function addDemoLink() {
   var nav = doc.querySelector('.nav nav');
-  if (nav && !nav.querySelector('a[href="app.html#/demo"]')) {
-    var a = doc.createElement('a'); a.href = 'app.html#/demo';
+  if (nav && !nav.querySelector('a[href="/demo"]')) {
+    var a = doc.createElement('a'); a.href = '/demo';
     a.innerHTML = bl('ডেমো', 'Demo');
     var login = nav.querySelector('.mnav-login');
     if (login) nav.insertBefore(a, login); else nav.appendChild(a);
   }
   doc.querySelectorAll('footer .fg > div').forEach(function (col) {
-    var faq = col.querySelector('a[href="faq.html"]');
-    if (faq && !col.querySelector('a[href="app.html#/demo"]')) {
-      var d = doc.createElement('a'); d.href = 'app.html#/demo';
+    var faq = col.querySelector('a[href="/faq"]');
+    if (faq && !col.querySelector('a[href="/demo"]')) {
+      var d = doc.createElement('a'); d.href = '/demo';
       d.innerHTML = bl('ডেমো দেখুন', 'Watch demo');
       faq.parentNode.insertBefore(d, faq.nextSibling);
     }
@@ -237,8 +237,8 @@ try { if (localStorage.getItem('theme') === 'dark') doc.body.classList.add('dark
 function signedInHeader() {
   var tok = ''; try { tok = localStorage.getItem('tok') || ''; } catch (e) {}
   if (!tok) return;
-  doc.querySelectorAll('.nav a[href="app.html#/login"], footer a[href="app.html#/login"]').forEach(function (a) { a.href = 'app.html#/dashboard'; a.innerHTML = bl('ড্যাশবোর্ড', 'Dashboard'); });
-  doc.querySelectorAll('.nav a[href="app.html#/register"], footer a[href="app.html#/register"]').forEach(function (a) {
+  doc.querySelectorAll('.nav a[href="/users/login"], footer a[href="/users/login"]').forEach(function (a) { a.href = '/users/dashboard'; a.innerHTML = bl('ড্যাশবোর্ড', 'Dashboard'); });
+  doc.querySelectorAll('.nav a[href="/users/register"], footer a[href="/users/register"]').forEach(function (a) {
     a.href = '#'; a.innerHTML = bl('লগআউট', 'Log out');
     a.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('tok'); } catch (x) {} location.href = 'index.html'; });
   });
