@@ -92,8 +92,8 @@
 
   /* ---------- shared page shell ---------- */
   function shell(titleBn, titleEn, inner) {
-    return '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/dashboard">← ' + T('ড্যাশবোর্ড', 'Dashboard') +
-      '</a><h1>' + T(titleBn, titleEn) + '</h1><button class="fx-btn ghost" id="fxPaletteBtn">⌘K ' + T('কমান্ড', 'Command') + '</button></div>' + inner + '</div>';
+    return '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/dashboard">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' ' + T('ড্যাশবোর্ড', 'Dashboard') +
+      '</a><h1>' + T(titleBn, titleEn) + '</h1><button class="fx-btn ghost" id="fxPaletteBtn">Ctrl+K ' + T('কমান্ড', 'Command') + '</button></div>' + inner + '</div>';
   }
   function bar(pct, label) {
     var p = Math.min(100, Math.max(0, pct || 0));
@@ -118,7 +118,7 @@
       api('/api/me').catch(function () { return {}; }),
     ]).then(function (res) {
       var lim = res[0], prefs = res[1].prefs || {}, loy = res[2], rec = res[3].recurring || [], ana = res[4], me = res[5];
-      var shopUrl = (me.shop && me.shop.slug) ? location.origin + location.pathname + '#/shop/' + me.shop.slug : ((me.settings && me.settings.paymentLink) || location.origin + location.pathname);
+      var shopUrl = (me.shop && me.shop.slug) ? (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + '#/shop/' + me.shop.slug : ((me.settings && me.settings.paymentLink) || (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname));
       var html = '';
 
       /* limits */
@@ -140,7 +140,7 @@
         '<button class="fx-btn" id="fxSaveColor">' + T('রঙ সেভ করুন', 'Save colour') + '</button></div>' +
         '<div class="fx-phone" id="fxPhone"><div class="fx-phone-head">' + esc((me.settings && me.settings.businessName) || 'Kryo Pay') + '</div>' +
         '<div class="fx-phone-amt">৳500</div><div class="fx-phone-methods"><span>bKash</span><span>Nagad</span><span>Rocket</span><span>Bangla QR</span></div>' +
-        '<button class="fx-phone-pay">' + T('পেমেন্ট করুন', 'Pay now') + '</button></div>');
+        '<button class="fx-phone-pay" disabled aria-hidden="true" tabindex="-1">' + T('পেমেন্ট করুন', 'Pay now') + '</button></div>');
 
       /* QR poster */
       html += card('QR পোস্টার (প্রিন্ট)', 'QR poster (print)',
@@ -178,7 +178,7 @@
         '<input id="fxRecPhone" placeholder="' + T('কাস্টমারের ফোন', 'Customer phone') + '">' +
         '<button class="fx-btn" id="fxRecAdd">' + T('লিংক বানান', 'Create link') + '</button></div>' +
         (rec.length ? rec.map(function (r) {
-          var url = location.origin + location.pathname + r.link;
+          var url = (/vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + r.link;
           return '<div class="fx-row"><div class="fx-grow"><b>' + esc(r.title) + '</b> · ' + tk(r.amount) + ' / ' + r.everyDays + ' ' + T('দিন', 'days') +
             '<br><small>' + esc(url) + ' · ' + T('পরের তারিখ', 'Next due') + ' ' + (r.nextDue ? new Date(r.nextDue).toLocaleDateString() : '-') + ' · ' + r.cycles + ' ' + T('বার', 'cycles') + '</small></div>' +
             '<button class="fx-btn ghost" data-copy="' + esc(url) + '">' + T('কপি', 'Copy') + '</button>' +
@@ -217,9 +217,9 @@
       };
       document.getElementById('fxPosterBtn').onclick = function () {
         var title = document.getElementById('fxPosterTitle').value || 'Kryo Pay';
-        var qr = 'https://api.qrserver.com/v1/create-qr-code/?size=420x420&data=' + encodeURIComponent(shopUrl);
+        var qr = API + '/api/d5-public/qr?text=' + encodeURIComponent(shopUrl);
         var w = window.open('', '_blank');
-        w.document.write('<html><head><title>' + esc(title) + '</title><style>body{font-family:sans-serif;text-align:center;padding:40px}h1{font-size:42px}p{font-size:20px}img{width:420px}</style></head><body><h1>' + esc(title) + '</h1><p>' + T('স্ক্যান করে পেমেন্ট করুন', 'Scan to pay') + '</p><img src="' + qr + '"><p>' + esc(shopUrl) + '</p><p>Powered by Kryo Pay</p><script>window.onload=function(){window.print()}<\/script></body></html>');
+        w.document.write('<html><head><title>' + esc(title) + '</title><style>body{font-family:sans-serif;text-align:center;padding:40px}h1{font-size:42px}p{font-size:20px}img{width:420px;max-width:100%;height:auto}</style></head><body><h1>' + esc(title) + '</h1><p>' + T('স্ক্যান করে পেমেন্ট করুন', 'Scan to pay') + '</p><img src="' + qr + '"><p>' + esc(shopUrl) + '</p><p>Powered by Kryo Pay</p><script>window.onload=function(){window.print()}<\/script></body></html>');
         w.document.close();
       };
       grid.querySelectorAll('[data-export]').forEach(function (b) {
@@ -295,7 +295,7 @@
 
   /* ================= admin feature center ================= */
   function renderAdminFeatures(root) {
-    root.innerHTML = '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/admin">← Admin</a><h1>' +
+    root.innerHTML = '<div class="fx-page"><div class="fx-head"><a class="fx-back" href="#/admin">' + (window.svgIcon ? svgIcon('back', 16) : '') + ' Admin</a><h1>' +
       T('অ্যাডমিন ফিচার সেন্টার', 'Admin Feature Center') + '</h1></div><div class="fx-grid" id="fxAGrid"><p class="fx-empty">' + T('লোড হচ্ছে…', 'Loading…') + '</p></div></div>';
     var grid = document.getElementById('fxAGrid');
     var A = function (p, o) { return api(p, o, true); };
@@ -378,7 +378,7 @@
         '<button class="fx-btn" id="fxBulkGo">' + T('প্রয়োগ করুন', 'Apply') + '</button></div>' +
         '<div class="fx-scroll"><table class="fx-table"><tr><th></th><th>' + T('নাম', 'Name') + '</th><th>Email</th><th>' + T('প্ল্যান', 'Plan') + '</th><th>' + T('অবস্থা', 'Status') + '</th></tr>' +
         ov.users.slice(0, 100).map(function (u) {
-          return '<tr><td><input type="checkbox" data-bulk="' + u.id + '"></td><td>' + esc(u.businessName || u.name) + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.planLabel || u.plan) + '</td><td>' + (u.suspended ? '⛔' : '✓') + '</td></tr>';
+          return '<tr><td><input type="checkbox" data-bulk="' + u.id + '"></td><td>' + esc(u.businessName || u.name) + '</td><td>' + esc(u.email) + '</td><td>' + esc(u.planLabel || u.plan) + '</td><td>' + (u.suspended ? svgIcon('ban',18) : svgIcon('check',18)) + '</td></tr>';
         }).join('') + '</table></div>');
 
       html += card('ঘোষণা শিডিউল', 'Announcement scheduling',
@@ -410,14 +410,14 @@
         (sla.tickets.length ? '<table class="fx-table"><tr><th>ID</th><th>' + T('বিষয়', 'Subject') + '</th><th>' + T('অগ্রাধিকার', 'Priority') + '</th><th>SLA</th></tr>' +
           sla.tickets.slice(0, 30).map(function (t) {
             return '<tr><td>' + esc(t.id) + '</td><td>' + esc(t.subject) + '</td><td>' + esc(t.priority) + '</td><td>' +
-              (t.status === 'closed' ? T('বন্ধ', 'Closed') : t.breached ? '⛔ ' + T('ভেঙেছে', 'Breached') : t.hoursLeft + 'h ' + T('বাকি', 'left')) + '</td></tr>';
+              (t.status === 'closed' ? T('বন্ধ', 'Closed') : t.breached ? svgIcon('ban',18) + ' ' + T('ভেঙেছে', 'Breached') : t.hoursLeft + 'h ' + T('বাকি', 'left')) + '</td></tr>';
           }).join('') + '</table>' : '<p class="fx-empty">' + T('টিকিট নেই।', 'No tickets.') + '</p>'));
 
       if (mh) html += card('মাধ্যম ডাউনটাইম অ্যালার্ট (৭ দিন)', 'Method downtime alerts (7 days)',
         (mh.alerts.length ? mh.alerts.map(function (a) {
-          return '<div class="fx-row"><span class="fx-chip danger">⚠</span><b>' + esc(a.name) + '</b> ' +
+          return '<div class="fx-row"><span class="fx-chip danger">' + svgIcon('alert',18) + '</span><b>' + esc(a.name) + '</b> ' +
             T('ব্যর্থ হার', 'fail rate') + ' ' + a.failRate + '% · ' + a.stuck + ' ' + T('আটকে আছে', 'stuck') + '</div>';
-        }).join('') : '<p class="fx-empty">✓ ' + T('সব মাধ্যম ঠিক আছে।', 'All methods healthy.') + '</p>') +
+        }).join('') : '<p class="fx-empty">' + svgIcon('check',18) + ' ' + T('সব মাধ্যম ঠিক আছে।', 'All methods healthy.') + '</p>') +
         '<div class="fx-scroll"><table class="fx-table"><tr><th>' + T('মাধ্যম', 'Method') + '</th><th>' + T('চেষ্টা', 'Attempts') + '</th><th>' + T('সফল', 'Paid') + '</th><th>' + T('ব্যর্থ', 'Failed') + '</th><th>%</th></tr>' +
         mh.methods.filter(function (x) { return x.attempts > 0; }).map(function (x) {
           return '<tr><td>' + esc(x.name) + '</td><td>' + x.attempts + '</td><td>' + x.paid + '</td><td>' + x.failed + '</td><td>' + x.failRate + '%</td></tr>';
@@ -536,13 +536,15 @@
 
   /* ---------- menu injection + routing ---------- */
   function injectMenu() {
-    document.querySelectorAll('nav:not(.mm-bottom), .menu, .sidebar, .menu-bar, .menubar').forEach(function (nav) {
-      if (nav.querySelector('[data-fx-link]')) return;
+    if (!/^#\/(dashboard|admin)/.test(location.hash)) return;
+    document.querySelectorAll('.menu-items').forEach(function (nav) {
       var isAdmin = /#\/admin/.test(location.hash);
+      var ex = nav.querySelector('[data-fx-link]'); if (ex) { ex.href = isAdmin ? '#/admin-features' : '#/features'; return; }
+      if (isAdmin ? !localStorage.getItem('atok') : !localStorage.getItem('tok')) return;
       var a = document.createElement('a');
       a.href = isAdmin ? '#/admin-features' : '#/features';
       a.setAttribute('data-fx-link', '1'); a.className = 'fx-menu-link';
-      a.textContent = '✦ ' + T('ফিচার সেন্টার', 'Feature Center');
+      a.innerHTML = svgIcon('layers',17) + ' ' + T('ফিচার সেন্টার', 'Feature Center');
       nav.appendChild(a);
     });
   }
@@ -550,7 +552,7 @@
     var h = location.hash || '';
     var root = document.getElementById('root') || document.getElementById('app') || document.body;
     if (h === '#/features') { setTimeout(function () { renderFeatures(root); }, 0); }
-    else if (h === '#/admin-features') { setTimeout(function () { renderAdminFeatures(root); }, 0); }
+    else if (h === '#/admin-features') { if (!token(true)) { location.hash = '#/admin'; return; } setTimeout(function () { renderAdminFeatures(root); }, 0); }
     else if (/^#\/recurring\//.test(h)) { var id = h.split('/')[2]; setTimeout(function () { renderRecurring(root, id); }, 0); }
     beacon();
     setTimeout(injectMenu, 300);

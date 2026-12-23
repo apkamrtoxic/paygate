@@ -23,7 +23,7 @@ function apply(){
   // keep hub before first card
   if(hub.nextElementSibling!==cards[0]&&cards[0].parentNode===hub.parentNode)hub.parentNode.insertBefore(hub,cards[0]);
   const html=cur?
-   `<button type="button" class="dzback ghost" id="dzback">← ${t('সব ডিজাইন অপশন','All design options')}</button><div class="dzcrumb">${t('ডিজাইন','Design')} › <b>${t(CATS.find(c=>c.id===cur).bn,CATS.find(c=>c.id===cur).en)}</b></div>`
+   `<button type="button" class="dzback ghost" id="dzback">${window.svgIcon?svgIcon('back',16):''} ${t('সব ডিজাইন অপশন','All design options')}</button><div class="dzcrumb">${t('ডিজাইন','Design')} › <b>${t(CATS.find(c=>c.id===cur).bn,CATS.find(c=>c.id===cur).en)}</b></div>`
   :`<h2>${t('ডিজাইন বাছুন','Choose a design')}</h2><p class="muted">${t('আগে একটি অপশন বাছুন — তারপর শুধু ওই ডিজাইনগুলোই খুলবে।','Pick an option first — then only those designs open.')}</p><div class="dzcats">${CATS.map(c=>`<button type="button" class="dzcat ghost" data-dzcat="${c.id}"><span class="dzic">${c.icon}</span><b>${t(c.bn,c.en)}</b><small>${t(c.dbn,c.den)}</small><span class="dzgo">${t('খুলুন','Open')} →</span></button>`).join('')}</div>`;
   if(hub.dataset.v!==(cur||'hub')+lang()){hub.innerHTML=html;hub.dataset.v=(cur||'hub')+lang();
    hub.querySelectorAll('[data-dzcat]').forEach(b=>b.onclick=()=>{cur=b.dataset.dzcat;apply();window.scrollTo({top:0,behavior:'smooth'});});

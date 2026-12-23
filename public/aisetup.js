@@ -93,8 +93,8 @@ function aiChips() {
     { name: 'Gemini', sub: 'Google', img: 'assets/ai/googlegemini.svg', cls: 'ai-gemini', url: 'https://gemini.google.com' }
   ];
   return ais.map(function (a) {
-    return '<a class="aisetup-chip ' + a.cls + '" href="' + a.url + '" target="_blank" rel="noopener" title="' + a.name + ' (' + a.sub + ')">' +
-      '<span class="aisetup-logo"><img src="' + a.img + '" alt="' + a.name + ' logo" width="22" height="22" loading="lazy"></span>' +
+    return '<a class="aisetup-chip ' + a.cls + '" href="' + a.url + '" target="_blank" rel="noopener" aria-label="' + a.name + ' (' + a.sub + ')">' +
+      '<span class="aisetup-logo"><img src="' + a.img + '" alt="" aria-hidden="true" width="22" height="22" loading="lazy"></span>' +
       '<span class="aisetup-chip-t"><b>' + a.name + '</b><small>' + a.sub + '</small></span></a>';
   }).join('');
 }

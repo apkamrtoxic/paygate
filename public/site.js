@@ -52,14 +52,14 @@ function fillConfig() {
       .catch(function (x) { note.style.color = '#dc2626'; note.textContent = x.message; });
   });
 }
-function reveal() { doc.documentElement.classList.add('js-rv'); setTimeout(function(){doc.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},1600);
+function reveal() { doc.documentElement.classList.add('js-rv'); setTimeout(function(){doc.querySelectorAll('.rv').forEach(function(e){e.classList.add('in')})},900);
   var els = doc.querySelectorAll('.rv'); if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
-  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+  var io = new IntersectionObserver(function (en) { en.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .01, rootMargin: '0px 0px 60px 0px' });
   els.forEach(function (e, i) { e.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(e); });
 }
 doc.addEventListener('click', function (e) {
   var l = e.target.closest('[data-setlang]'); if (l) { setLang(l.dataset.setlang); e.preventDefault(); }
-  if (e.target.closest('.burger')) { var n = doc.querySelector('.nav nav'); n.classList.toggle('open'); }
+  var bg = e.target.closest('.burger'); if (bg) { var n = doc.querySelector('.nav nav'); var open = n.classList.toggle('open'); bg.setAttribute('aria-expanded', open ? 'true' : 'false'); }
   if (e.target.closest('.nav nav a')) doc.querySelector('.nav nav').classList.remove('open');
 });
 function addDocsLink() {
@@ -179,13 +179,15 @@ function applyStats(stats) {
 function applyMethods(methods, count) {
   var wall = doc.getElementById('methods-wall');
   var list = Array.isArray(methods) ? methods.filter(function (m) { return m && m.name; }) : [];
+  var seen = {}; list = list.filter(function (m) { var k = String(m.key || m.name).toLowerCase(); if (seen[k]) return false; seen[k] = 1; return true; });
   var cnt = doc.getElementById('methods-count');
   if (cnt && list.length) cnt.textContent = (count || list.length) + '+';
+  var cap = doc.querySelector('.capstat b[data-count]'); if (cap && (count || list.length)) { cap.dataset.count = count || list.length; cap.textContent = (count || list.length) + '+'; }
   if (!wall || !list.length) return;
   wall.innerHTML = '';
   list.forEach(function (m) {
-    var span = doc.createElement('span'); span.title = m.name;
-    if (m.logo) { var img = doc.createElement('img'); img.src = m.logo; img.alt = m.name;
+    var span = doc.createElement('span');
+    if (m.logo) { var img = doc.createElement('img'); img.src = m.logo; img.alt = m.name; img.loading = 'eager'; img.decoding = 'async';
       img.onerror = function () { span.classList.add('mtxt'); span.textContent = m.name; };
       span.appendChild(img);
     } else { span.classList.add('mtxt'); span.textContent = m.name; }
@@ -214,5 +216,15 @@ function loadContent() {
     s.onload = go; s.onerror = go; doc.head.appendChild(s);
   } else go();
 }
-fillConfig(); addDemoLink(); waFloat((CFG.contact || {}).whatsapp); applyStats(null); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); addDocsLink(); reveal(); loadContent();
+try { if (localStorage.getItem('theme') === 'dark') doc.body.classList.add('dark'); } catch (e) {}
+function signedInHeader() {
+  var tok = ''; try { tok = localStorage.getItem('tok') || ''; } catch (e) {}
+  if (!tok) return;
+  doc.querySelectorAll('.nav a[href="app.html#/login"]').forEach(function (a) { a.href = 'app.html#/dashboard'; a.innerHTML = bl('ড্যাশবোর্ড', 'Dashboard'); });
+  doc.querySelectorAll('.nav a[href="app.html#/register"]').forEach(function (a) {
+    a.href = '#'; a.innerHTML = bl('লগআউট', 'Log out');
+    a.addEventListener('click', function (e) { e.preventDefault(); try { localStorage.removeItem('tok'); } catch (x) {} location.href = 'index.html'; });
+  });
+}
+fillConfig(); signedInHeader(); addDemoLink(); waFloat((CFG.contact || {}).whatsapp); applyStats(null); icons(); setLang((function () { try { return localStorage.getItem('lang') || 'bn'; } catch (e) { return 'bn'; } })()); icons(); addDocsLink(); reveal(); loadContent();
 })();

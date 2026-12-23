@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="bn"><head><script>/* Kryo Pay: server/backend URL always sends visitors to the main site (API routes unaffected) */if(/\.vercel\.app$/i.test(location.hostname)){location.replace("https://kryopay.kesug.com"+location.pathname+location.search+location.hash);}</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ডকুমেন্টেশন — Kryo Pay</title>
 <meta name="description" content="Kryo Pay সেটআপ গাইড: ওয়ালেট, Bangla QR, SMS ডিভাইস, পেমেন্ট লিংক ও API integration।">
 <meta name="theme-color" content="#0d0d12">
 <script>try{document.documentElement.lang=localStorage.getItem('lang')||'bn'}catch(e){}</script>
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png">
+<link rel="canonical" href="https://kryopay.kesug.com/docs.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet"><link rel="preload" as="image" href="assets/brand/logo-mark.svg"><link rel="icon" type="image/svg+xml" href="assets/favicon.svg"><link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="apple-touch-icon" sizes="180x180" href="assets/app/icon-180.png">
 <link rel="stylesheet" href="copybtn.css"><link rel="stylesheet" href="aisetup.css">
 <style>
 :root{--p:#4f46e5;--p2:#7c3aed;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--ok:#16a34a;--bg:#f8fafc;--code:#0f172a}
@@ -100,7 +100,7 @@ footer a{color:#cbd5e1}
   .hero{padding:28px 22px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style><link rel="stylesheet" href="glass.css">
+</style><style>body.dark{background:#0d0d12;color:#e5e7eb}body.dark section.doc,body.dark .card{background:rgba(255,255,255,.05);color:#e5e7eb}body.dark p,body.dark li{color:#c3cad9}body.dark code{background:rgba(255,255,255,.1);color:#5eead4}body.dark #side{background:rgba(13,13,18,.92)}body.dark #sidenav a{color:#cbd5e1}</style><link rel="stylesheet" href="glass.css?v=bugfix2">
 </head>
 <body>
 <header class="top"><div class="in">
@@ -108,7 +108,7 @@ footer a{color:#cbd5e1}
 <a class="brand" href="index.html"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">Kryo Pay</a>
 <span class="ttl"><span data-l="bn">ডকুমেন্টেশন ও সেটআপ গাইড</span><span data-l="en">Documentation &amp; setup guide</span></span>
 <span class="sp"></span>
-<div class="lang"><a data-setlang="bn">বাংলা</a><a data-setlang="en">English</a></div>
+<div class="lang"><a href="#" data-setlang="bn">বাংলা</a><a href="#" data-setlang="en">English</a></div>
 <a class="btn sec" href="index.html"><span data-l="bn">হোম</span><span data-l="en">Home</span></a>
 <a class="btn pri" href="app.html#/register"><span data-l="bn">রেজিস্টার</span><span data-l="en">Register</span></a>
 </div></header>
@@ -120,7 +120,7 @@ footer a{color:#cbd5e1}
 <a href="#start"><span class="num">1</span><span data-l="bn">শুরু করুন</span><span data-l="en">Getting started</span></a>
 <a href="#wallets"><span class="num">2</span><span data-l="bn">ওয়ালেট নম্বর ও ধরন</span><span data-l="en">Wallet numbers &amp; types</span></a>
 <a href="#methods"><span class="num">3</span><span data-l="bn">পেমেন্ট মাধ্যমসমূহ</span><span data-l="en">Payment methods</span></a>
-<a href="#more"><span class="num">★</span><span data-l="bn">ক্রিপ্টো, ই-স্টোর, USD, এনক্রিপ্টেড webhook</span><span data-l="en">Crypto, e-store, USD, encrypted webhook</span></a>
+<a href="#more"><span class="num"><svg class="ic" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11.5 2.3a.5.5 0 0 1 .9 0l2.3 4.7 5.2.8a.5.5 0 0 1 .3.9l-3.8 3.6.9 5.2a.5.5 0 0 1-.8.6l-4.6-2.4-4.6 2.4a.5.5 0 0 1-.8-.6l.9-5.2L3.6 8.7a.5.5 0 0 1 .3-.9l5.2-.8Z"/></svg></span><span data-l="bn">ক্রিপ্টো, ই-স্টোর, USD, এনক্রিপ্টেড webhook</span><span data-l="en">Crypto, e-store, USD, encrypted webhook</span></a>
 <a href="#sms-device"><span class="num">4</span><span data-l="bn">SMS ডিভাইস ও APK pairing</span><span data-l="en">SMS device &amp; APK pairing</span></a>
 <a href="#sms-senders"><span class="num">5</span><span data-l="bn">SMS প্রেরক (masking নাম/নম্বর)</span><span data-l="en">SMS senders (masking)</span></a>
 <a href="#links"><span class="num">6</span><span data-l="bn">পেমেন্ট লিংক, ইনভয়েস ও স্থায়ী পেজ</span><span data-l="en">Payment links, invoices &amp; shop page</span></a>
@@ -246,6 +246,8 @@ footer a{color:#cbd5e1}
 <h2><span class="hi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span><span data-l="bn">৭. API integration</span><span data-l="en">7. API integration</span></h2>
 <p class="sub"><span data-l="bn">নিজের ওয়েবসাইট বা অ্যাপ থেকে পেমেন্ট তৈরি করুন, স্ট্যাটাস দেখুন এবং webhook-এ ফলাফল পান।</span><span data-l="en">Create payments from your own site or app, read their status, and receive results by webhook.</span></p>
 <p><span data-l="bn">সব API কল যাবে এই base URL-এ: <code class="api-base">https://your-site.example</code>। প্রতিটি অনুরোধে আপনার API key পাঠাতে হবে <code>X-API-Key</code> header-এ। API key কখনও ব্রাউজারের কোডে (frontend JavaScript-এ) রাখবেন না — সবসময় নিজের সার্ভার থেকে কল করুন।</span><span data-l="en">All API calls go to this base URL: <code class="api-base">https://your-site.example</code>. Send your API key in the <code>X-API-Key</code> header on every request. Never put the API key in browser code (frontend JavaScript) — always call from your own server.</span></p>
+<p class="note"><span data-l="bn"><b>দুটি ঠিকানা আলাদা:</b> API কল যাবে API base URL-এ (উপরে দেখানো), আর গ্রাহককে দেওয়ার checkout / payment link সবসময় মূল ওয়েবসাইট <code>https://kryopay.kesug.com</code> থেকে যাবে। API-এর উত্তরে পাওয়া <code>checkout_url</code> যেমন আছে তেমনই গ্রাহককে পাঠান — নিজে বানাবেন না।</span><span data-l="en"><b>Two different addresses:</b> API calls go to the API base URL shown above, while customer checkout / payment links always use the main website <code>https://kryopay.kesug.com</code>. Send customers the <code>checkout_url</code> from the API response exactly as returned — do not build it yourself.</span></p>
+
 
 <h3><span data-l="bn">পেমেন্ট তৈরি করুন</span><span data-l="en">Create a payment</span></h3>
 <p><span class="method post">POST</span> <span class="ep"><span class="api-base">https://your-site.example</span>/api/create</span></p>
@@ -283,14 +285,14 @@ footer a{color:#cbd5e1}
 
 # Response:
 # { "ref": "MP7K2QX9", "status": "created",
-#   "checkout_url": "<span class="api-base">https://your-site.example</span>/app.html#/c/MP7K2QX9" }</pre></div>
+#   "checkout_url": "<span class="web-base">https://kryopay.kesug.com</span>/app.html#/c/MP7K2QX9" }</pre></div>
 
 <div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>JavaScript (Node.js)<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
 <pre>const res = await fetch("<span class="api-base">https://your-site.example</span>/api/create", {
   method: "POST",
   headers: {
     "Content-Type": "application/json",
-    "X-API-Key": process.env.MYPAY_API_KEY, // server-side only!
+    "X-API-Key": process.env.KRYOPAY_API_KEY, // server-side only!
   },
   body: JSON.stringify({
     amount: 1250,
@@ -311,7 +313,7 @@ curl_setopt_array($ch, [
     CURLOPT_RETURNTRANSFER =&gt; true,
     CURLOPT_HTTPHEADER =&gt; [
         "Content-Type: application/json",
-        "X-API-Key: " . getenv("MYPAY_API_KEY"),
+        "X-API-Key: " . getenv("KRYOPAY_API_KEY"),
     ],
     CURLOPT_POSTFIELDS =&gt; json_encode([
         "amount" =&gt; 1250,
@@ -371,7 +373,7 @@ X-Signature: 9f2c…(hex HMAC-SHA256 of the raw body)
 // IMPORTANT: read the RAW body (express.raw), not parsed JSON
 app.post("/webhook", express.raw({ type: "application/json" }), (req, res) =&gt; {
   const expected = crypto
-    .createHmac("sha256", process.env.MYPAY_WEBHOOK_SECRET)
+    .createHmac("sha256", process.env.KRYOPAY_WEBHOOK_SECRET)
     .update(req.body) // Buffer of the raw body
     .digest("hex");
   const given = req.get("X-Signature") || "";
@@ -389,7 +391,7 @@ app.post("/webhook", express.raw({ type: "application/json" }), (req, res) =&gt;
 <div class="codebox"><div class="bar"><span class="dot" style="background:#f87171"></span><span class="dot" style="background:#fbbf24"></span><span class="dot" style="background:#4ade80"></span>PHP<button class="copy" type="button"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span data-l="bn">কপি</span><span data-l="en">Copy</span></button></div>
 <pre>&lt;?php
 $raw = file_get_contents("php://input"); // raw body, before parsing
-$expected = hash_hmac("sha256", $raw, getenv("MYPAY_WEBHOOK_SECRET"));
+$expected = hash_hmac("sha256", $raw, getenv("KRYOPAY_WEBHOOK_SECRET"));
 $given = $_SERVER["HTTP_X_SIGNATURE"] ?? "";
 if (!hash_equals($expected, $given)) {
     http_response_code(401);
@@ -471,7 +473,7 @@ echo "ok";</pre></div>
 <p class="sub"><span data-l="bn">সব integration-এর মূলনীতি একই: সার্ভার থেকে API key দিয়ে পেমেন্ট তৈরি করুন, গ্রাহককে চেকআউটে পাঠান, তারপর সার্ভারেই <code>GET /api/verify?ref=...</code> অথবা webhook দিয়ে যাচাই করে তবেই অর্ডার/ব্যালেন্স সম্পন্ন করুন। ব্রাউজারের success পেজ দেখেই কখনো paid ধরবেন না। API rate limit: প্রতি API key-তে মিনিটে ৬০টি অনুরোধ (বেশি হলে <code>429</code>)।</span><span data-l="en">Every integration follows the same rule: create the payment server-side with your API key, redirect the customer to checkout, then verify server-side with <code>GET /api/verify?ref=...</code> or the webhook before completing the order/balance. Never mark paid just because the browser reached a success page. API rate limit: 60 requests/minute per API key (<code>429</code> beyond that).</span></p>
 <div class="cards">
 <div class="card"><b>WooCommerce (WordPress)</b><p><span data-l="bn">তৈরি প্লাগইন ডাউনলোড করুন, WordPress Admin → Plugins → Add New → Upload Plugin থেকে zip টি আপলোড করে Activate করুন। তারপর WooCommerce → Settings → Payments → Kryo Pay-তে API base URL ও API key (ড্যাশবোর্ড → API, অথবা স্টোর API key) বসিয়ে Save করুন। গ্রাহক Kryo Pay বাছলে চেকআউটে যাবে; পেমেন্ট যাচাই হলেই অর্ডার paid হবে।</span><span data-l="en">Download the ready plugin, upload the zip in WordPress Admin → Plugins → Add New → Upload Plugin and activate it. Then in WooCommerce → Settings → Payments → Kryo Pay, set the API base URL and API key (Dashboard → API, or a store API key) and save. Customers choosing Kryo Pay go to checkout; the order is marked paid only after verification.</span></p>
-<p><a class="btn pri" href="downloads/mypay-woocommerce.zip" download><span data-l="bn">WooCommerce প্লাগইন ডাউনলোড (zip)</span><span data-l="en">Download WooCommerce plugin (zip)</span></a></p></div>
+<p><a class="btn pri" href="downloads/kryopay-woocommerce.zip" download><span data-l="bn">WooCommerce প্লাগইন ডাউনলোড (zip)</span><span data-l="en">Download WooCommerce plugin (zip)</span></a></p></div>
 <div class="card"><b>WHMCS</b><p><span data-l="bn">WHMCS-এ একটি payment gateway module বানান: invoice পেজ থেকে <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URL) করে <code>checkout_url</code>-এ redirect করুন। Callback/webhook এলে <code>GET /api/verify?ref=</code> দিয়ে <code>paid: true</code> নিশ্চিত হয়ে <code>addInvoicePayment()</code> ডাকুন; একই ref দুইবার যাতে credit না হয়, WHMCS transaction ID হিসেবে Kryo Pay ref ব্যবহার করুন।</span><span data-l="en">Build a WHMCS payment gateway module: from the invoice page call <code>POST /api/create</code> (amount = invoice total, <code>metadata: {invoice_id}</code>, success/cancel/callback URLs) and redirect to <code>checkout_url</code>. On callback/webhook, confirm <code>paid: true</code> via <code>GET /api/verify?ref=</code>, then call <code>addInvoicePayment()</code>; use the Kryo Pay ref as the WHMCS transaction ID so the same payment is never credited twice.</span></p></div>
 <div class="card"><b><span data-l="bn">SMM প্যানেল</span><span data-l="en">SMM panel</span></b><p><span data-l="bn">Add Funds পেজে পরিমাণ নিয়ে <code>POST /api/create</code> করুন (<code>metadata: {user_id}</code>, callback URL)। Webhook/callback-এ সার্ভারে verify করে, ref আগে credit হয়েছে কিনা দেখে, তবেই ইউজারের ব্যালেন্স যোগ করুন। গ্রাহক TrxID দিলে <code>POST /api/sms/verify</code> (<code>payment_id</code> + <code>trx_id</code>, X-API-Key header) দিয়েও যাচাই চালানো যায়।</span><span data-l="en">On the Add Funds page, take the amount and call <code>POST /api/create</code> (<code>metadata: {user_id}</code>, callback URL). On webhook/callback, verify server-side, check the ref was not already credited, and only then add the user balance. If the customer submits a TrxID, you can also trigger verification with <code>POST /api/sms/verify</code> (<code>payment_id</code> + <code>trx_id</code>, X-API-Key header).</span></p></div>
 <div class="card"><b><span data-l="bn">SMS verify API</span><span data-l="en">SMS verify API</span></b><p><code>POST /api/sms/verify</code> · header <code>X-API-Key</code> · body <code>{"payment_id":"PXXXXXX","trx_id":"ABC123XYZ9"}</code> → <code>{verified, paid, status, ...}</code>. <span data-l="bn">SMS ডিভাইস থেকে আসা SMS-এর সাথে মিললে পেমেন্ট paid হবে; না মিললে verifying অবস্থায় থাকবে। Rate limit মিনিটে ৬০টি/API key।</span><span data-l="en">If it matches an SMS received from your device, the payment becomes paid; otherwise it stays verifying. Rate limit 60/minute per API key.</span></p></div>
@@ -481,7 +483,7 @@ echo "ok";</pre></div>
 <section class="doc" id="android-app">
 <h2><span data-l="bn">১৩. Android অ্যাপ (Pay SMS) — version, অনুমতি ও ব্যাটারি</span><span data-l="en">13. Android app (Pay SMS) — version, permissions &amp; battery</span></h2>
 <div class="cards">
-<div class="card"><b><span data-l="bn">Version ও ডাউনলোড</span><span data-l="en">Version &amp; download</span></b><p><span data-l="bn">সর্বশেষ APK সবসময় ড্যাশবোর্ডের “SMS ডিভাইস” অংশ থেকে ডাউনলোড করুন (ফাইল: <code>pay-sms.apk</code>) — পুরনো কপি অন্য জায়গা থেকে নেবেন না। নতুন version এলে আগেরটির উপরেই ইনস্টল করুন; pairing code আবার বসাতে হতে পারে। ড্যাশবোর্ডে ডিভাইস “online” দেখালে বুঝবেন অ্যাপ ঠিকমতো যুক্ত আছে।</span><span data-l="en">Always download the latest APK from the dashboard “SMS device” section (file: <code>pay-sms.apk</code>) — do not reuse old copies from elsewhere. Install a new version over the old one; you may need to enter the pairing code again. If the dashboard shows the device “online”, the app is connected correctly.</span></p></div>
+<div class="card"><b><span data-l="bn">Version ও ডাউনলোড</span><span data-l="en">Version &amp; download</span></b><p><span data-l="bn">সর্বশেষ APK সবসময় ড্যাশবোর্ডের “SMS ডিভাইস” অংশ থেকে ডাউনলোড করুন (ফাইল: <code>kryopay-app-v3.1.apk</code>) — পুরনো কপি অন্য জায়গা থেকে নেবেন না। নতুন version এলে আগেরটির উপরেই ইনস্টল করুন; pairing code আবার বসাতে হতে পারে। ড্যাশবোর্ডে ডিভাইস “online” দেখালে বুঝবেন অ্যাপ ঠিকমতো যুক্ত আছে। আগের ডাউনলোড থাকলে ফাইলের নামে (1) যোগ হতে পারে (যেমন kryopay-app-v3.1 (1).apk) — সেটি ঠিক আছে। কিন্তু নাম যদি .apk-এর পরে (1) দিয়ে শেষ হয়, ফাইলটি rename করে (1) মুছে নাম .apk দিয়ে শেষ করুন, তারপর ইনস্টল করুন।</span><span data-l="en">Always download the latest APK from the dashboard “SMS device” section (file: <code>kryopay-app-v3.1.apk</code>) — do not reuse old copies from elsewhere. Install a new version over the old one; you may need to enter the pairing code again. If the dashboard shows the device “online”, the app is connected correctly. If you downloaded it before, (1) may be added to the filename (e.g. kryopay-app-v3.1 (1).apk) — that is fine. But if the name ends with (1) after .apk, rename the file to remove it so the name ends with .apk, then install.</span></p></div>
 <div class="card"><b><span data-l="bn">অনুমতি (permissions)</span><span data-l="en">Permissions</span></b><p><span data-l="bn">অ্যাপকে <b>SMS পড়ার অনুমতি</b> দিন — এটি শুধু টাকা পাওয়ার SMS (পরিমাণ/TrxID/প্রেরক) সার্ভারে পাঠায়, ব্যক্তিগত SMS পড়ে না। Play Store-এর বাইরে ইনস্টল বলে Google Play Protect সতর্ক করতে পারে; নিজের ড্যাশবোর্ড থেকে নামানো ফাইল হলে এগিয়ে যান। OTP/PIN কখনো অ্যাপে বা কারও কাছে দেবেন না — অ্যাপের তা লাগে না।</span><span data-l="en">Allow the app to <b>read SMS</b> — it forwards only money-received SMS (amount/TrxID/sender) to the server, not personal messages. Google Play Protect may warn because the APK is installed outside the Play Store; proceed only for the file downloaded from your own dashboard. Never give your OTP/PIN to the app or anyone — the app never needs it.</span></p></div>
 <div class="card"><b><span data-l="bn">ব্যাটারি ও background</span><span data-l="en">Battery &amp; background</span></b><p><span data-l="bn">ফোনের Settings → Apps → Pay SMS → Battery-তে <b>Unrestricted / Don't optimize</b> করুন, নাহলে ফোন অ্যাপটি বন্ধ করে দিলে SMS সার্ভারে পৌঁছাবে না এবং পেমেন্ট অটো মিলবে না। ফোনে ইন্টারনেট (মোবাইল ডেটা/Wi-Fi) চালু রাখুন, অ্যাপটি force-stop করবেন না, আর মাঝে মাঝে ড্যাশবোর্ডে ডিভাইস online আছে কিনা দেখুন। SMS মিস হলে ড্যাশবোর্ডের “SMS ডেটা” থেকে ম্যানুয়ালি পেস্ট করে মেলানো যায়।</span><span data-l="en">In phone Settings → Apps → Pay SMS → Battery, choose <b>Unrestricted / Don't optimize</b>; otherwise the phone may kill the app, SMS will not reach the server, and payments will not auto-match. Keep internet (mobile data/Wi-Fi) on, do not force-stop the app, and check occasionally that the device shows online in the dashboard. If an SMS is missed, paste it manually from dashboard “SMS data” to match it.</span></p></div>
 </div>
@@ -502,7 +504,7 @@ echo "ok";</pre></div>
 <p><span data-l="bn">UI আর API একই জায়গায় (Vercel) থাকলে কিছু করতে হয় না। UI অন্য হোস্টে (যেমন InfinityFree) থাকলে:</span><span data-l="en">If the UI and API live together (Vercel), nothing is needed. If the UI is on another host (e.g. InfinityFree):</span></p>
 <ul>
 <li><span data-l="bn"><code>config.js</code>-এ <code>window.PG_API</code>-তে আপনার Vercel URL বসান, <b>শেষে <code>/</code> ছাড়া</b> — যেমন <code>window.PG_API = 'https://your-project.vercel.app';</code></span><span data-l="en">Set <code>window.PG_API</code> in <code>config.js</code> to your Vercel URL <b>without a trailing <code>/</code></b> — e.g. <code>window.PG_API = 'https://your-project.vercel.app';</code></span></li>
-<li><span data-l="bn">Vercel-এ <code>ALLOWED_ORIGIN</code> Environment Variable-এ frontend-এর origin বসান (যেমন <code>https://your-site.example</code>)। <b>শেষে <code>/</code> দেবেন না</b> — ব্রাউজারের Origin-এ trailing slash থাকে না, তাই slashসহ বসালে CORS মিলবে না। একাধিক origin হলে কমা দিয়ে আলাদা করুন। বদলানোর পর redeploy করুন।</span><span data-l="en">Set the <code>ALLOWED_ORIGIN</code> Environment Variable on Vercel to the frontend origin (e.g. <code>https://your-site.example</code>). <b>Do not add a trailing <code>/</code></b> — a browser Origin never has one, so a slash breaks the CORS match. Separate multiple origins with commas. Redeploy after changing it.</span></li>
+<li><span data-l="bn">Vercel-এ <code>ALLOWED_ORIGIN</code> Environment Variable-এ frontend-এর origin বসান (যেমন <code>https://your-site.example</code>)। <b>শেষে <code>/</code> দেবেন না</b> — ব্রাউজারের Origin-এ trailing slash থাকে না, তাই slash সহ বসালে CORS মিলবে না। একাধিক origin হলে কমা দিয়ে আলাদা করুন। বদলানোর পর redeploy করুন।</span><span data-l="en">Set the <code>ALLOWED_ORIGIN</code> Environment Variable on Vercel to the frontend origin (e.g. <code>https://your-site.example</code>). <b>Do not add a trailing <code>/</code></b> — a browser Origin never has one, so a slash breaks the CORS match. Separate multiple origins with commas. Redeploy after changing it.</span></li>
 <li><span data-l="bn">ব্রাউজারের DevTools → Network ট্যাবে দেখুন অনুরোধ কোন URL-এ যাচ্ছে এবং কী error আসছে।</span><span data-l="en">In browser DevTools → Network, check which URL requests go to and what error comes back.</span></li>
 </ul></div></details>
 <details><summary><span data-l="bn">OTP আসছে না / OTP বন্ধ দেখাচ্ছে</span><span data-l="en">OTP not arriving / OTP seems off</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></summary><div class="a">
@@ -525,7 +527,7 @@ echo "ok";</pre></div>
 </section>
 
 <section class="doc" id="more">
-<h2><span data-l="bn">মাল্টি-কয়েন ক্রিপ্টো, ই-স্টোর, USD ও এনক্রিপ্টেড webhook</span><span data-l="en">Multi-coin crypto, e-store, USD &amp; encrypted webhook</span></h2>
+<h2><span data-l="bn">১৫. মাল্টি-কয়েন ক্রিপ্টো, ই-স্টোর, USD ও এনক্রিপ্টেড webhook</span><span data-l="en">15. Multi-coin crypto, e-store, USD &amp; encrypted webhook</span></h2>
 <p><span data-l="bn"><b>নতুন মাধ্যম:</b> UPI, GRM ও BanglaQR TallyKhata এখন মাধ্যম তালিকায় আছে। সেটিংসে নিজের UPI/GRM ID বসান; BanglaQR TallyKhata-তে Bangla QR ছবি দেখায়।</span><span data-l="en"><b>New methods:</b> UPI, GRM and BanglaQR TallyKhata are now in the method list. Set your own UPI/GRM ID in Settings; BanglaQR TallyKhata shows the Bangla QR image.</span></p>
 <h3><span data-l="bn">মাল্টি-কয়েন ক্রিপ্টো চেকআউট</span><span data-l="en">Multi-coin crypto checkout</span></h3>
 <p><span data-l="bn">Crypto (Multi-coin) মাধ্যমে USDT, BTC, ETH, BNB, TRX, LTC, DOGE, XRP, SOL, TON, NEAR, AVAX, ADA ও DOT নেওয়া যায়। সেটিংস → Advanced-এ প্রতি কয়েনের ঠিকানা, নেটওয়ার্ক ও রেট (1 কয়েন = কত ৳) বসান; রেট না বসালে অ্যাডমিনের কয়েন রেট ব্যবহার হয়। চেকআউটে গ্রাহক কয়েন ও নেটওয়ার্ক বাছে, ঠিক পরিমাণ (৳ ÷ রেট) ও আপনার ঠিকানা দেখায়। টাকা সরাসরি আপনার ঠিকানায় যায় — আমরা ধরে রাখি না বা বদলাই না। <b>সতর্কতা:</b> TXID যাচাই হাতে (manual) হয়, অটো on-chain যাচাই নেই; ভুল নেটওয়ার্কে পাঠালে টাকা ফেরত আসে না।</span><span data-l="en">The Crypto (Multi-coin) method accepts USDT, BTC, ETH, BNB, TRX, LTC, DOGE, XRP, SOL, TON, NEAR, AVAX, ADA and DOT. In Settings → Advanced set each coin's address, network and rate (BDT per coin); if you set no rate, the admin coin rate is used. At checkout the customer picks coin and network and sees the exact amount (BDT ÷ rate) and your address. Funds go straight to your address — we never hold or convert them. <b>Warning:</b> TXID verification is manual, there is no automatic on-chain verification; sending on the wrong network is irreversible.</span></p>
@@ -596,6 +598,9 @@ doc.getElementById('yr').textContent=new Date().getFullYear();
 /* API base: config.js PG_API (InfinityFree) else same origin (Vercel) */
 var base=((window.PG_API||'').replace(/\/+$/,''))||location.origin;
 doc.querySelectorAll('.api-base').forEach(function(e){e.textContent=base});
+var webBase=/vercel\.app$/i.test(location.hostname)?'https://kryopay.kesug.com':location.origin;
+doc.querySelectorAll('.web-base').forEach(function(e){e.textContent=webBase});
+try{if(localStorage.getItem('theme')==='dark')doc.body.classList.add('dark')}catch(e){}
 /* copy buttons */
 doc.querySelectorAll('.codebox .copy').forEach(function(btn){
   btn.addEventListener('click',function(){
@@ -640,5 +645,28 @@ if('IntersectionObserver' in window){
 }
 })();
 </script>
-<script src="copybtn.js"></script><script src="aisetup.js"></script>
-</body></html>
+<script src="copybtn.js?v=bugfix2"></script><script src="aisetup.js?v=bugfix2"></script>
+<section id="batch7"><h2><span data-l="bn">১৩. Payment Page Builder, Queue ও Crypto Auto-Verify</span><span data-l="en">13. Payment Page Builder, Queues &amp; Crypto Auto-Verify</span></h2>
+<div class="card"><b>Payment Page Builder</b><p><span data-l="bn">ড্যাশবোর্ড → Page Builder থেকে লোগো, রং, লেখা ও preset amount দিয়ে নিজের পেমেন্ট পেজ বানান। পাবলিক লিংক: kryopay.kesug.com/app.html#/pay/আপনার-slug — গ্রাহক amount বেছে সরাসরি checkout-এ যাবে।</span><span data-l="en">Dashboard → Page Builder: set logo, color, text and preset amounts. Public link: kryopay.kesug.com/app.html#/pay/your-slug — customers pick an amount and go straight to checkout.</span></p></div>
+<div class="card"><b>Webhook / Email Queue + Cron</b><p><span data-l="bn">Webhook বা email পাঠানো ব্যর্থ হলে তা retry queue-তে যায় (1, 5, 15, 60, 240 মিনিট পরপর, সর্বোচ্চ ৫ বার)। Vercel Cron প্রতি ১০ মিনিটে /api/cron/process চালায়; CRON_SECRET env বসালে সেটি Authorization header-এ লাগবে। Dashboard → Queues থেকে অবস্থা দেখা ও Process now করা যায়।</span><span data-l="en">Failed webhook/email sends go to a retry queue (1, 5, 15, 60, 240 minutes, max 5 tries). Vercel Cron runs /api/cron/process every 10 minutes; if CRON_SECRET is set it must be sent as the Authorization header. See status and Process now under Dashboard → Queues.</span></p></div>
+<div class="card"><b>Crypto Auto-Verify</b><p><span data-l="bn">TRON (TRC20), BSC (BEP20), Ethereum (ERC20) ও Polygon নেটওয়ার্কে TxID public on-chain API দিয়ে অটো যাচাই হয় — ঠিকানা ও পরিমাণ মিললে পেমেন্ট নিজে থেকেই paid হয়। Binance Pay / Bybit UID-এর মতো নেটওয়ার্কে অটো যাচাই নেই; সেখানে মার্চেন্ট হাতে যাচাই করবেন, পেজে সেটা স্পষ্ট লেখা থাকে।</span><span data-l="en">On TRON (TRC20), BSC (BEP20), Ethereum (ERC20) and Polygon, the TxID is auto-verified via public on-chain APIs — address and amount matching marks the payment paid automatically. Networks like Binance Pay / Bybit UID have no auto verification; the merchant verifies manually and the page says so clearly.</span></p></div>
+<div class="card"><b>WooCommerce Plugin</b><p><a class="btn pri" href="downloads/kryopay-woocommerce.zip" download><span data-l="bn">Kryo Pay WooCommerce প্লাগইন ডাউনলোড (zip)</span><span data-l="en">Download Kryo Pay WooCommerce plugin (zip)</span></a></p></div>
+</section>
+<section id="premium"><h2><span data-l="bn">১৪. Premium ফিচারসমূহ</span><span data-l="en">14. Premium Features</span></h2>
+<div class="card"><p><span data-l="bn">Dashboard → Premium থেকে: Sandbox test mode (tk_ test key, fake payment), Webhook log ও replay, scoped API key ও rotation, 2FA ও audit log, Dispute/Refund center, Split payout হিসাব, Escrow hold/release, Accounting export (CSV/Tally, VAT summary), POS mode, Subscription dunning reminder, Verified trust page, Priority support ও Smart routing v2। SDK: </span><span data-l="en">From Dashboard → Premium: Sandbox test mode (tk_ test keys, fake payments), webhook logs &amp; replay, scoped API keys &amp; rotation, 2FA &amp; audit log, dispute/refund center, split payout records, escrow hold/release, accounting export (CSV/Tally, VAT summary), POS mode, subscription dunning reminders, verified trust page, priority support and smart routing v2. SDK: </span><a href="downloads/kryopay-sdk.zip" download>kryopay-sdk.zip</a> · <a href="downloads/kryopay-woocommerce.zip" download>kryopay-woocommerce.zip</a></p>
+<p><span data-l="bn">Embed button: SDK-র kryopay.js যোগ করে KryoPayButton({amount, note}) কল করুন — checkout popup খুলবে। Split/escrow payout রেকর্ড হিসেবে থাকে; টাকা পাঠানো মার্চেন্ট নিজে করেন, কারণ Kryo Pay সরাসরি মার্চেন্টের নম্বরে টাকা পাঠায়।</span><span data-l="en">Embed button: include the SDK kryopay.js and call KryoPayButton({amount, note}) to open the checkout popup. Split/escrow payouts are recorded ledgers; the merchant sends the money, since Kryo Pay pays directly to the merchant number.</span></p></div>
+</section>
+<section id="premium2"><h2><span data-l="bn">১৫. Premium 2 ফিচারসমূহ</span><span data-l="en">15. Premium 2 Features</span></h2>
+<div class="card"><p><span data-l="bn">Dashboard → Premium 2: AI fraud/risk score ও auto-hold, method failover suggestion, one-click repeat payment, amount-locked dynamic QR, merchant credit score, biometric device unlock (platform support থাকলে), offline POS queue auto-sync, order + inventory, BN/EN support assistant, escrow protection badge, multi-store consolidated report, API status ও changelog (#/status)।</span><span data-l="en">Dashboard → Premium 2: AI fraud/risk score with auto-hold, method failover suggestions, one-click repeat payment, amount-locked dynamic QR, merchant credit score, biometric device unlock (where the platform supports it), offline POS queue with auto-sync, orders + inventory, BN/EN support assistant, escrow protection badge, multi-store consolidated report, and API status + changelog (#/status).</span></p></div>
+</section>
+<section id="diff"><h2><span data-l="bn">১৬. আরও টুলস</span><span data-l="en">16. More Tools</span></h2>
+<div class="card"><p><span data-l="bn">Migration CSV importer, স্বচ্ছ fee calculator, Facebook/WhatsApp commerce suite, Commerce OS overview, limit intelligence, Bangla setup assistant, free QR/invoice tools, design studio, growth dashboard ও trust center — Dashboard → More tools থেকে, আর public tools: #/fee-calculator, #/free-tools, #/trust-center, #/status।</span><span data-l="en">Migration CSV importer, transparent fee calculator, Facebook/WhatsApp commerce suite, Commerce OS overview, limit intelligence, Bangla setup assistant, free QR/invoice tools, design studio, growth dashboard and trust center — from Dashboard → More tools; public tools at #/fee-calculator, #/free-tools, #/trust-center, #/status.</span></p></div>
+</section>
+<section id="subs"><h2><span data-l="bn">১৭. Subscription সিস্টেম</span><span data-l="en">17. Subscription System</span></h2>
+<div class="card"><p><span data-l="bn">Dashboard → Subscriptions থেকে plan বানান (amount, monthly/yearly/custom days, trial), subscribe link ও embed button নিজের ওয়েবসাইটে বসান। API: POST /api/subs/plans, POST /api/subs/subscriptions, GET /api/subs/subscriptions/status, POST /api/subs/subscriptions/cancel (X-API-Key)। Webhook: subscription.created / renewed / past_due / cancelled।</span><span data-l="en">Create plans from Dashboard → Subscriptions (amount, monthly/yearly/custom days, trial), put the subscribe link and embed button on your website. API: POST /api/subs/plans, POST /api/subs/subscriptions, GET /api/subs/subscriptions/status, POST /api/subs/subscriptions/cancel (X-API-Key). Webhooks: subscription.created / renewed / past_due / cancelled.</span></p>
+<p><b><span data-l="bn">গুরুত্বপূর্ণ:</span><span data-l="en">Important:</span></b> <span data-l="bn">bKash/Nagad-এর মতো MFS-এ auto-debit নেই, তাই renewal হয় reminder + one-click pay link দিয়ে — গ্রাহক নিজে পেমেন্ট নিশ্চিত করেন।</span><span data-l="en">MFS methods like bKash/Nagad have no auto-debit, so renewal works by reminder + one-click pay link — the customer confirms each payment.</span></p>
+<pre>curl -X POST https://paygate-phi.vercel.app/api/subs/subscriptions \
+  -H "X-API-Key: YOUR_API_KEY" -H "Content-Type: application/json" \
+  -d '{"planId":"PLAN_ID","customerEmail":"user@example.com","customerPhone":"01XXXXXXXXX"}'</pre></div>
+</section>
+<div class="card"><h2>Changelog</h2><p><b>Kryo Pay v2</b> — APK download now uses a versioned filename (kryopay-app-v3.1.apk) so repeat downloads keep the .apk extension, with install rename help.</p><p><b>Kryo Pay v1</b> — SMS matching status lifecycle (waiting / matched / not-matched with reason), single-candidate auto-match, app auto-sync polling, paused-forwarding warnings, version label.</p></div></body></html>

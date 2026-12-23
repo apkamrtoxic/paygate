@@ -23,7 +23,7 @@ function ctxOf(c) {
   return { t, esc, fmt, ic, c, when, time, timeC, meth, masked, rows, rowsA, amt: '৳ ' + fmt(c.amount), amt0: '৳ ' + Math.round(c.amount),
     auto: c.via === 'auto' ? t('অটো মিলেছে', 'Matched automatically') : t('যাচাই করা হয়েছে', 'Verified'), mname,
     title: t('পেমেন্ট সফল হয়েছে', 'Payment successful'), sub: t('আপনার টাকা সফলভাবে পাওয়া গেছে', 'Your payment was received'),
-    brand: `<a class="brand" href="#/"><img class="logo-mark" src="assets/brand/logo-mark.svg" alt="" width="38" height="38">Kryo Pay</a>`, lang: H().langSwitch(),
+    brand: `<a class="brand" href="index.html"><img class="logo-mark" src="assets/brand/logo-mark.png" alt="" width="38" height="38">Kryo Pay</a>`, lang: H().langSwitch(),
     btnR: `<button type="button" class="btn b1" data-rcpt>${ic('download', 18)}${t('রসিদ', 'Receipt')}</button>`,
     btnD: c.__done !== false ? `<a class="btn b2" data-done href="${esc(c.returnUrl || '#/dashboard')}">${t('সম্পন্ন', 'Done')} ${ic('arrow', 18)}</a>` : '' };
 }

@@ -34,7 +34,7 @@ function feedback(btn) {
 function doCopy(v, btn) { if (!v) { toast(lang() === 'en' ? 'Nothing to copy yet' : 'কপি করার মতো কিছু নেই'); return; } writeClipboard(v).then(function () { feedback(btn); }).catch(function () { toast(lang() === 'en' ? 'Copy failed' : 'কপি হয়নি'); }); }
 function makeBtn(getValue) {
   var b = document.createElement('button');
-  b.type = 'button'; b.className = 'copybtn'; b.innerHTML = COPY_SVG;
+  b.type = 'button'; b.className = 'copybtn'; b.innerHTML = COPY_SVG + '<span>' + label() + '</span>';
   b.title = label(); b.setAttribute('aria-label', label());
   b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); doCopy(typeof getValue === 'function' ? getValue() : getValue, b); });
   return b;
@@ -57,7 +57,7 @@ var KEY_RE = /^(ak_|dk_|sk_|pk_|whsec_|xox|ghp_)[A-Za-z0-9_\-]{6,}$/;
 var REF_RE = /^(INV|P|REF|TXN|ORD)[A-Z0-9\-]{5,}$/i;
 var PHONE_RE = /^(\+?880|0)?1[3-9]\d{8}$/;
 var ADDR_RE = /^(0x[a-fA-F0-9]{20,}|T[A-Za-z0-9]{25,}|bc1[a-z0-9]{20,}|[13][a-km-zA-HJ-NP-Z1-9]{25,}|[A-Za-z0-9_\-]{24,})$/;
-var CODE_RE = /^[A-Z0-9][A-Z0-9\-_]{3,31}$/;
+var CODE_RE = /^(?=.*[A-Z])(?=.*[0-9])[A-Z0-9][A-Z0-9\-_]{3,31}$/; /* letter+digit codes only: no amounts/dates/status words */
 var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 function looksCopyable(text) {
   var s = String(text || '').trim();
@@ -105,21 +105,27 @@ function enhance(root) {
     if (inp.dataset.copyDone) return;
     var type = (inp.type || 'text').toLowerCase();
     if (['password', 'hidden', 'checkbox', 'radio', 'file', 'submit', 'button'].includes(type)) return;
-    var name = (inp.name || '') + ' ' + (inp.id || '') + ' ' + (inp.placeholder || '');
-    var hinted = /webhook|url|link|wallet|number|address|uid|key|code|ref|trx|account/i.test(name) || inp.readOnly;
-    if (!hinted) return;
+    if (!inp.readOnly || !inp.value || !inp.value.trim()) return; /* whitelist: readonly actual values only, never editable/placeholder fields */
+    var hint = ((inp.id || '') + ' ' + (inp.name || '') + ' ' + (inp.className || '')).toLowerCase();
+    if (!looksCopyable(inp.value.trim()) && !/(link|url|key|code|address|uid|ref|webhook|number|wallet|token|secret)/.test(hint)) return; /* no copy beside readonly name/amount/date */
     inp.dataset.copyDone = '1';
-    var wrap = inp.closest('.field') || inp.parentElement;
-    if (!wrap || wrap.querySelector('.copybtn')) return;
-    wrap.classList.add('has-copybtn');
+    if (inp.parentElement && inp.parentElement.querySelector(':scope > .copybtn')) return;
+    /* button sits immediately beside the value: wrap input+button in a
+       flex row, never append to a form/field container (orphan button). */
+    var wrap = document.createElement('span');
+    wrap.className = 'copywrap';
+    inp.parentNode.insertBefore(wrap, inp);
+    wrap.appendChild(inp);
     wrap.appendChild(makeBtn(function () { return inp.value.trim(); }));
   });
   /* standalone links whose text/href is a shareable link (payment/invoice/referral/download) */
   root.querySelectorAll('a[href]').forEach(function (a) {
     if (a.dataset.copyDone) return;
     var href = a.getAttribute('href') || '';
-    if (!/#\/(c|invoice|pay|shop|store|recurring|catalog|promo|download|digital)\//.test(href) && !/ref=|referral/i.test(href)) return;
-    if (a.closest('.menu,.nav,nav,.side,.topbar,header,footer')) return;
+    var txt = (a.textContent || '').trim();
+    if (!/^https?:\/\//i.test(txt)) return; /* whitelist: link text itself is the copyable URL; never back/nav/button links */
+    if (a.closest('.menu,.nav,nav,.side,.topbar,header,footer,.mhead')) return;
+    if (a.classList.contains('chg') || a.classList.contains('back')) return;
     a.dataset.copyDone = '1';
     if (hasCopyNear(a)) return;
     a.insertAdjacentElement('afterend', makeBtn(function () { return new URL(a.getAttribute('href'), location.href).href; }));

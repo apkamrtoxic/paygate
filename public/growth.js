@@ -99,8 +99,10 @@
 
   /* ---------- menu injection ---------- */
   function injectMenu() {
-    var bar = document.querySelector('.menu-items'); if (!bar || bar.querySelector('.gx-menu')) return;
+    if (!/^#\/(dashboard|admin)/.test(location.hash)) return; var bar = document.querySelector('.menu-items'); if (!bar) return;
     var admin = (location.hash || '').indexOf('#/admin') === 0;
+    var ex = bar.querySelector('.gx-menu'); if (ex) { ex.href = admin ? '#/admin-growth' : '#/growth'; ex.innerHTML = '<span>' + (admin ? T('গ্রোথ অ্যাডমিন', 'Growth admin') : T('গ্রোথ ফিচার', 'Growth features')) + '</span>'; return; }
+    if (admin ? !localStorage.getItem('atok') : !localStorage.getItem('tok')) return;
     var a = document.createElement('a');
     a.className = 'menu-item gx-menu';
     a.href = admin ? '#/admin-growth' : '#/growth';
@@ -279,6 +281,7 @@
 
   /* ---------- admin panel ---------- */
   function adminPanel() {
+    if (!localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
     root('<p class="muted center">' + T('লোড হচ্ছে…', 'Loading…') + '</p>');
     api('/api/gx-admin/overview', {}, true).then(function (d) {
       var p = d.profit || {}, la = d.landingAb || {}, ls = d.landingStats || {};
@@ -421,7 +424,7 @@
           .then(function () { toast(T('সেভ হয়েছে', 'Saved')); })
           .catch(function (e) { toast(e.message, 1); });
       };
-    }).catch(function (e) { root('<div class="card"><p>' + esc(e.message) + '</p></div>'); });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } root('<div class="card"><p>' + esc(e.message) + '</p><p><a href="#/admin">Admin login</a></p></div>'); });
   }
 
   /* ---------- public promo / catalog pages ---------- */

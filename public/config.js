@@ -4,5 +4,5 @@
 //   window.PG_API = 'https://your-project.vercel.app';
 window.PG_API = '';
 // ঐচ্ছিক: APK ফাইল অন্য জায়গা থেকে নামাতে চাইলে তার পুরো লিংক দিন (ফাঁকা থাকলে এই হোস্ট থেকেই নামবে):
-//   window.PG_APK = 'https://your-project.vercel.app/assets/app/pay-sms.apk';
+//   window.PG_APK = 'https://your-project.vercel.app/assets/app/kryopay-app-v3.1.apk';
 window.PG_APK = '';

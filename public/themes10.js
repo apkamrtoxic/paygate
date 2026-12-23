@@ -33,7 +33,7 @@ async function syncCheckout() {
 window.addEventListener('hashchange', () => setTimeout(syncCheckout, 30));
 /* ---------- mocks ---------- */
 const ckMock = id => `<div class="ckmock ${id}"><div class="mh"><small>KRYO PAY · ${t('নিরাপদ চেকআউট','SECURE CHECKOUT')}</small><b>৳ 500.00</b><small>Ref P7B20C9E5</small></div><div class="mb"><div class="mstep"><i class="on"></i><i></i><i></i><i></i></div><b>${t('পেমেন্ট মাধ্যম বাছাই করুন','Choose a payment method')}</b><div class="mm"><span class="on">bKash</span><span>Nagad</span><span>Rocket</span></div><div class="mbtn">${t('পরবর্তী ধাপ','Next step')} →</div></div></div>`;
-const dMock = id => `<div class="dmock ${id}"><div class="dh"><i></i><b>Kryo Pay</b><span style="margin-left:auto;opacity:.7">●●●</span></div><div class="db"><div class="dstats"><span><b>৳25k</b>${t('সফল','Paid')}</span><span><b>3</b>${t('অপেক্ষায়','Pending')}</span><span><b>42</b>${t('মোট','Total')}</span></div><div class="dbar"></div><div class="drow"></div><div class="drow"></div></div></div>`;
+const dMock = id => `<div class="dmock ${id}"><div class="dh"><i></i><b>Kryo Pay</b><span aria-hidden="true" style="margin-left:auto;display:inline-flex;gap:4px"><i style="width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55"></i><i style="width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55"></i><i style="width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.55"></i></span></div><div class="db"><div class="dstats"><span><b>৳25k</b>${t('সফল','Paid')}</span><span><b>3</b>${t('অপেক্ষায়','Pending')}</span><span><b>42</b>${t('মোট','Total')}</span></div><div class="dbar"></div><div class="drow"></div><div class="drow"></div></div></div>`;
 function preview(html, title) {
   const m = document.createElement('div'); m.className = 't10modal';
   m.innerHTML = `<div class="box"><h2 style="margin:0 0 12px">${title}</h2>${html}<button type="button" class="ghost" style="width:100%;margin-top:14px">${t('বন্ধ করুন','Close')}</button></div>`;
@@ -68,7 +68,7 @@ async function inject() {
 function paintCk() {
   const g = document.getElementById('t10-ckgal'); if (!g) return; const names = CK_NAMES(); const multi = state.ck.length > 1;
   g.innerHTML = CK.map((id, i) => { const on = state.ck.includes(id);
-    return `<div class="t10card${on ? ' sel' : ''}" data-ck="${id}"><span class="tickb">${on && multi ? bn(state.ck.indexOf(id) + 1) : '✓'}</span>${multi && on && id === state.next ? `<span class="nxt">${t('পরেরটি','Next')}</span>` : ''}${ckMock(id)}<div class="t10name">${bn(i + 1)}. ${names[id]}</div><button type="button" class="small ghost t10pv" data-ckpv="${id}">${t('দেখুন','Preview')}</button></div>`; }).join('');
+    return `<div class="t10card${on ? ' sel' : ''}" data-ck="${id}"><span class="tickb">${on && multi ? bn(state.ck.indexOf(id) + 1) : svgIcon('check',18)}</span>${multi && on && id === state.next ? `<span class="nxt">${t('পরেরটি','Next')}</span>` : ''}${ckMock(id)}<div class="t10name">${bn(i + 1)}. ${names[id]}</div><button type="button" class="small ghost t10pv" data-ckpv="${id}">${t('দেখুন','Preview')}</button></div>`; }).join('');
   document.getElementById('t10-ckcount').textContent = t('বাছা হয়েছে: ','Selected: ') + bn(state.ck.length) + ' / ' + bn(10);
   document.getElementById('t10-ckmode').textContent = multi ? t('ঘুরে ঘুরে আসবে: প্রতিটি নতুন পেমেন্টে ক্রমানুসারে পরের চেকআউট ডিজাইন।','Rotating: each new payment gets the next checkout design in order.') : t('সব পেমেন্টে এই একটি চেকআউট ডিজাইনই আসবে।','Every payment will use this one checkout design.');
   g.querySelectorAll('[data-ck]').forEach(el => el.onclick = ev => { if (ev.target.closest('[data-ckpv]')) return; const id = el.dataset.ck; const on = state.ck.includes(id);
@@ -84,7 +84,7 @@ async function saveCk(list) {
 }
 function paintDash() {
   const g = document.getElementById('t10-dgal'); if (!g) return; const names = DT_NAMES();
-  g.innerHTML = DT.map((id, i) => `<div class="t10card${state.dash === id ? ' sel' : ''}" data-dt="${id}"><span class="tickb">✓</span>${dMock(id)}<div class="t10name">${bn(i + 1)}. ${names[id]}</div><button type="button" class="small ghost t10pv" data-dtpv="${id}">${t('দেখুন','Preview')}</button></div>`).join('');
+  g.innerHTML = DT.map((id, i) => `<div class="t10card${state.dash === id ? ' sel' : ''}" data-dt="${id}"><span class="tickb">${svgIcon('check',18)}</span>${dMock(id)}<div class="t10name">${bn(i + 1)}. ${names[id]}</div><button type="button" class="small ghost t10pv" data-dtpv="${id}">${t('দেখুন','Preview')}</button></div>`).join('');
   g.querySelectorAll('[data-dt]').forEach(el => el.onclick = async ev => { if (ev.target.closest('[data-dtpv]')) return; const id = el.dataset.dt;
     state.dash = id; applyDash(id); paintDash();
     try { await api('/api/design', { dashTheme: id }); toast(t('ড্যাশবোর্ড থিম সেভ হয়েছে','Dashboard theme saved')); } catch (e) { toast(e.message); } });

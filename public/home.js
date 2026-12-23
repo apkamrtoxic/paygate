@@ -72,7 +72,7 @@
         if (!list.length) return;
         tgrid.innerHTML = list.map(function (x) {
           var stars = Math.max(1, Math.min(5, Number(x.stars) || 5));
-          return '<div class="tcard"><div class="stars">' + '★'.repeat(stars) + '</div><p>“' +
+          return '<div class="tcard"><div class="stars">' + svgIcon('star',15).repeat(stars) + '</div><p>“' +
             esc(x.text) + '”</p><b>' + esc(x.name) + '</b>' +
             (x.shop ? '<small>' + esc(x.shop) + '</small>' : '') + '</div>';
         }).join('');

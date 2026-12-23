@@ -71,3 +71,13 @@
 .hero-brand b,.hero-brand small{white-space:nowrap}
 .hero-brand img{flex:none}
 @media(max-width:480px){.hero-brand{gap:9px;padding:7px 13px 7px 7px}.hero-brand img{width:34px;height:34px}.hero-brand b{font-size:15px}.hero-brand small{font-size:10px;letter-spacing:.1em}}
+/* logo wall + disclaimer + selector icon fixes */
+.methods .lg2 span{min-width:118px;height:64px;padding:8px 12px}
+.methods .lg2 img{max-height:48px;max-width:104px;width:auto;height:auto;object-fit:contain}
+@media(max-width:640px){.methods .lg2 span{min-width:96px;height:56px;padding:6px 9px}.methods .lg2 img{max-height:42px;max-width:84px}}
+footer{padding-bottom:124px}
+footer .copy{max-width:920px;line-height:1.7;overflow-wrap:anywhere}
+@media(max-width:640px){footer{padding-bottom:168px}.wa-float{right:12px;bottom:12px;padding:11px 14px 11px 12px;font-size:13.5px}}
+
+@media(max-width:1180px){.chip.c3,.chip.c4{display:none}}
+.hero .wrapx{z-index:1}.mockwrap{position:relative;z-index:1}

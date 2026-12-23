@@ -64,7 +64,7 @@ function paint() {
   document.getElementById('inv-plan-note').innerHTML = t('আপনার প্ল্যানে প্রথম ','Your plan unlocks the first ') + '<b>' + bn(state.allow) + '</b>' + t('টি টেমপ্লেট খোলা', ' templates') +
     (state.planLabel ? ' (' + esc(state.planLabel) + ')' : '') + t(' — Trial ২টি, Starter ৫টি, Pro/Business ১০টি। লক করা টেমপ্লেটের প্রিভিউ দেখা যাবে।', ' — Trial 2, Starter 5, Pro/Business 10. Locked templates can still be previewed.');
   g.innerHTML = INV.map((id, i) => { const on = state.sel.includes(id); const locked = i >= state.allow;
-    return `<div class="t10card invcard${on ? ' sel' : ''}${locked ? ' locked' : ''}" data-inv="${id}"><span class="tickb">${on && multi ? bn(state.sel.indexOf(id) + 1) : '✓'}</span>
+    return `<div class="t10card invcard${on ? ' sel' : ''}${locked ? ' locked' : ''}" data-inv="${id}"><span class="tickb">${on && multi ? bn(state.sel.indexOf(id) + 1) : svgIcon('check',18)}</span>
     ${multi && on && id === state.next ? `<span class="nxt">${t('পরেরটি','Next')}</span>` : ''}
     ${locked ? `<span class="invlock"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="vertical-align:-1px"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> ${planFor(i)}+</span>` : ''}${mock(id)}
     <div class="t10name">${bn(i + 1)}. ${names[id]}</div>

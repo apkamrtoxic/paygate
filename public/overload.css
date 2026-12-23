@@ -1,0 +1,111 @@
+/* Overload audit fixes 2026-12-23: menu density/grouping, toggle label
+   clipping, card/button density. Loaded last. */
+/* --- toggle switches: label must never clip under the knob --- */
+.b7-switch,.pm-switch{position:relative;display:flex;align-items:center;gap:12px;
+  margin:16px 0;padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.35);
+  font-weight:600;font-size:14px;line-height:1.5;cursor:pointer;min-height:48px;box-sizing:border-box}
+.b7-switch input,.pm-switch input{position:absolute;left:12px;top:50%;width:1px;height:1px;
+  opacity:0;margin:0;padding:0;border:0;background:none!important;box-shadow:none!important}
+.b7-switch s,.pm-switch s{flex:0 0 auto}
+.b7-switch>span,.pm-switch>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+/* --- desktop sidebar: calmer density --- */
+@media(min-width:821px){
+  .menubar .menu-items{gap:2px;padding:14px 10px}
+  .menubar .menu-items>a{padding:8px 11px!important;font-size:13.5px!important;border-radius:11px;line-height:1.35}
+  .menubar .menu-items>a span{min-width:0;overflow-wrap:anywhere}
+  .menu-group-label{padding:14px 11px 5px;font-size:10.5px;font-weight:800;letter-spacing:.12em;
+    text-transform:uppercase;color:#8a92ad}
+  .menu-more-btn{width:100%;margin-top:6px;padding:9px 11px;border-radius:11px;border:1px dashed rgba(100,116,139,.45);
+    background:rgba(255,255,255,.35)!important;background-image:none!important;color:inherit!important;
+    font:inherit;font-size:13px;font-weight:700;cursor:pointer;box-shadow:none!important;text-align:left}
+  .menu-secondary-hidden{display:none!important}
+}
+/* --- card / button density --- */
+.b7-card,.pm-card{line-height:1.55}
+.b7-card h2,.pm-card h2{line-height:1.35;overflow-wrap:anywhere}
+.pm-actions,.b7-actions{display:flex;flex-wrap:wrap;gap:9px}
+.pm-actions>*{flex:1 1 150px}
+@media(max-width:640px){
+  .b7-card,.pm-card{padding:16px!important}
+  .pm-actions>*{flex:1 1 100%}
+  h1,h2{overflow-wrap:anywhere}
+}
+/* copy buttons: beside value, labelled, never orphan purple circle */
+.copywrap{display:flex;align-items:center;gap:8px;width:100%}
+.copywrap>input{flex:1 1 auto;min-width:0}
+button.copybtn{width:auto!important;min-width:34px;height:34px;margin:0;padding:0 10px!important;
+  display:inline-flex;align-items:center;gap:6px;border-radius:10px;
+  background:rgba(255,255,255,.72)!important;background-image:none!important;color:#4f46e5!important;
+  box-shadow:0 2px 8px rgba(15,23,42,.08)!important;font-size:12.5px;font-weight:700;flex:none}
+button.copybtn:hover{background:#4f46e5!important;color:#fff!important}
+button.copybtn.copied{background:#16a34a!important;color:#fff!important}
+button.menu-more-btn{background-color:rgba(255,255,255,.45)!important;background-image:none!important;color:inherit!important}
+.auto-label{display:block;margin:12px 0 5px;font-size:13px;font-weight:650;line-height:1.45}
+.d5-form label{display:block;margin:10px 0 4px;font-size:13.5px;font-weight:650;line-height:1.5}
+.d5-form label input{margin-top:5px}
+/* floating support: professional pill, no emoji look, no save-bar overlap */
+#s6-chat-btn{width:auto!important;height:46px!important;border-radius:99px!important;padding:0 16px!important;
+  display:inline-flex!important;align-items:center;gap:8px;font:inherit;font-size:13.5px;font-weight:700;
+  background:rgba(255,255,255,.78)!important;background-image:none!important;color:#0f766e!important;
+  border:1px solid rgba(15,118,110,.35)!important;box-shadow:0 12px 30px -12px rgba(15,23,42,.35)!important}
+#f3-menu-links{display:none!important}
+@media(max-width:820px){#s6-chat-btn{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}}
+/* --- toggle rows sitewide: label left, switch right, never clipped ---
+   Root cause: glass.css .sw{width:52px;height:32px} (icon-only switch)
+   also hit text toggles <label class=sw><input><s></s>label</label>,
+   clipping long Bangla labels at card edge. */
+label.sw:has(>s){display:flex!important;align-items:center;gap:12px;width:auto!important;
+  height:auto!important;min-height:44px;margin:8px 0;padding:8px 12px;border-radius:14px;
+  background:rgba(255,255,255,.35);font-size:14px;font-weight:600;line-height:1.5;
+  cursor:pointer;box-sizing:border-box;max-width:100%}
+label.sw:has(>s)>s{flex:0 0 auto;order:2;margin-left:auto}
+label.sw:has(>s) input{position:absolute;opacity:0;width:1px;height:1px}
+label.sw:has(>i){flex:none}
+.sb-switch{position:relative;display:flex;align-items:center;gap:12px;margin:16px 0;
+  padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.35);font-weight:600;
+  font-size:14px;line-height:1.5;cursor:pointer;min-height:48px;box-sizing:border-box;max-width:100%}
+.sb-switch input{position:absolute;left:12px;top:50%;width:1px;height:1px;opacity:0;margin:0}
+.sb-switch s{flex:0 0 auto}
+.sb-switch>span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere;white-space:normal}
+
+/* audit-fix-2026-12-23b: remaining toggles, floating overlap, labels */
+/* b7/pm/sb switches: label left, switch right (parent fixed label.sw) */
+.b7-switch,.pm-switch,.sb-switch{max-width:100%;overflow-wrap:anywhere;white-space:normal}
+.b7-switch s,.pm-switch s,.sb-switch s{order:2;margin-left:auto;flex:0 0 auto}
+.b7-switch>span,.pm-switch>span,.sb-switch>span{order:1}
+/* plain checkbox rows (d5/f4/gx/s6/fx): never clip, wrap safely */
+label.d5-row,label.f4-row,.gx-check,.s6-check,.fx-form label,.fx-row label{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;max-width:100%;
+  line-height:1.5;overflow-wrap:anywhere;white-space:normal;cursor:pointer}
+label.d5-row input[type=checkbox],label.f4-row input[type=checkbox],
+.gx-check input[type=checkbox],.s6-check input[type=checkbox],
+.fx-form label input[type=checkbox],.fx-row label input[type=checkbox]{flex:0 0 auto}
+.fx-row .fx-grow{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+/* auto-label inside flex/grid rows: wrapper keeps label above the field */
+.auto-field{display:flex;flex-direction:column;flex:1 1 160px;min-width:0}
+.auto-field>.auto-label{margin-top:0}
+.auto-field>input,.auto-field>select,.auto-field>textarea{width:100%;box-sizing:border-box}
+.filters .auto-field{flex:1 1 170px}
+.filters .auto-field .field{margin:0}
+td .auto-label,th .auto-label{display:none} /* column header is the visible label */
+/* floating elements vs save bars / bottom nav */
+@media(max-width:820px){
+  .save-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:40}
+  .toast,.f3-toast,.fx-toast,.gx-toast,.pm-toast,.df-toast,.b7-toast,.sb-toast,.f4-toast{
+    bottom:calc(150px + env(safe-area-inset-bottom,0px))!important;max-width:92vw;text-align:center}
+  #f3-extra-fab{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;left:12px!important}
+  #f4-proof{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important;left:12px!important}
+}
+#f3-extra-fab{max-width:calc(100vw - 150px)}
+body:has(.save-bar) #s6-chat-btn,body:has(.save-bar) #f3-extra-fab{display:none!important}
+@media print{#s6-chat-btn,#f3-extra-fab,#f4-proof,.wa-float{display:none!important}}
+
+/* --- dedicated Payment Method page --- */
+main[data-sec="paymethods"] .sec-paymethods{display:block}
+main[data-sec="paymethods"] #settings .set-sec:not(#set-wallets):not(#set-bank):not(#set-qr){display:none}
+main[data-sec="paymethods"] #settings .set-head{display:none}
+.wallet-row .sw{flex:none}
+.wallet-row{display:flex!important;flex-wrap:wrap;align-items:center;gap:10px;max-width:100%;box-sizing:border-box}
+.wallet-row>*{min-width:0}
+.wallet-row .field,.wallet-row .auto-field{flex:1 1 220px}
+.wallet-row input,.wallet-row select{max-width:100%;box-sizing:border-box}

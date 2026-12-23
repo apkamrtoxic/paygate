@@ -26,6 +26,23 @@
     setTimeout(function () { d.remove(); }, 3600);
   }
   var $ = function (s, r) { return (r || document).querySelector(s); };
+  var pubLink = function (u) { var s = String(u || ''), i = s.indexOf('#/');
+    return i > -1 ? ((/\.vercel\.app$/i.test(location.hostname) ? 'https://kryopay.kesug.com/app.html' : location.origin + location.pathname) + s.slice(i)) : s; };
+  var sharePanel = function (url) { url = pubLink(url); if (!url) return '';
+    return '<div style="margin-top:10px"><p style="overflow-wrap:anywhere"><code>' + esc(url) + '</code></p>' +
+    '<p style="display:flex;gap:8px;flex-wrap:wrap">' +
+    '<button type="button" class="f3-btn" data-f3-copy="' + esc(url) + '">' + esc(T('লিংক কপি করুন', 'Copy link')) + '</button>' +
+    '<a class="f3-btn" style="text-decoration:none;background:#22c55e;color:#fff" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(url) + '">WhatsApp</a>' +
+    '<a class="f3-btn" style="text-decoration:none;background:#229ed9;color:#fff" target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(url) + '">Telegram</a>' +
+    '<button type="button" class="f3-btn" data-f3-share="' + esc(url) + '">' + esc(T('শেয়ার করুন', 'Share')) + '</button></p>' +
+    '<p class="f3-muted">' + esc(T('এই লিংকটি গ্রাহককে পাঠান — গ্রাহক পেমেন্ট করবে।', 'Send this link to your customer — the customer pays.')) + '</p></div>'; };
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest && e.target.closest('[data-f3-copy]');
+    if (c) { if (window.KryoCopy) KryoCopy.copy(c.dataset.f3Copy, c); else if (navigator.clipboard) navigator.clipboard.writeText(c.dataset.f3Copy); return; }
+    var sh = e.target.closest && e.target.closest('[data-f3-share]');
+    if (sh) { if (navigator.share) navigator.share({ url: sh.dataset.f3Share }).catch(function () {});
+      else if (window.KryoCopy) KryoCopy.copy(sh.dataset.f3Share, sh); }
+  });
 
   /* ---------- PWA ---------- */
   var installPrompt = null;
@@ -55,6 +72,7 @@
 
   /* ---------- changelog popup (once per version) ---------- */
   function changelogPopup() {
+    if (/^#\/c\//.test(location.hash)) return; /* never over a customer checkout */
     api('/api/f3-public/changelog').then(function (j) {
       var latest = j.latest; if (!latest) return;
       if (localStorage.getItem('f3-changelog-seen') === latest.version) return;
@@ -82,7 +100,8 @@
         var wrap = document.createElement('div'); wrap.className = 'f3-modal';
         wrap.innerHTML = '<div class="f3-modal-box"><h3 style="margin:0 0 10px">' +
           esc(T('লিংকের পাসওয়ার্ড দিন', 'Enter link password')) + '</h3>' +
-          '<input class="f3-in" type="password" id="f3-link-pass" style="width:100%;box-sizing:border-box">' +
+          '<label style="display:block;margin:0 0 6px;font-weight:650">' + esc(T('পাসওয়ার্ড', 'Password')) + '</label>' +
+          '<input class="f3-in" type="password" id="f3-link-pass" autocomplete="current-password" style="width:100%;box-sizing:border-box">' +
           '<p><button class="f3-btn" id="f3-link-open">' + esc(T('খুলুন', 'Open')) + '</button></p></div>';
         document.body.appendChild(wrap);
         $('#f3-link-open', wrap).onclick = function () {
@@ -96,13 +115,23 @@
     Promise.all([api('/api/f3-public/tip-info?ref=' + ref), api('/api/f3-public/currencies')])
       .then(function (res) {
         var tip = res[0], cur = res[1];
-        var root = $('#root'); if (!root || $('#f3-checkout-extra')) return;
-        var box = document.createElement('div'); box.id = 'f3-checkout-extra'; box.className = 'f3-card';
-        box.style.maxWidth = '560px'; box.style.margin = '14px auto';
+        var root = $('#root'); if (!root) return; var oldBox = $('#f3-checkout-extra'); if (oldBox && oldBox.dataset.ref === ref) return; if (oldBox) oldBox.remove(); var oldFab = $('#f3-extra-fab'); if (oldFab) oldFab.remove(); if (!/#\/c\//.test(location.hash)) return;
+        var box = document.createElement('div'); box.id = 'f3-checkout-extra'; box.dataset.ref = ref; box.className = 'f3-modal'; box.style.display = 'none';
+        var fab = document.createElement('button'); fab.type = 'button'; fab.id = 'f3-extra-fab'; fab.className = 'f3-btn';
+        fab.style.cssText = 'position:fixed;left:16px;bottom:96px;z-index:9990;border-radius:99px;box-shadow:0 14px 34px -10px rgba(15,23,42,.5)';
+        fab.textContent = T('মূল্য ও টিপ', 'Price & tip');
+        fab.onclick = function () { box.style.display = 'flex'; };
+        document.body.appendChild(fab);
+        var inner = document.createElement('div'); inner.className = 'f3-modal-box'; inner.style.maxWidth = '440px'; inner.style.width = '100%';
+        box.appendChild(inner);
+        box.onclick = function (e) { if (e.target === box) box.style.display = 'none'; };
         var approx = ['USD', 'EUR', 'INR'].map(function (c) {
           return c + ' ' + (tip.amount / cur.rates[c]).toFixed(2);
         }).join(' · ');
-        box.innerHTML = '<div class="f3-muted">≈ ' + esc(approx) + '</div>' +
+        inner.innerHTML = '<div style="display:flex;align-items:center;gap:10px"><h3 style="margin:0;flex:1">' + esc(T('মূল্যের তথ্য', 'Price info')) + '</h3>' +
+          '<button type="button" class="f3-btn" id="f3-tip-close" aria-label="' + esc(T('বন্ধ করুন', 'Close')) + '">' + esc(T('বন্ধ করুন', 'Close')) + '</button></div>' +
+          '<p style="font-size:22px;font-weight:800;margin:10px 0 2px">' + tk(tip.amount) + '</p>' +
+          '<p class="f3-muted" style="margin:0 0 8px">≈ ' + esc(approx) + '</p>' +
           (tip.tipEnabled ? '<h3 style="margin-top:10px">' + esc(tip.tipLabel || T('টিপ / ডোনেশন যোগ করুন', 'Add a tip / donation')) + '</h3>' +
             '<div class="f3-tipbar">' + (tip.tipPercents || [5, 10, 15]).map(function (p) {
               return '<button data-tip="' + p + '">' + p + '%</button>';
@@ -110,7 +139,9 @@
             '<div class="f3-row"><label>' + esc(T('নিজের পরিমাণ (৳)', 'Custom amount (৳)')) +
             '<input class="f3-in" id="f3-tip-custom" type="number" min="0"></label>' +
             '<button class="f3-btn" id="f3-tip-apply">' + esc(T('যোগ করুন', 'Apply')) + '</button></div>' : '');
-        root.prepend(box);
+        document.body.appendChild(box);
+        var closeBtn = $('#f3-tip-close', box);
+        if (closeBtn) closeBtn.onclick = function () { box.style.display = 'none'; };
         var applyTip = function (amount) {
           api('/api/f3-public/tip', { method: 'POST', body: { ref: ref, tipAmount: amount } })
             .then(function (j) { toast(T('মোট এখন ', 'Total now ') + tk(j.amount)); setTimeout(function () { location.reload(); }, 700); })
@@ -136,7 +167,7 @@
         var rating = 5;
         box.innerHTML = '<h3>' + esc(T('আপনার অভিজ্ঞতা কেমন ছিল?', 'How was your experience?')) + '</h3>' +
           '<div class="f3-stars">' + [1, 2, 3, 4, 5].map(function (n) {
-            return '<button data-star="' + n + '" class="on">★</button>'; }).join('') + '</div>' +
+            return '<button data-star="' + n + '" class="on">' + svgIcon('star',18) + '</button>'; }).join('') + '</div>' +
           '<div class="f3-row"><label>' + esc(T('নাম', 'Name')) + '<input class="f3-in" id="f3-rev-name"></label>' +
           '<label>' + esc(T('মন্তব্য', 'Comment')) + '<input class="f3-in" id="f3-rev-comment"></label>' +
           '<button class="f3-btn" id="f3-rev-send">' + esc(T('রিভিউ পাঠান', 'Send review')) + '</button></div>';
@@ -161,11 +192,13 @@
 
   /* ---------- user tools page ---------- */
   function userPage(root) {
+    var myHash = location.hash;
     root.innerHTML = '<div class="f3-wrap"><h2>' + esc(T('আরো টুলস', 'More tools')) + '</h2><div id="f3-body">' +
       esc(T('লোড হচ্ছে…', 'Loading…')) + '</div></div>';
     Promise.all([
       api('/api/f3/settings'), api('/api/f3/expenses'), api('/api/f3/reviews'), api('/api/f3/invoice-preview')
     ]).then(function (res) {
+      if (location.hash !== myHash || !$('#f3-body')) return; /* stale route */
       var s = res[0], ex = res[1], rev = res[2], inv = res[3];
       $('#f3-body').innerHTML =
         '<div class="f3-card"><h3>' + esc(T('অ্যাপ ইনস্টল (PWA)', 'Install app (PWA)')) + '</h3>' +
@@ -213,9 +246,9 @@
         '<label>' + esc(T('ডেলিভারি/অন্যান্য', 'Delivery/other')) + '<input class="f3-in" id="f3-pf-del" type="number" value="0"></label>' +
         '<button class="f3-btn" id="f3-pf-go">' + esc(T('হিসাব করুন', 'Calculate')) + '</button></div><div id="f3-pf-out"></div></div>' +
 
-        '<div class="f3-card"><h3>' + esc(T('কাস্টমার রিভিউ', 'Customer reviews')) + ' · ' + rev.average + '★ (' + rev.count + ')</h3>' +
+        '<div class="f3-card"><h3>' + esc(T('কাস্টমার রিভিউ', 'Customer reviews')) + ' · ' + rev.average + svgIcon('star',18) + ' (' + rev.count + ')</h3>' +
         (rev.reviews.length ? '<table class="f3-table">' + rev.reviews.slice(0, 20).map(function (r) {
-          return '<tr><td>' + r.rating + '★</td><td>' + esc(r.name) + '</td><td>' + esc(r.comment) + '</td><td>' + esc(r.ref) + '</td></tr>';
+          return '<tr><td>' + r.rating + svgIcon('star',18) + '</td><td>' + esc(r.name) + '</td><td>' + esc(r.comment) + '</td><td>' + esc(r.ref) + '</td></tr>';
         }).join('') + '</table>' : '<p class="f3-muted">' + esc(T('এখনো রিভিউ নেই', 'No reviews yet')) + '</p>') + '</div>' +
 
         '<div class="f3-card"><h3>' + esc(T('মাল্টি-কারেন্সি', 'Multi-currency')) + '</h3><div class="f3-row">' +
@@ -239,13 +272,13 @@
         }).filter(function (p) { return p.amount >= 1; });
         api('/api/f3/split', { method: 'POST', body: { parts: parts } }).then(function (j) {
           $('#f3-split-out').innerHTML = '<p>' + esc(T('মোট ', 'Total ')) + tk(j.total) + ' · ' + esc(j.group) + '</p>' +
-            j.parts.map(function (p) { return '<p>' + esc(p.method) + ' ' + tk(p.amount) + ' — <a href="' + esc(p.checkoutUrl) + '">' + esc(p.checkoutUrl) + '</a></p>'; }).join('');
+            j.parts.map(function (p) { return '<p><b>' + esc(p.method) + ' ' + tk(p.amount) + '</b></p>' + sharePanel(p.checkoutUrl); }).join('');
         }).catch(function (e) { toast(e.message, true); });
       };
       $('#f3-link-go').onclick = function () {
         api('/api/f3/link', { method: 'POST', body: { amount: Number($('#f3-link-amt').value),
           expiresHours: Number($('#f3-link-hours').value), password: $('#f3-link-pass').value } })
-          .then(function (j) { $('#f3-link-out').innerHTML = '<p><a href="' + esc(j.checkoutUrl) + '">' + esc(j.checkoutUrl) + '</a></p>'; })
+          .then(function (j) { $('#f3-link-out').innerHTML = sharePanel(j.checkoutUrl); })
           .catch(function (e) { toast(e.message, true); });
       };
       $('#f3-inv-save').onclick = function () {
@@ -285,6 +318,8 @@
 
   /* ---------- admin tools page ---------- */
   function adminPage(root) {
+    if (!token(true)) { location.hash = '#/admin'; return; }
+    var myHash = location.hash;
     root.innerHTML = '<div class="f3-wrap"><h2>' + esc(T('অ্যাডমিন টুলস ৩', 'Admin tools 3')) + '</h2><div id="f3-abody">' +
       esc(T('লোড হচ্ছে…', 'Loading…')) + '</div></div>';
     Promise.all([
@@ -294,6 +329,7 @@
       api('/api/f3-admin/faq', {}, true), api('/api/f3-admin/changelog', {}, true),
       api('/api/f3-admin/campaigns', {}, true)
     ]).then(function (res) {
+      if (location.hash !== myHash || !$('#f3-abody')) return; /* stale route */
       var lb = res[0], abuse = res[1], fraud = res[2], susp = res[3], store = res[4],
         rl = res[5], faq = res[6], cl = res[7], camp = res[8];
       var flagTable = function (flags) {
@@ -406,27 +442,33 @@
         api('/api/f3-admin/maintenance', { method: 'POST', body: { start: 0, end: 0, maintenance: false, message: '', messageBn: '' } }, true)
           .then(function () { toast(T('বন্ধ হয়েছে', 'Cleared')); }).catch(function (e) { toast(e.message, true); });
       };
-    }).catch(function (e) { $('#f3-abody').textContent = e.message; });
+    }).catch(function (e) { if (/অ্যাডমিন লগইন|Admin login/.test(e.message||'')) { localStorage.removeItem('atok'); location.hash = '#/admin'; return; } var b=$('#f3-abody'); if(b) b.innerHTML='<div class="f3-card"><p>'+esc(e.message)+'</p><p><a href="#/admin">Admin login</a></p></div>'; });
   }
 
   /* ---------- routing ---------- */
   function route() {
     var h = location.hash || '';
     var root = $('#root'); if (!root) return;
-    if (h.indexOf('#/tools3') === 0) { userPage(root); return; }
-    if (h.indexOf('#/admin-tools3') === 0) { adminPage(root); return; }
+    if (h.indexOf('#/tools3') === 0 || h === '#/tools') { userPage(root); return; }
+    if (h.indexOf('#/admin-tools3') === 0 || h === '#/admin-tools') { adminPage(root); return; }
     checkoutExtras();
   }
   function menuLinks() {
-    if (document.getElementById('f3-menu-links')) return;
+    var old = document.getElementById('f3-menu-links'); if (old) old.remove();
+    if (!/^#\/(dashboard|admin)/.test(location.hash)) return;
     if (!token() && !token(true)) return;
-    var nav = document.createElement('div'); nav.id = 'f3-menu-links';
-    nav.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:8000;display:flex;gap:8px';
-    nav.innerHTML = (token() ? '<a class="f3-btn" style="text-decoration:none" href="#/tools3">' + esc(T('আরো টুলস', 'More tools')) + '</a>' : '') +
-      (token(true) ? '<a class="f3-btn" style="text-decoration:none" href="#/admin-tools3">' + esc(T('অ্যাডমিন টুলস ৩', 'Admin tools 3')) + '</a>' : '');
-    document.body.appendChild(nav);
+    var nav = document.querySelector('.menu-items'); if (!nav) return;
+    var add = function (id, href, label) {
+      if (document.getElementById(id) || nav.querySelector('a[href="' + href + '"]')) return;
+      var a = document.createElement('a'); a.id = id; a.href = href; a.className = 'menu-item';
+      a.innerHTML = (window.svgIcon ? svgIcon('tools', 17) : '') + ' ' + esc(label); nav.appendChild(a);
+    };
+    var isAdmin = /^#\/admin/.test(location.hash);
+    if (!isAdmin) { var stale = document.getElementById('f3-admin-nav'); if (stale) stale.remove(); }
+    if (!isAdmin && token()) add('f3-nav', '#/tools3', T('আরো টুলস', 'More tools'));
+    if (isAdmin && token(true)) add('f3-admin-nav', '#/admin-tools3', T('অ্যাডমিন টুলস ৩', 'Admin tools 3'));
   }
-  window.addEventListener('hashchange', function () { setTimeout(route, 60); setTimeout(menuLinks, 300); });
+  window.addEventListener('hashchange', function () { if (!/#\/c\//.test(location.hash)) { ['f3-extra-fab','f3-checkout-extra'].forEach(function (id) { var e = document.getElementById(id); if (e) e.remove(); }); } setTimeout(route, 60); setTimeout(menuLinks, 300); });
   setInterval(menuLinks, 3000);
   document.addEventListener('DOMContentLoaded', function () {
     maintenanceBanner(); changelogPopup(); setTimeout(route, 120);

@@ -47,3 +47,6 @@ body.dark #s6-chat-box{background:rgba(22,22,36,.85)}
 #s6-chat-f{display:flex;gap:8px;padding:10px}
 #s6-chat-f input{flex:1;padding:10px 12px;border-radius:99px;border:1px solid rgba(120,120,160,.35);font:inherit}
 #s6-chat-f .s6-btn{margin-top:0}
+#s6-chat-btn{bottom:84px;right:18px;display:grid;place-items:center;color:#fff}
+#s6-chat-box{bottom:148px}
+@media(max-width:640px){#s6-chat-btn{bottom:76px;right:12px;width:50px;height:50px}#s6-chat-box{bottom:136px;right:12px}}

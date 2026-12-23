@@ -35,3 +35,5 @@ body.dark .badge.blue{background:rgba(45,212,191,.16);color:#5eead4}
 /* beat dashboard-theme gradient on active sidebar item: neutral black */
 body[data-dash] .menubar .menu-item.on{background:#111827!important;color:#fff!important}
 body.dark[data-dash] .menubar .menu-item.on{background:#f3f4f6!important;color:#111827!important}
+
+@media(min-width:821px){.menubar .menu-items>a{display:flex;width:100%;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;font-size:14px;font-weight:600;white-space:normal;overflow-wrap:anywhere;text-decoration:none}.menubar .menu-items>a svg{flex:none}}

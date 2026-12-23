@@ -4,9 +4,9 @@
 (function () {
   'use strict';
   var GROUPS = [
-    ['main', 'প্রধান', 'Main', ['overview', 'stats', 'new', 'p', 'links', 'payments', 'invoices', 'shop', 'digital']],
+    ['main', 'প্রধান', 'Main', ['overview', 'paymethods', 'stats', 'new', 'p', 'links', 'payments', 'invoices', 'shop', 'digital', 'page-builder', 'premium', 'commerce-os']],
     ['money', 'টাকা ও দোকান', 'Money & store', ['wallet', 'coupons', 'refunds', 'arefunds', 'acoupons', 'atopups', 'awithdrawals', 'stores', 'customers', 'billing', 'referrals']],
-    ['tools', 'টুলস', 'Tools', ['design', 'themes', 'device', 'smsdata', 'api', 'playground', 'exports', 'reports', 'activity', 'reminders', 'auto', 'methods']],
+    ['tools', 'টুলস', 'Tools', ['design', 'themes', 'device', 'smsdata', 'api', 'playground', 'exports', 'reports', 'activity', 'reminders', 'auto', 'methods', 'queues', 'premium2', 'diff', 'pos', 'sandbox', 'risk', 'inventory', 'growth', 'import']],
     ['support', 'সাপোর্ট ও সেটিংস', 'Support & settings', ['tickets', 'atickets', 'messages', 'tutorials', 'docs', 'notifications', 'settings', 'account', 'team', 'users', 'gsettings', 'admins', 'content', 'suspicious', 'expiring', 'alive', 'acontrol', 'ahealth', 'backup', 'audit']]
   ];
   var GROUP_META = {
@@ -39,11 +39,21 @@
   }
   function pick(list, ids) { for (var i = 0; i < ids.length; i++) { var f = list.filter(function (x) { return x.id === ids[i]; })[0]; if (f) return f; } return null; }
 
+  function hashActiveId() {
+    var h = (location.hash || '').replace(/^#\//, '').split(/[/?#]/);
+    if (h[0] === 'admin') return h[1] || 'p';
+    if (h[0] === 'dashboard') return h[1] || 'overview';
+    return h[0] || '';
+  }
   function build() {
     var list = items();
+    /* Active state comes from the URL, never from a stale menubar left by a
+       previous route (that highlighted Checks on unrelated admin pages). */
+    var activeId = hashActiveId();
+    list.forEach(function (x) { x.on = x.id === activeId; });
     var bar = document.querySelector('.menubar');
     if (!bar || !list.length) { teardown(); return; }
-    var sig = list.map(function (x) { return x.href + (x.on ? '*' : ''); }).join('|') + lang();
+    var sig = list.map(function (x) { return x.href + (x.on ? '*' : ''); }).join('|') + lang() + '|' + location.hash;
     if (sig === lastSig && bottomEl && document.querySelector('.mm-burger')) return;
     lastSig = sig; builtFor = bar;
     var isAdmin = !!pick(list, ['stats', 'gsettings', 'ahealth']) && !pick(list, ['overview']);
