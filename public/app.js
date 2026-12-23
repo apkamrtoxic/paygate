@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 const API = (window.PG_API || '').replace(/\/$/, '');
-const VERSION = 'v2'; // Kryo Pay build version — প্রতি change-এ bump
+const VERSION = 'v7'; // Kryo Pay build version — প্রতি change-এ bump
 let LANG = localStorage.getItem('lang') || 'bn';
 const t = (b, e) => LANG === 'en' ? e : b;
 const bn = n => LANG === 'en' ? String(n) : String(n).replace(/\d/g, d => '০১২৩৪৫৬৭৮৯'[d]);
@@ -283,8 +283,8 @@ ${(() => { const pl = d.plan || {}; const days = Math.max(0, Math.ceil(((pl.expi
 <div class="dgal" id="gal">${gallery(d.user.designs, d.user.nextDesign)}</div></div>
 <div class="card sec sec-device" id="dev"><h2>${ic('phone', 18)}${t('SMS ডিভাইস (অটো ম্যাচ)', 'SMS device (auto match)')}</h2>
 <p class="muted">${t('যে ফোনে টাকার SMS আসে সেটি এখানে যোগ করুন। ডিভাইসের নাম দিয়ে "যোগ করুন" চাপলে একটি API key পাবেন। SMS অ্যাপে নিচের সাইট URL ও সেই key বসালে অ্যাপে "সংযুক্ত" দেখাবে। key ভুল হলে "সংযুক্ত নয়" দেখাবে।', 'Add the phone that receives your payment SMS. Enter a device name and press "Add device" to get an API key. Enter the site URL below and that key in the SMS app and it will show "Connected". If the key is wrong it will show "Not connected".')}</p>
-<div class="appbox"><div class="ai"><img src="assets/app/icon.png" alt="Pay SMS"></div><div class="at"><b>${t('Kryo Pay মোবাইল অ্যাপ', 'Kryo Pay mobile app')}</b><span>Android · v3.1</span></div><a class="btn" href="${esc(window.PG_APK || 'assets/app/kryopay-app-v3.1.apk')}" download="kryopay-app-v3.1.apk">${ic('download', 18)}${t('ডাউনলোড', 'Download')}</a></div>
-<ol class="howto small-how"><li style="--i:0"><span class="n">${bn(1)}</span><span class="t">${t('ডাউনলোড হলে ফাইলটি খুলুন (kryopay-app-v3.1.apk)। আগের ডাউনলোড থাকলে নামের শেষে (1) যোগ হতে পারে — সেটি ঠিক আছে, শুধু নাম যেন .apk দিয়েই শেষ হয়। .apk-এর পরে (1) থাকলে ফাইলটি rename করে (1) মুছে দিন, তারপর খুলুন।', 'When the download finishes, open the file (kryopay-app-v3.1.apk). If you downloaded it before, (1) may be added to the name — that is fine, as long as the name still ends with .apk. If (1) comes after .apk, rename the file to remove it, then open it.')}</span></li>
+<div class="appbox"><div class="ai"><img src="assets/app/icon.png" alt="Pay SMS"></div><div class="at"><b>${t('Kryo Pay মোবাইল অ্যাপ', 'Kryo Pay mobile app')}</b><span>Android · v3.4</span></div><a class="btn" href="${esc(window.PG_APK || 'assets/app/kryopay-app-v3.4.apk')}" download="kryopay-app-v3.4.apk">${ic('download', 18)}${t('ডাউনলোড', 'Download')}</a></div>
+<ol class="howto small-how"><li style="--i:0"><span class="n">${bn(1)}</span><span class="t">${t('ডাউনলোড হলে ফাইলটি খুলুন (kryopay-app-v3.4.apk)। আগের ডাউনলোড থাকলে নামের শেষে (1) যোগ হতে পারে — সেটি ঠিক আছে, শুধু নাম যেন .apk দিয়েই শেষ হয়। .apk-এর পরে (1) থাকলে ফাইলটি rename করে (1) মুছে দিন, তারপর খুলুন।', 'When the download finishes, open the file (kryopay-app-v3.4.apk). If you downloaded it before, (1) may be added to the name — that is fine, as long as the name still ends with .apk. If (1) comes after .apk, rename the file to remove it, then open it.')}</span></li>
 <li style="--i:1"><span class="n">${bn(2)}</span><span class="t">${t('ফোন "অজানা উৎস থেকে ইনস্টল" অনুমতি চাইলে অনুমতি দিন, তারপর "ইনস্টল" চাপুন। Google Play Protect আটকালে Play Store > Play Protect > সেটিংস থেকে "Scan apps with Play Protect" সাময়িক বন্ধ করে আবার চেষ্টা করুন।', 'If your phone asks for "install from unknown sources" permission, allow it, then tap "Install". If Google Play Protect blocks it, temporarily turn off "Scan apps with Play Protect" in Play Store > Play Protect > Settings and try again.')}</span></li>
 <li style="--i:2"><span class="n">${bn(3)}</span><span class="t">${t('অ্যাপ খুলে SMS-এর অনুমতি দিন।', 'Open the app and allow SMS permission.')}</span></li>
 <li style="--i:3"><span class="n">${bn(4)}</span><span class="t">${t('নিচের সাইট URL ও ডিভাইসের API key অ্যাপে বসিয়ে "সংযুক্ত করুন" চাপুন।', 'Enter the site URL and the device API key below in the app and tap "Connect".')}</span></li></ol>
@@ -1695,7 +1695,9 @@ document.addEventListener('keydown', e => {
 async function secActivity(el) {
   const d = await api('/api/activity');
   el.innerHTML = secHead('activity', 'অ্যাক্টিভিটি ফিড', 'Activity feed', 'পেমেন্ট ও নোটিফিকেশন এক জায়গায়', 'Payments and notifications in one place') +
-    ((d.activity || []).length ? d.activity.map(x => x.kind === 'payment'
+    ((d.activity || []).length ? d.activity.map(x => x.kind === 'event'
+      ? `<div class="feed-item"><div class="feed-dot">${ic('activity', 18)}</div><div style="flex:1"><b>${esc(actLabel(x.type))}</b> <span class="muted">${esc(x.detail || '')}</span><div class="muted" style="font-size:12.5px">${new Date(x.at).toLocaleString()}</div></div></div>`
+      : x.kind === 'payment'
       ? `<div class="feed-item"><div class="feed-dot">${ic('wallet', 18)}</div><div style="flex:1"><b>৳${fmt(x.amount)}</b> ${badge(x.status)} <span class="muted">${esc(x.method || '')} · ${esc(x.ref)}</span><div class="muted" style="font-size:12.5px">${new Date(x.at).toLocaleString()}${x.note ? ' · ' + esc(x.note) : ''}</div></div></div>`
       : `<div class="feed-item"><div class="feed-dot">${ic('bell', 18)}</div><div style="flex:1"><b>${esc(LANG === 'bn' ? (x.titleBn || x.title) : x.title)}</b>${x.read ? '' : ' <span class="badge amber">' + t('নতুন', 'new') + '</span>'}<div class="muted" style="font-size:12.5px">${new Date(x.at).toLocaleString()}${x.body ? ' · ' + esc(x.body) : ''}</div></div></div>`).join('')
       : `<p class="muted center" style="padding:18px 0">${t('এখনো কোনো অ্যাক্টিভিটি নেই', 'No activity yet')}</p>`);
@@ -1902,11 +1904,11 @@ async function route() {
     if (s[0] === 'tools') { location.hash = '#/tools3'; return; }
     const NEED_PARAM = ['promo', 'catalog', 'recurring', 'dshop', 'dproduct', 'delivery', 'track', 'thanks', 'course', 'event', 'donate', 'book', 'cod', 'emi', 'waorder', 'fbpay', 'pricealert', 'pay', 'trust', 'subscribe', 'manage-sub', 'sandbox-pay'];
     if (NEED_PARAM.includes(s[0]) && !s[1]) { setTitle('পেজ পাওয়া যায়নি', 'Page not found'); page(notFoundCard('পেজটি পাওয়া যায়নি', 'Page not found', t('এই লিংকে দরকারি তথ্য নেই। পুরো লিংকটি আবার কপি করে খুলুন।', 'This link is missing its required part. Copy the full link and open it again.'))); return; }
-    const USER_MOD = ['features', 'tools3', 'growth', 'digital', 'insights', 'sixth', 'premium', 'premium2', 'page-builder', 'queues', 'subscriptions', 'diff', 'import', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'priority-support', 'routing', 'sdk', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report'];
+    const USER_MOD = ['features', 'tools3', 'growth', 'digital', 'insights', 'sixth', 'premium', 'premium2', 'page-builder', 'queues', 'subscriptions', 'diff', 'import', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'priority-support', 'routing', 'sdk', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report','v7','v7-telegram','v7-report','v7-fraud','v7-countdown','v7-leaderboard','v7-guide','status-v7','admin-map'];
     const ADMIN_MOD = ['admin-features', 'admin-tools3', 'admin-growth', 'admin-digital', 'admin-insights', 'admin-sixth'];
     if (USER_MOD.includes(s[0]) && !tok) { const ADM_EQ = { growth: 'admin-growth', features: 'admin-features', tools3: 'admin-tools3', digital: 'admin-digital', insights: 'admin-insights', sixth: 'admin-sixth' }; if (localStorage.getItem('atok') && ADM_EQ[s[0]]) { location.hash = '#/' + ADM_EQ[s[0]]; return; } location.hash = '#/login'; return; }
     if (ADMIN_MOD.includes(s[0]) && !localStorage.getItem('atok')) { location.hash = '#/admin'; return; }
-    if (['features', 'admin-features', 'tools3', 'admin-tools3', 'growth', 'admin-growth', 'promo', 'catalog', 'recurring', 'digital', 'admin-digital', 'dshop', 'dproduct', 'delivery', 'blog', 'status', 'insights', 'admin-insights', 'track', 'thanks', 'sixth', 'admin-sixth', 'course', 'event', 'donate', 'book', 'cod', 'emi', 'waorder', 'fbpay', 'pricealert', 'customer', 'stories', 'training', 'regions', 'premium', 'premium2', 'page-builder', 'queues', 'pay', 'subscriptions', 'subscribe', 'manage-sub', 'diff', 'import', 'fee-calculator', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'setup-assistant', 'free-tools', 'design-studio', 'trust-center', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'trust', 'priority-support', 'routing', 'sdk', 'sandbox-pay', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report'].includes(s[0])) { document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); return; } /* module routers handle */
+    if (['features', 'admin-features', 'tools3', 'admin-tools3', 'growth', 'admin-growth', 'promo', 'catalog', 'recurring', 'digital', 'admin-digital', 'dshop', 'dproduct', 'delivery', 'blog', 'status', 'insights', 'admin-insights', 'track', 'thanks', 'sixth', 'admin-sixth', 'course', 'event', 'donate', 'book', 'cod', 'emi', 'waorder', 'fbpay', 'pricealert', 'customer', 'stories', 'training', 'regions', 'premium', 'premium2', 'page-builder', 'queues', 'pay', 'subscriptions', 'subscribe', 'manage-sub', 'diff', 'import', 'fee-calculator', 'commerce-suite', 'commerce-os', 'limit-intelligence', 'setup-assistant', 'free-tools', 'design-studio', 'trust-center', 'webhooks', 'api-keys', 'security', 'disputes', 'splits', 'escrow', 'accounting', 'pos', 'dunning', 'trust-settings', 'trust', 'priority-support', 'routing', 'sdk', 'sandbox-pay', 'risk', 'failover', 'repeat', 'dynamic-qr', 'credit-score', 'biometric', 'offline-pos', 'inventory', 'ai-support', 'protection', 'stores-report','v7','v7-telegram','v7-report','v7-fraud','v7-countdown','v7-leaderboard','v7-guide','status-v7','admin-map'].includes(s[0])) { document.body.classList.toggle('dark', localStorage.getItem('theme') === 'dark'); return; } /* module routers handle */
     setTitle('পেজ পাওয়া যায়নি', 'Page not found'); page(notFoundCard('পেজটি পাওয়া যায়নি', 'Page not found', t('এই ঠিকানায় কোনো পেজ নেই: #/', 'There is no page at this address: #/') + h));
   } catch (x) { page(`<main class="wrap"><div class="card">${err(x.message)}</div></main>`); }
 }
@@ -1917,6 +1919,37 @@ document.addEventListener('click', e => {
   const c = e.target.closest('[data-copy]'); if (c) { copyText(c.dataset.copy); return; }
   const a = e.target.closest('[data-act]'); if (a) { if (a.dataset.act === 'logout') { localStorage.removeItem('tok'); location.hash = '#/login'; } if (a.dataset.act === 'alogout') { localStorage.removeItem('atok'); location.hash = '#/admin'; route(); } }
 });
+const ACT_LABELS = { 'sms-received': ['SMS এসেছে', 'SMS received'], 'sms-matched': ['SMS মিলেছে', 'SMS matched'], 'sms-not-matched': ['SMS মেলেনি', 'SMS not matched'], 'sms-paused': ['SMS ফরওয়ার্ডিং বন্ধ (paused)', 'SMS forwarding paused'], 'sms-resumed': ['SMS ফরওয়ার্ডিং চালু', 'SMS forwarding resumed'], 'sms-paused-skip': ['Paused থাকায় SMS বাদ গেছে', 'SMS skipped while paused'], 'payment-paid': ['পেমেন্ট সফল', 'Payment paid'], 'payment-failed': ['পেমেন্ট ব্যর্থ/বাতিল', 'Payment failed/rejected'], 'payment-create': ['পেমেন্ট তৈরি', 'Payment created'], 'mobile-app': ['অ্যাপ থেকে পেমেন্ট লিংক', 'Payment link from app'] };
+function actLabel(type) { const x = ACT_LABELS[type]; return x ? t(x[0], x[1]) : String(type || ''); }
+/* v3 near-realtime sync: 7s poll, signature বদলালে তবেই refresh (tab hidden / লেখার সময় নয়) */
+let rtSig = '', rtBusy = false;
+function rtChip(at) { let el = document.getElementById('rt-sync');
+  if (!el) { el = document.createElement('div'); el.id = 'rt-sync';
+    el.style.cssText = 'position:fixed;right:12px;bottom:12px;z-index:60;background:rgba(15,23,42,.85);color:#e2e8f0;padding:6px 12px;border-radius:999px;font-size:12px;backdrop-filter:blur(8px)';
+    document.body.appendChild(el); }
+  el.textContent = t('সর্বশেষ sync: ', 'Last synced: ') + new Date(at).toLocaleTimeString(); }
+async function rtPoll() {
+  const h = location.hash.replace(/^#\/?/, ''), sec = h.split('/')[1] || 'overview';
+  if (document.hidden || rtBusy || !localStorage.getItem('tok') || !h.startsWith('dashboard')) return;
+  if (!['overview', 'links', 'smsdata', 'activity', 'device', 'notifications'].includes(sec)) return;
+  rtBusy = true;
+  try { const r = await api('/api/realtime'); rtChip(r.syncedAt || Date.now());
+    if (rtSig && r.signature !== rtSig) {
+      const ae = document.activeElement;
+      const typing = ae && /INPUT|TEXTAREA|SELECT/.test(ae.tagName) && String(ae.value || '').length;
+      if (!typing) { const y = window.scrollY;
+        const keep = {}; ['pay-q', 'pay-status', 'pay-method', 'pay-from', 'pay-to'].forEach(id => { const e = document.getElementById(id); if (e) keep[id] = e.value; });
+        await dashboard(sec);
+        Object.entries(keep).forEach(([id, v]) => { const e = document.getElementById(id); if (e && v) { e.value = v; e.dispatchEvent(new Event('input')); } });
+        window.scrollTo(0, y); }
+    }
+    rtSig = r.signature;
+  } catch (e) { /* পরের poll-এ আবার */ }
+  rtBusy = false;
+}
+setInterval(rtPoll, 7000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) rtPoll(); });
+window.addEventListener('hashchange', () => { rtSig = ''; setTimeout(rtPoll, 600); });
 window.addEventListener('hashchange', route); window.addEventListener('resize', () => { if (window.CZ) CZ.fitThumbs(); }); route();
 api('/api/config').then(cfg => { if (cfg && cfg.site && cfg.site !== SITE) { const old = SITE; SITE = String(cfg.site); document.title = document.title.split(old).join(SITE); document.querySelectorAll('header .brand').forEach(a => { if (a.lastChild && a.lastChild.nodeType === 3) a.lastChild.textContent = SITE; }); } }).catch(() => {});
 })();
