@@ -1,0 +1,39 @@
+/* Kryo Pay v14 — standee, customer refund, cashier role, sales goal,
+   Bangla invoice print, merchant reviews. Premium SVG icons, no emojis. */
+.v14-wrap{max-width:1080px;margin:0 auto;padding:22px 16px 60px}
+.v14-wrap.narrow{max-width:640px}
+.v14-head h1{display:flex;align-items:center;gap:10px;font-size:26px;margin:6px 0}
+.v14-muted{opacity:.75}.v14-err{color:#dc2626}
+.v14-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px;margin-top:16px}
+.v14-card{background:var(--card,#fff);border:1px solid var(--border,#e5e7eb);border-radius:18px;padding:18px;box-shadow:0 8px 28px rgba(0,0,0,.06)}
+.v14-card h2{display:flex;align-items:center;gap:8px;font-size:18px;margin:0 0 8px}
+.v14-field{display:block;margin:10px 0}.v14-field span{display:block;font-size:13px;font-weight:600;margin-bottom:5px}
+.v14-field input,.v14-field select,.v14-field textarea{width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid var(--border,#d1d5db);border-radius:12px;background:transparent;color:inherit;font:inherit}
+.v14-btn{display:inline-flex;align-items:center;gap:7px;padding:11px 18px;border:0;border-radius:12px;background:#0d9488;color:#fff;font-weight:700;cursor:pointer;text-decoration:none}
+.v14-btn.ghost{background:transparent;color:inherit;border:1px solid var(--border,#d1d5db)}
+.v14-btn.small{padding:7px 12px;font-size:13px}.v14-btn.red{background:#dc2626}.v14-btn.green{background:#16a34a}
+.v14-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.v14-row{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--border,#eee)}
+.v14-badge{display:inline-block;padding:2px 9px;border-radius:99px;background:rgba(13,148,136,.14);font-size:12px;font-weight:700}
+.v14-bar{height:14px;border-radius:99px;background:rgba(0,0,0,.09);overflow:hidden;margin:10px 0}
+.v14-bar i{display:block;height:100%;background:linear-gradient(90deg,#0d9488,#14b8a6);border-radius:99px}
+.v14-stars{font-size:20px;letter-spacing:2px;color:#f59e0b}
+.v14-starpick button{background:none;border:0;font-size:34px;cursor:pointer;color:#d1d5db;padding:2px}
+.v14-starpick button.on{color:#f59e0b}
+.v14-standee{border:3px solid var(--v14c,#0d9488);border-radius:22px;text-align:center;padding:26px 18px;background:#fff;color:#111}
+.v14-standee h3{font-size:30px;margin:4px 0}.v14-standee .qr svg{width:230px;height:230px;max-width:80%}
+.v14-standee .url{font-weight:700;word-break:break-all}
+.v14-inv{background:#fff;color:#111;border-radius:18px;padding:28px;border:1px solid #e5e7eb}
+.v14-inv table{width:100%;border-collapse:collapse;margin:14px 0}
+.v14-inv th,.v14-inv td{padding:9px;border-bottom:1px solid #eee;text-align:left}
+.v14-inv td:last-child,.v14-inv th:last-child{text-align:right}
+.v14-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#111827;color:#fff;padding:12px 20px;border-radius:12px;z-index:9999;max-width:90vw}
+@media print{
+  body *{visibility:hidden}
+  .v14-print,.v14-print *{visibility:visible}
+  .v14-print{position:absolute;inset:0;margin:0;border-radius:0}
+  .v14-noprint{display:none!important}
+}
+.v14-num{font-variant-numeric:tabular-nums}.v14-ocr-out{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.05);border-radius:12px;padding:10px;max-height:160px;overflow:auto;font-size:13px}
+.v14-check{display:flex;align-items:center;gap:8px;font-weight:600}.v14-check input{width:auto}
+.v14-result{background:rgba(13,148,136,.09);border-radius:14px;padding:12px;margin-top:10px}
